@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Личный словарь Елены: слова и фразы с уроков английского, с озвучкой, транскрипцией и переводом.">
+<meta name="apple-mobile-web-app-title" content="Word Bank">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Elena's Word Bank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Charis+SIL&display=swap">
+<style>
+/* Layout: one reading column. A sticky row of section links; each lesson opens with a boarding-pass stub, then three tinted sections (Word bank · Everyday English · Phrases); words sit in three aligned columns: word · transcription · translation. */
+:root {
+  --paper: #FBFAF7;
+  --card: #FFFFFF;
+  --sand: #EDE3D3;
+  --ink: #161616;
+  --muted: #5F625B;
+  --line: #E4DED3;
+  --garden: #2D5A44;
+  --garden-soft: #E1EBE4;
+  --on-garden: #FBFAF7;
+  --cherry: #A3303B;
+  --sky: #DFE9F3;
+  --f-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-body: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --f-ipa: "Charis SIL", "Gentium Plus", "Lucida Sans Unicode", "Noto Serif", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111512; --card: #171D19; --sand: #29271F; --ink: #ECE8DF; --muted: #A2A99F; --line: #2B332D;
+    --garden: #93C7A8; --garden-soft: #1F2E25; --on-garden: #111512; --cherry: #EE8A92; --sky: #1D2833;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111512; --card: #171D19; --sand: #29271F; --ink: #ECE8DF; --muted: #A2A99F; --line: #2B332D;
+  --garden: #93C7A8; --garden-soft: #1F2E25; --on-garden: #111512; --cherry: #EE8A92; --sky: #1D2833;
+  color-scheme: dark;
+}
+
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--garden); outline-offset: 3px; border-radius: 6px; }
+
+/* Section tints, shared by the section links and the section headers */
+[data-sec="words"] { --tint: var(--garden-soft); }
+[data-sec="everyday"] { --tint: var(--sand); }
+[data-sec="phrases"] { --tint: var(--sky); }
+
+/* Hero */
+.hero .wrap { padding-block: 40px 20px; }
+.eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--garden); }
+h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(46px, 8vw, 76px); line-height: 1; text-wrap: balance; }
+h1 em { color: var(--garden); }
+.lede { margin: 14px 0 0; max-width: 60ch; font-size: 18px; }
+.stats { margin: 14px 0 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Tools */
+.bar-in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-block: 4px 14px; }
+.search { flex: 1 1 220px; min-width: 0; display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 12px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; color: var(--muted); }
+.search:focus-within { border-color: var(--garden); }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 16px; }
+.chips, .toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip, .toggle { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.toggle[aria-pressed="true"] { background: var(--garden); border-color: var(--garden); color: var(--on-garden); }
+.nospeech { margin: 0; padding-bottom: 12px; font-size: 14px; color: var(--cherry); }
+
+/* Sticky section links */
+.secnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-block: 1px solid var(--line); }
+.secnav-in { display: flex; gap: 8px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.secnav-in::-webkit-scrollbar { display: none; }
+.seclink { flex: none; height: 40px; padding: 0 18px; border-radius: 999px; border: 2px solid transparent; background: var(--tint); cursor: pointer; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.seclink:hover { border-color: var(--line); }
+.seclink[aria-current="true"] { border-color: var(--ink); }
+
+/* Lesson stub */
+.lesson { margin-top: 32px; }
+.stub { position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr); background: var(--garden); color: var(--on-garden); border-radius: 16px; }
+.stub::before, .stub::after { content: ""; position: absolute; left: 95px; width: 18px; height: 18px; border-radius: 50%; background: var(--paper); }
+.stub::before { top: -9px; } .stub::after { bottom: -9px; }
+.stub-num { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 16px 8px; border-right: 2px dashed color-mix(in srgb, var(--on-garden) 45%, transparent); }
+.stub-k { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; opacity: .8; }
+.stub-n { font-family: var(--f-display); font-weight: 400; font-size: 54px; line-height: 1; font-variant-numeric: tabular-nums; }
+.stub-body { padding: 18px 24px; min-width: 0; }
+.stub-meta { margin: 0; font-size: 13px; letter-spacing: .04em; opacity: .85; font-variant-numeric: tabular-nums; }
+.stub-title { margin: 4px 0 0; font-size: 22px; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.stub-en { margin: 2px 0 0; font-family: var(--f-display); font-style: italic; font-size: 20px; opacity: .9; }
+
+/* Sections */
+.block { margin-top: 44px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 76px); }
+.block-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 16px; padding: 18px 22px; border-radius: 14px; background: var(--tint, var(--garden-soft)); }
+.block-titles { min-width: 0; }
+.block-en { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 40px; line-height: 1.05; }
+.block-ru { margin: 4px 0 0; font-size: 15px; }
+.block-count { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tip { margin: 10px 0; padding: 12px 16px; background: var(--sky); border-radius: 12px; font-size: 15px; max-width: 70ch; }
+.tip b { font-weight: 600; }
+.group-label { margin: 26px 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--garden); }
+.cols { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 20px; padding: 12px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cols.phrase { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.cols span:first-child { padding-left: 46px; }
+
+.rows { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.3fr); grid-template-areas: "say ipa ru" "ex ex ex"; column-gap: 20px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); }
+.row.phrase { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); grid-template-areas: "say ru" "ipa ru" "ex ex"; }
+.row.phrase .ipa { padding-left: 46px; }
+
+.say { grid-area: say; display: flex; align-items: center; gap: 12px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; min-width: 0; }
+.ico { flex: none; position: relative; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--garden-soft); color: var(--garden); transition: background .15s, color .15s; }
+.ico svg { width: 18px; height: 18px; }
+.say:hover .ico, .say.is-playing .ico { background: var(--garden); color: var(--on-garden); }
+.ico.num b { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ico.num svg { display: none; }
+.say.is-playing .ico.num b { display: none; }
+.say.is-playing .ico.num svg { display: block; }
+.say.is-playing .w { animation: wave .9s ease-in-out infinite; }
+.say.is-playing .w2 { animation-delay: .2s; }
+@keyframes wave { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.en { font-family: var(--f-display); font-size: 27px; line-height: 1.15; min-width: 0; overflow-wrap: anywhere; }
+.row.phrase .en { font-size: 25px; }
+.say:hover .en { color: var(--garden); }
+
+.ipa { grid-area: ipa; font-family: var(--f-ipa); font-size: 17px; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+.ru-cell { grid-area: ru; min-width: 0; }
+.ru { display: block; font-size: 16px; }
+.note { display: block; margin-top: 2px; font-size: 13px; color: var(--cherry); }
+.exs { grid-area: ex; display: flex; flex-direction: column; gap: 6px; margin: 6px 0 0 46px; min-width: 0; }
+.ex { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
+.say-ex { gap: 8px; }
+.say-ex .ico { width: 26px; height: 26px; }
+.say-ex .ico svg { width: 14px; height: 14px; }
+.en-ex { font-family: var(--f-display); font-style: italic; font-size: 21px; line-height: 1.2; }
+.ex-ru { font-size: 14px; color: var(--muted); }
+.ex-label { flex-basis: 100%; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--garden); }
+.ipa-sm { flex-basis: 100%; padding-left: 34px; font-family: var(--f-ipa); font-size: 15px; color: var(--muted); overflow-wrap: anywhere; }
+
+/* Self-check: translations hidden until tapped */
+.quiz-hint { margin: 20px 0 0; padding: 12px 16px; border: 1px dashed var(--garden); border-radius: 12px; font-size: 15px; }
+.quiz .ru-cell, .quiz .ex-ru { cursor: pointer; }
+.quiz .row:not(.revealed) .ru-cell > *, .quiz .row:not(.revealed) .ex-ru { filter: blur(7px); user-select: none; }
+
+.empty { margin: 40px 0; font-size: 17px; color: var(--muted); }
+.foot .wrap { padding-block: 48px 40px; font-size: 14px; color: var(--muted); }
+.foot p { margin: 0; max-width: 65ch; }
+
+@media (max-width: 719px) {
+  .hero .wrap { padding-block: 28px 12px; }
+  .lede { font-size: 16px; }
+  .cols { display: none; }
+  .row, .row.phrase { grid-template-columns: minmax(0, 1fr); grid-template-areas: "say" "ipa" "ru" "ex"; row-gap: 3px; }
+  .ipa, .ru-cell, .row.phrase .ipa { padding-left: 46px; }
+  .en { font-size: 25px; }
+  .row.phrase .en { font-size: 22px; }
+  .stub { grid-template-columns: 78px minmax(0, 1fr); }
+  .stub::before, .stub::after { left: 69px; }
+  .stub-n { font-size: 42px; }
+  .stub-body { padding: 14px 16px; }
+  .stub-title { font-size: 19px; }
+  .block-head { padding: 14px 16px; }
+  .block-en { font-size: 32px; }
+  .seclink { height: 38px; padding: 0 14px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .say.is-playing .w { animation: none; opacity: 1; }
+  .ico { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">English for travel · Elena</p>
+    <h1>Elena's <em>Word Bank</em></h1>
+    <p class="lede">Все слова и фразы с наших уроков. Нажмите на слово, и оно прозвучит. Рядом транскрипция и перевод.</p>
+    <p class="stats" id="stats"></p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap bar-in">
+    <label class="search" for="q">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Найти слово по-английски или по-русски" autocomplete="off" aria-label="Найти слово">
+    </label>
+    <div class="chips" id="lessons" aria-label="Уроки"></div>
+    <div class="toggles">
+      <button type="button" class="toggle" id="slow" aria-pressed="false">Медленнее</button>
+      <button type="button" class="toggle" id="quiz" aria-pressed="false">Проверить себя</button>
+    </div>
+  </div>
+  <div class="wrap"><p class="nospeech" id="nospeech" hidden>В этом браузере нет озвучки. Откройте страницу в Safari или Chrome.</p></div>
+</div>
+
+<nav class="secnav" aria-label="Разделы">
+  <div class="wrap secnav-in" id="secnav"></div>
+</nav>
+
+<main class="wrap">
+  <p class="quiz-hint" id="quiz-hint" hidden>Перевод спрятан. Вспомните его сами, потом нажмите на размытый перевод, чтобы проверить себя.</p>
+  <div id="list"></div>
+  <p class="empty" id="empty" hidden>Ничего не нашли. Попробуйте написать слово по-другому, по-английски или по-русски.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Новые слова появляются здесь после каждого урока. Голос для озвучки берётся из вашего браузера, поэтому на телефоне и на компьютере он может звучать немного по-разному.</p>
+  </div>
+</footer>
+
+<!-- WORD DATA. Each lesson has three sections (blocks): words (flight), everyday, phrases.
+     Blocks with "sort": "alpha" are sorted A–Z on the page, so new words can be appended anywhere.
+     Item fields: en, ipa, ru, note, ex/exRu, ex2/ex2Ru (examples), a/aIpa/aRu (model answer under a question). -->
+<script type="application/json" id="word-data">
+{
+  "lessons": [
+    {
+      "n": 1,
+      "date": "2026-11-27",
+      "title": "Аэропорт: регистрация и досмотр",
+      "titleEn": "At the airport: check-in and security",
+      "blocks": [
+        {
+          "id": "words",
+          "en": "Word bank",
+          "ru": "Главный словарь: полёт и аэропорт",
+          "unit": "words",
+          "sort": "alpha",
+          "groups": [
+            { "items": [
+              { "en": "gate", "ipa": "/ɡeɪt/", "ru": "выход на посадку" },
+              { "en": "passport", "ipa": "/ˈpɑːspɔːt/", "ru": "паспорт" },
+              { "en": "boarding pass", "ipa": "/ˈbɔːdɪŋ pɑːs/", "ru": "посадочный талон" },
+              { "en": "tray", "ipa": "/treɪ/", "ru": "лоток на досмотре", "note": "Не «тележка». Тележка — trolley." },
+              { "en": "security", "ipa": "/sɪˈkjʊərəti/", "ru": "досмотр, контроль безопасности" },
+              { "en": "window seat", "ipa": "/ˈwɪndəʊ siːt/", "ru": "место у окна" },
+              { "en": "baggage claim", "ipa": "/ˈbæɡɪdʒ kleɪm/", "ru": "выдача багажа" },
+              { "en": "liquids", "ipa": "/ˈlɪkwɪdz/", "ru": "жидкости" },
+              { "en": "departures board", "ipa": "/dɪˈpɑːtʃəz bɔːd/", "ru": "табло вылета", "note": "departure — вылет, board — доска, табло" },
+              { "en": "hand luggage", "ipa": "/ˈhænd ˌlʌɡɪdʒ/", "ru": "ручная кладь" },
+              { "en": "check-in desk", "ipa": "/ˈtʃek ɪn desk/", "ru": "стойка регистрации" },
+              { "en": "suitcase", "ipa": "/ˈsuːtkeɪs/", "ru": "чемодан" },
+              { "en": "plane", "ipa": "/pleɪn/", "ru": "самолёт" },
+              { "en": "departure", "ipa": "/dɪˈpɑːtʃə/", "ru": "вылет, отправление" },
+              { "en": "boarding", "ipa": "/ˈbɔːdɪŋ/", "ru": "посадка" },
+              { "en": "delay", "ipa": "/dɪˈleɪ/", "ru": "задержка" },
+              { "en": "delayed", "ipa": "/dɪˈleɪd/", "ru": "задерживается", "ex": "My flight is delayed.", "exRu": "Мой рейс задерживается." },
+              { "en": "on time", "ipa": "/ɒn ˈtaɪm/", "ru": "вовремя", "ex": "My flight is on time.", "exRu": "Мой рейс вылетает вовремя." },
+              { "en": "take off", "ipa": "/ˌteɪk ˈɒf/", "ru": "1) взлетать; 2) снимать (одежду)", "ex": "The plane takes off at 11.", "exRu": "Самолёт взлетает в 11.", "ex2": "Take off your shoes, please.", "ex2Ru": "Снимите, пожалуйста, обувь." },
+              { "en": "take-off", "ipa": "/ˈteɪk ɒf/", "ru": "взлёт" },
+              { "en": "aisle seat", "ipa": "/ˈaɪl siːt/", "ru": "место у прохода", "note": "aisle читается «айл»: буква s не звучит" },
+              { "en": "heavy suitcase", "ipa": "/ˈhevi ˈsuːtkeɪs/", "ru": "тяжёлый чемодан" },
+              { "en": "make-up bag", "ipa": "/ˈmeɪk ʌp bæɡ/", "ru": "косметичка" },
+              { "en": "pill box", "ipa": "/ˈpɪl bɒks/", "ru": "таблетница" }
+            ] }
+          ]
+        },
+        {
+          "id": "everyday",
+          "en": "Everyday English",
+          "ru": "Слова на каждый день, по алфавиту",
+          "unit": "words",
+          "sort": "alpha",
+          "groups": [
+            { "items": [
+              { "en": "arrive", "ipa": "/əˈraɪv/", "ru": "прибывать, приезжать", "note": "arrive at the airport (место), arrive in Dubai (город, страна)" },
+              { "en": "be nervous", "ipa": "/bi ˈnɜːvəs/", "ru": "волноваться (прямо сейчас)", "ex": "I'm nervous.", "exRu": "Я волнуюсь." },
+              { "en": "belt", "ipa": "/belt/", "ru": "ремень" },
+              { "en": "clothes", "ipa": "/kləʊðz/", "ru": "одежда", "note": "читается в один слог" },
+              { "en": "come", "ipa": "/kʌm/", "ru": "приходить, приезжать" },
+              { "en": "early", "ipa": "/ˈɜːli/", "ru": "рано" },
+              { "en": "get nervous", "ipa": "/ˌɡet ˈnɜːvəs/", "ru": "начинать волноваться (обычно, каждый раз)", "ex": "I get nervous at the airport.", "exRu": "Я всегда волнуюсь в аэропорту." },
+              { "en": "go through", "ipa": "/ˌɡəʊ ˈθruː/", "ru": "проходить (через)", "note": "так говорят про досмотр и паспортный контроль", "ex": "I go through security.", "exRu": "Я прохожу досмотр." },
+              { "en": "heavy", "ipa": "/ˈhevi/", "ru": "тяжёлый", "ex": "My suitcase is heavy.", "exRu": "Мой чемодан тяжёлый." },
+              { "en": "how often", "ipa": "/ˌhaʊ ˈɒfn/", "ru": "как часто", "ex": "How often do you fly?", "exRu": "Как часто вы летаете?" },
+              { "en": "late", "ipa": "/leɪt/", "ru": "поздно" },
+              { "en": "like", "ipa": "/laɪk/", "ru": "любить, нравиться" },
+              { "en": "often", "ipa": "/ˈɒfn/", "ru": "часто", "note": "t обычно не читается" },
+              { "en": "prefer", "ipa": "/prɪˈfɜː/", "ru": "предпочитать", "ex": "I prefer an aisle seat.", "exRu": "Я предпочитаю место у прохода." },
+              { "en": "put", "ipa": "/pʊt/", "ru": "класть, ставить", "ex": "Put your bag on the scale.", "exRu": "Поставьте сумку на весы." },
+              { "en": "scroll through", "ipa": "/ˌskrəʊl ˈθruː/", "ru": "листать", "ex": "I scroll through my phone.", "exRu": "Я листаю телефон." },
+              { "en": "shoes", "ipa": "/ʃuːz/", "ru": "обувь" },
+              { "en": "sit", "ipa": "/sɪt/", "ru": "сидеть" },
+              { "en": "take", "ipa": "/teɪk/", "ru": "брать; ездить на (транспорте)", "note": "с транспортом говорим take: take a train, a taxi, a plane", "ex": "I usually take a train.", "exRu": "Обычно я езжу на поезде." },
+              { "en": "train", "ipa": "/treɪn/", "ru": "поезд" },
+              { "en": "use", "ipa": "/juːz/", "ru": "пользоваться, использовать", "note": "use — про вещи: use my phone", "ex": "I use my phone.", "exRu": "Я пользуюсь телефоном." },
+              { "en": "wait for", "ipa": "/ˈweɪt fə/", "ru": "ждать", "ex": "I wait for my flight at the gate.", "exRu": "Я жду свой рейс у выхода." },
+              { "en": "want", "ipa": "/wɒnt/", "ru": "хотеть", "ex": "I want a window seat.", "exRu": "Я хочу место у окна." }
+            ] }
+          ]
+        },
+        {
+          "id": "phrases",
+          "en": "Phrases",
+          "ru": "Выражения: вопросы, ответы и шаги в аэропорту",
+          "unit": "phrases",
+          "groups": [
+            { "label": "Вас спросят", "phrase": true, "items": [
+              { "en": "Can I see your passport, please?", "ipa": "/kən aɪ ˈsiː jɔː ˈpɑːspɔːt ˌpliːz/", "ru": "Можно ваш паспорт?", "a": "Here you are.", "aIpa": "/ˈhɪə juː ˌɑː/", "aRu": "Вот, пожалуйста (протягиваете паспорт)." },
+              { "en": "How many bags are you checking in?", "ipa": "/ˈhaʊ ˌmeni ˈbæɡz ə juː ˈtʃekɪŋ ˈɪn/", "ru": "Сколько сумок вы сдаёте в багаж?", "a": "Just one suitcase.", "aIpa": "/ˈdʒʌst ˈwʌn ˈsuːtkeɪs/", "aRu": "Только один чемодан." },
+              { "en": "Window or aisle?", "ipa": "/ˈwɪndəʊ ɔːr ˈaɪl/", "ru": "У окна или у прохода?", "a": "A window seat, please.", "aIpa": "/ə ˈwɪndəʊ siːt ˌpliːz/", "aRu": "Место у окна, пожалуйста." },
+              { "en": "Is this your bag?", "ipa": "/ɪz ˈðɪs jɔː ˈbæɡ/", "ru": "Это ваша сумка?", "a": "Yes, it is.", "aIpa": "/ˈjes ɪt ˈɪz/", "aRu": "Да, моя." },
+              { "en": "Chicken or fish?", "ipa": "/ˈtʃɪkɪn ɔː ˈfɪʃ/", "ru": "Курица или рыба?", "a": "Chicken, please.", "aIpa": "/ˈtʃɪkɪn ˌpliːz/", "aRu": "Курицу, пожалуйста." },
+              { "en": "How often do you fly?", "ipa": "/ˈhaʊ ˌɒfn də juː ˈflaɪ/", "ru": "Как часто вы летаете?", "a": "I fly two or three times a year.", "aIpa": "/aɪ ˈflaɪ ˈtuː ɔː ˈθriː ˈtaɪmz ə ˈjɪə/", "aRu": "Я летаю два-три раза в год." },
+              { "en": "When do you come to the airport?", "ipa": "/ˈwen də juː ˈkʌm tʊ ði ˈeəpɔːt/", "ru": "Когда вы приезжаете в аэропорт?", "a": "I come to the airport three hours before my flight.", "aIpa": "/aɪ ˈkʌm tʊ ði ˈeəpɔːt ˈθriː ˈaʊəz bɪˈfɔː maɪ ˈflaɪt/", "aRu": "Я приезжаю в аэропорт за три часа до вылета." },
+              { "en": "Do you prefer a window seat or an aisle seat?", "ipa": "/də juː prɪˈfɜːr ə ˈwɪndəʊ siːt ɔːr ən ˈaɪl siːt/", "ru": "Вы предпочитаете место у окна или у прохода?", "a": "I prefer an aisle seat.", "aIpa": "/aɪ prɪˈfɜːr ən ˈaɪl siːt/", "aRu": "Я предпочитаю место у прохода." },
+              { "en": "What do you take in your hand luggage?", "ipa": "/ˈwɒt də juː ˈteɪk ɪn jɔː ˈhænd ˌlʌɡɪdʒ/", "ru": "Что вы берёте в ручную кладь?", "a": "In my hand luggage, I usually take a make-up bag and a pill box.", "aIpa": "/ɪn maɪ ˈhænd ˌlʌɡɪdʒ aɪ ˈjuːʒuəli ˈteɪk ə ˈmeɪk ʌp bæɡ ənd ə ˈpɪl bɒks/", "aRu": "В ручную кладь я обычно беру косметичку и таблетницу." },
+              { "en": "Do you get nervous at the airport?", "ipa": "/də juː ˌɡet ˈnɜːvəs ət ði ˈeəpɔːt/", "ru": "Вы волнуетесь в аэропорту?", "a": "Yes, I do. I get nervous at security.", "aIpa": "/ˈjes aɪ ˈduː aɪ ˌɡet ˈnɜːvəs ət sɪˈkjʊərəti/", "aRu": "Да. Я волнуюсь на досмотре." },
+              { "en": "What do you do at the gate?", "ipa": "/ˈwɒt də juː ˈduː ət ðə ˈɡeɪt/", "ru": "Что вы делаете у выхода на посадку?", "a": "I sit and scroll through my phone.", "aIpa": "/aɪ ˈsɪt ənd ˈskrəʊl θruː maɪ ˈfəʊn/", "aRu": "Сижу и листаю телефон." }
+            ] },
+            { "label": "Спросите вы", "phrase": true, "items": [
+              { "en": "Sorry, can you say that again?", "ipa": "/ˈsɒri kən juː ˈseɪ ðæt əˈɡen/", "ru": "Простите, можете повторить?" },
+              { "en": "Can you repeat that, please?", "ipa": "/kən juː rɪˈpiːt ðæt ˌpliːz/", "ru": "Повторите, пожалуйста." },
+              { "en": "Is the flight on time?", "ipa": "/ɪz ðə ˈflaɪt ɒn ˈtaɪm/", "ru": "Рейс вылетает вовремя?", "a": "No, it's delayed.", "aIpa": "/ˈnəʊ ɪts dɪˈleɪd/", "aRu": "Нет, он задерживается." },
+              { "en": "Can I take this on the plane?", "ipa": "/kən aɪ ˈteɪk ðɪs ɒn ðə ˈpleɪn/", "ru": "Можно взять это в самолёт?" },
+              { "en": "Where is gate B12?", "ipa": "/ˈweər ɪz ˈɡeɪt ˌbiː ˈtwelv/", "ru": "Где выход B12?" },
+              { "en": "Can I have some water, please?", "ipa": "/kən aɪ ˈhæv səm ˈwɔːtə ˌpliːz/", "ru": "Можно воды, пожалуйста?" }
+            ] },
+            { "label": "Выражения: по порядку, как в аэропорту", "phrase": true, "items": [
+              { "en": "arrive at the airport", "ipa": "/əˈraɪv ət ði ˈeəpɔːt/", "ru": "приехать в аэропорт" },
+              { "en": "find your terminal", "ipa": "/ˈfaɪnd jɔː ˈtɜːmɪnl/", "ru": "найти свой терминал" },
+              { "en": "look at the departures board", "ipa": "/ˈlʊk ət ðə dɪˈpɑːtʃəz bɔːd/", "ru": "посмотреть на табло вылета" },
+              { "en": "find your flight", "ipa": "/ˈfaɪnd jɔː ˈflaɪt/", "ru": "найти свой рейс" },
+              { "en": "check in", "ipa": "/ˌtʃek ˈɪn/", "ru": "зарегистрироваться на рейс" },
+              { "en": "Please put your bag on the scale.", "ipa": "/ˈpliːz ˈpʊt jɔː ˈbæɡ ɒn ðə ˈskeɪl/", "ru": "Поставьте, пожалуйста, сумку на весы.", "note": "это скажет сотрудник" },
+              { "en": "drop off your suitcase", "ipa": "/ˌdrɒp ˈɒf jɔː ˈsuːtkeɪs/", "ru": "сдать чемодан", "note": "Просто drop — это «уронить»." },
+              { "en": "get your boarding pass", "ipa": "/ˈɡet jɔː ˈbɔːdɪŋ pɑːs/", "ru": "получить посадочный талон" },
+              { "en": "go through passport control", "ipa": "/ˈɡəʊ θruː ˈpɑːspɔːt kənˌtrəʊl/", "ru": "пройти паспортный контроль" },
+              { "en": "go through security", "ipa": "/ˈɡəʊ θruː sɪˈkjʊərəti/", "ru": "пройти досмотр" },
+              { "en": "put your bag in a tray", "ipa": "/ˈpʊt jɔː ˈbæɡ ɪn ə ˈtreɪ/", "ru": "положить сумку в лоток" },
+              { "en": "Please take off your shoes and belt.", "ipa": "/ˈpliːz ˌteɪk ˈɒf jɔː ˈʃuːz ənd ˈbelt/", "ru": "Снимите, пожалуйста, обувь и ремень.", "note": "это скажет сотрудник" },
+              { "en": "find your gate", "ipa": "/ˈfaɪnd jɔː ˈɡeɪt/", "ru": "найти свой выход" },
+              { "en": "wait for boarding", "ipa": "/ˈweɪt fə ˈbɔːdɪŋ/", "ru": "ждать посадку" },
+              { "en": "Boarding starts at ten.", "ipa": "/ˈbɔːdɪŋ ˈstɑːts ət ˈten/", "ru": "Посадка начинается в десять.", "note": "это скажет сотрудник" },
+              { "en": "show your boarding pass at the gate", "ipa": "/ˈʃəʊ jɔː ˈbɔːdɪŋ pɑːs ət ðə ˈɡeɪt/", "ru": "показать посадочный талон на выходе" },
+              { "en": "get on the plane", "ipa": "/ˌɡet ˈɒn ðə ˈpleɪn/", "ru": "сесть в самолёт" }
+            ] }
+          ]
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("word-data").textContent);
+  var $ = function (s) { return document.querySelector(s); };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var state = { lesson: "all", q: "", slow: store.get("ewb-slow") === "1", quiz: store.get("ewb-quiz") === "1" };
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+  var UNITS = { all: ["слово и фраза", "слова и фразы", "слов и фраз"], words: ["слово", "слова", "слов"], phrases: ["фраза", "фразы", "фраз"] };
+  var LESSONS = ["урок", "урока", "уроков"];
+  function plural(n, f) { var a = n % 10, b = n % 100; if (a === 1 && b !== 11) return f[0]; if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return f[1]; return f[2]; }
+  function fmtDate(iso) { var p = iso.split("-").map(Number); return p[2] + " " + MONTHS[p[1] - 1] + " " + p[0]; }
+  function norm(s) { return String(s || "").toLowerCase().replace(/ё/g, "е"); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function countBlock(b) { return b.groups.reduce(function (t, g) { return t + g.items.length; }, 0); }
+  function countLesson(l) { return l.blocks.reduce(function (s, b) { return s + countBlock(b); }, 0); }
+  function rich(text) { var p = el("p", "tip"); String(text).split("**").forEach(function (part, i) { p.append(i % 2 ? el("b", null, part) : document.createTextNode(part)); }); return p; }
+
+  var SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path class="w w1" d="M15.4 9.3a4 4 0 0 1 0 5.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path class="w w2" d="M18.1 6.9a7.4 7.4 0 0 1 0 10.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+
+  /* ---------- speech ---------- */
+  var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+  var voice = null, playing = null;
+  var PREFER = ["Daniel", "Serena", "Kate", "Arthur", "Martha", "Google UK English Female", "Google UK English Male", "Sonia", "Libby", "Ryan", "Hazel", "George", "Samantha", "Google US English"];
+  function pickVoice() {
+    if (!synth) return;
+    var all = synth.getVoices() || [];
+    var en = all.filter(function (v) { return /^en([-_]|$)/i.test(v.lang); });
+    if (!en.length) return;
+    for (var i = 0; i < PREFER.length; i++) {
+      var hit = en.find(function (v) { return v.name.indexOf(PREFER[i]) !== -1; });
+      if (hit) { voice = hit; return; }
+    }
+    voice = en.find(function (v) { return /GB/i.test(v.lang); }) || en.find(function (v) { return /US/i.test(v.lang); }) || en[0];
+  }
+  if (synth) { pickVoice(); try { synth.onvoiceschanged = pickVoice; } catch (e) {} }
+  else { $("#nospeech").hidden = false; }
+
+  function stopMark() { if (playing) { playing.classList.remove("is-playing"); playing = null; } }
+  function speak(text, btn) {
+    if (!synth) { $("#nospeech").hidden = false; return; }
+    synth.cancel(); stopMark();
+    if (!voice) pickVoice();
+    var u = new SpeechSynthesisUtterance(text);
+    if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = "en-GB"; }
+    u.rate = state.slow ? 0.6 : 0.92;
+    btn.classList.add("is-playing"); playing = btn;
+    u.onend = u.onerror = function () { if (playing === btn) stopMark(); };
+    try { synth.resume(); } catch (e) {}
+    synth.speak(u);
+  }
+
+  /* ---------- rendering ---------- */
+  function sayButton(text, cls, step) {
+    var b = el("button", cls); b.type = "button";
+    b.setAttribute("aria-label", "Послушать: " + text);
+    var ico = el("span", "ico" + (step ? " num" : ""));
+    if (step) ico.append(el("b", null, String(step)));
+    ico.insertAdjacentHTML("beforeend", SPEAKER);
+    b.append(ico);
+    b.addEventListener("click", function () { speak(text, b); });
+    return b;
+  }
+  function revealable(node, li) {
+    if (!state.quiz) return;
+    node.tabIndex = 0; node.setAttribute("role", "button"); node.setAttribute("aria-label", "Показать перевод");
+    node.addEventListener("click", function () { li.classList.toggle("revealed"); });
+    node.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); li.classList.toggle("revealed"); } });
+  }
+  function exLine(li, text, ru, ipa, label) {
+    var ex = el("div", "ex");
+    if (label) ex.append(el("span", "ex-label", label));
+    var b = sayButton(text, "say say-ex", 0); b.append(el("span", "en-ex", text));
+    ex.append(b);
+    if (ru) { var r = el("span", "ex-ru", ru); revealable(r, li); ex.append(r); }
+    if (ipa) ex.append(el("span", "ipa-sm", ipa));
+    return ex;
+  }
+  function row(it, step, phrase) {
+    var li = el("li", "row" + (phrase ? " phrase" : ""));
+    var b = sayButton(it.en, "say", step); b.append(el("span", "en", it.en));
+    var ipa = el("span", "ipa", it.ipa || "");
+    var ru = el("div", "ru-cell"); ru.append(el("span", "ru", it.ru));
+    if (it.note) ru.append(el("span", "note", it.note));
+    revealable(ru, li);
+    li.append(b, ipa, ru);
+    if (it.ex || it.ex2 || it.a) {
+      var exs = el("div", "exs");
+      if (it.ex) exs.append(exLine(li, it.ex, it.exRu));
+      if (it.ex2) exs.append(exLine(li, it.ex2, it.ex2Ru));
+      if (it.a) exs.append(exLine(li, it.a, it.aRu, it.aIpa, "Ответ"));
+      li.append(exs);
+    }
+    return li;
+  }
+  function stub(lesson) {
+    var h = el("header", "stub");
+    var num = el("div", "stub-num");
+    num.append(el("span", "stub-k", "Lesson"), el("b", "stub-n", String(lesson.n).padStart(2, "0")));
+    var body = el("div", "stub-body"); var n = countLesson(lesson);
+    body.append(el("p", "stub-meta", fmtDate(lesson.date) + " · " + n + " " + plural(n, UNITS.all)), el("h2", "stub-title", "Урок " + lesson.n + " · " + lesson.title));
+    if (lesson.titleEn) body.append(el("p", "stub-en", lesson.titleEn));
+    h.append(num, body);
+    return h;
+  }
+  function matches(it, q) { return [it.en, it.ru, it.ex, it.exRu, it.ex2, it.ex2Ru, it.a, it.aRu, it.note].some(function (s) { return norm(s).indexOf(q) !== -1; }); }
+  function byEn(a, b) { return a.en.localeCompare(b.en, "en", { sensitivity: "base" }); }
+
+  var observer = null;
+  function render() {
+    var list = $("#list"); list.replaceChildren();
+    document.body.classList.toggle("quiz", state.quiz);
+    $("#quiz-hint").hidden = !state.quiz;
+    var q = norm(state.q.trim()), shown = 0;
+    var lessons = DATA.lessons.slice().sort(function (a, b) { return b.n - a.n; });
+    lessons.forEach(function (lesson) {
+      if (state.lesson !== "all" && String(lesson.n) !== state.lesson) return;
+      var sec = el("section", "lesson"), inLesson = 0;
+      sec.append(stub(lesson));
+      lesson.blocks.forEach(function (block) {
+        var bEl = el("section", "block"), inBlock = 0;
+        if (block.id) bEl.dataset.sec = block.id;
+        var head = el("div", "block-head"), titles = el("div", "block-titles");
+        titles.append(el("h3", "block-en", block.en), el("p", "block-ru", block.ru));
+        var total = countBlock(block);
+        head.append(titles, el("p", "block-count", total + " " + plural(total, UNITS[block.unit] || UNITS.all)));
+        bEl.append(head);
+        if (block.tip && !q) bEl.append(rich(block.tip));
+        block.groups.forEach(function (g) {
+          var src = g.items.slice(); if (block.sort === "alpha") src.sort(byEn);
+          var step = 0;
+          var items = src.map(function (it) { return { it: it, step: (g.ordered || block.ordered) ? ++step : 0 }; })
+                         .filter(function (x) { return !q || matches(x.it, q); });
+          if (!items.length) return;
+          if (g.label) bEl.append(el("p", "group-label", g.label));
+          if (g.tip && !q) bEl.append(rich(g.tip));
+          var cols = el("div", "cols" + (g.phrase ? " phrase" : "")); cols.setAttribute("aria-hidden", "true");
+          (g.phrase ? ["Фраза и транскрипция", "Перевод"] : ["Слово", "Транскрипция", "Перевод"]).forEach(function (t) { cols.append(el("span", null, t)); });
+          bEl.append(cols);
+          var ul = el("ul", "rows");
+          items.forEach(function (x) { ul.append(row(x.it, x.step, !!g.phrase)); });
+          bEl.append(ul); inBlock += items.length;
+        });
+        if (inBlock) { sec.append(bEl); inLesson += inBlock; }
+      });
+      if (inLesson) { list.append(sec); shown += inLesson; }
+    });
+    $("#empty").hidden = shown > 0;
+    watchSections();
+  }
+
+  /* ---------- section links ---------- */
+  function sectionList() {
+    var seen = {}, out = [];
+    DATA.lessons.slice().sort(function (a, b) { return b.n - a.n; }).forEach(function (l) {
+      l.blocks.forEach(function (b) { if (b.id && !seen[b.id]) { seen[b.id] = 1; out.push(b); } });
+    });
+    return out;
+  }
+  function setActive(id) {
+    document.querySelectorAll(".seclink").forEach(function (a) { a.setAttribute("aria-current", String(a.dataset.sec === id)); });
+  }
+  function renderNav() {
+    var box = $("#secnav"); box.replaceChildren();
+    sectionList().forEach(function (b) {
+      var a = el("button", "seclink", b.en); a.type = "button"; a.dataset.sec = b.id;
+      a.addEventListener("click", function () {
+        var t = $("#list").querySelector('.block[data-sec="' + b.id + '"]');
+        if (t) { t.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); setActive(b.id); }
+      });
+      box.append(a);
+    });
+  }
+  function watchSections() {
+    if (!("IntersectionObserver" in window)) return;
+    if (observer) observer.disconnect();
+    observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) setActive(e.target.dataset.sec); });
+    }, { rootMargin: "-90px 0px -65% 0px" });
+    document.querySelectorAll("#list .block[data-sec]").forEach(function (s) { observer.observe(s); });
+  }
+
+  function renderChips() {
+    var box = $("#lessons"); box.replaceChildren();
+    var opts = [["all", "Все уроки"]].concat(DATA.lessons.slice().sort(function (a, b) { return a.n - b.n; }).map(function (l) { return [String(l.n), "Урок " + l.n]; }));
+    opts.forEach(function (o) {
+      var c = el("button", "chip", o[1]); c.type = "button";
+      c.setAttribute("aria-pressed", String(state.lesson === o[0]));
+      c.addEventListener("click", function () { state.lesson = o[0]; renderChips(); render(); });
+      box.append(c);
+    });
+  }
+
+  function renderStats() {
+    var total = DATA.lessons.reduce(function (s, l) { return s + countLesson(l); }, 0);
+    var n = DATA.lessons.length;
+    var last = DATA.lessons.reduce(function (a, b) { return a.date > b.date ? a : b; });
+    $("#stats").textContent = total + " " + plural(total, UNITS.all) + " · " + n + " " + plural(n, LESSONS) + " · обновлено " + fmtDate(last.date);
+  }
+
+  function bindToggle(id, key) {
+    var btn = $("#" + id);
+    btn.setAttribute("aria-pressed", String(state[key]));
+    btn.addEventListener("click", function () {
+      state[key] = !state[key];
+      btn.setAttribute("aria-pressed", String(state[key]));
+      store.set("ewb-" + key, state[key] ? "1" : "0");
+      if (key === "quiz") render();
+    });
+  }
+
+  $("#q").addEventListener("input", function (e) { state.q = e.target.value; render(); });
+  bindToggle("slow", "slow");
+  bindToggle("quiz", "quiz");
+  renderStats(); renderChips(); renderNav(); render();
+})();
+</script>
+</body>
+</html>

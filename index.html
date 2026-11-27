@@ -149,7 +149,8 @@ h1 em { color: var(--garden); }
 .flag:hover { border-color: var(--cherry); color: var(--cherry); }
 .flag[aria-pressed="true"] { background: var(--cherry); border-color: var(--cherry); color: var(--on-cherry); }
 .flag[aria-pressed="true"] .pen { fill: currentColor; }
-.seclink.review { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; background: var(--card); border-color: var(--cherry); color: var(--cherry); }
+.toggle.in-nav { flex: none; height: 40px; padding: 0 18px; margin-left: auto; font-size: 15px; font-weight: 600; }
+.seclink.review { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border-color: var(--cherry); color: var(--cherry); }
 .seclink.review svg { width: 16px; height: 16px; }
 .seclink.review[aria-pressed="true"] { background: var(--cherry); color: var(--on-cherry); }
 .seclink.review[aria-pressed="true"] .pen { fill: currentColor; }
@@ -202,6 +203,7 @@ h1 em { color: var(--garden); }
   .block-head { padding: 14px 16px; }
   .block-en { font-size: 32px; }
   .seclink { height: 38px; padding: 0 14px; font-size: 14px; }
+  .toggle.in-nav { height: 38px; padding: 0 14px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .say.is-playing .w { animation: none; opacity: 1; }
@@ -778,6 +780,7 @@ h1 em { color: var(--garden); }
       });
       box.append(a);
     });
+    var slow = $("#slow"); slow.classList.add("in-nav"); box.append(slow);
     var r = el("button", "seclink review"); r.type = "button";
     r.setAttribute("aria-pressed", String(state.review));
     r.insertAdjacentHTML("beforeend", FLAG_SVG);

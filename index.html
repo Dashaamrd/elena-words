@@ -25,6 +25,7 @@
   --garden-soft: #E1EBE4;
   --on-garden: #FBFAF7;
   --cherry: #A3303B;
+  --on-cherry: #FFFFFF;
   --sky: #DFE9F3;
   --f-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --f-body: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -33,13 +34,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #111512; --card: #171D19; --sand: #29271F; --ink: #ECE8DF; --muted: #A2A99F; --line: #2B332D;
-    --garden: #93C7A8; --garden-soft: #1F2E25; --on-garden: #111512; --cherry: #EE8A92; --sky: #1D2833;
+    --garden: #93C7A8; --garden-soft: #1F2E25; --on-garden: #111512; --cherry: #EE8A92; --on-cherry: #111512; --sky: #1D2833;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #111512; --card: #171D19; --sand: #29271F; --ink: #ECE8DF; --muted: #A2A99F; --line: #2B332D;
-  --garden: #93C7A8; --garden-soft: #1F2E25; --on-garden: #111512; --cherry: #EE8A92; --sky: #1D2833;
+  --garden: #93C7A8; --garden-soft: #1F2E25; --on-garden: #111512; --cherry: #EE8A92; --on-cherry: #111512; --sky: #1D2833;
   color-scheme: dark;
 }
 
@@ -104,12 +105,12 @@ h1 em { color: var(--garden); }
 .tip { margin: 10px 0; padding: 12px 16px; background: var(--sky); border-radius: 12px; font-size: 15px; max-width: 70ch; }
 .tip b { font-weight: 600; }
 .group-label { margin: 26px 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--garden); }
-.cols { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 20px; padding: 12px 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cols { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 20px; padding: 12px 50px 6px 0; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .cols.phrase { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
 .cols span:first-child { padding-left: 46px; }
 
 .rows { list-style: none; margin: 0; padding: 0; }
-.row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.3fr); grid-template-areas: "say ipa ru" "ex ex ex"; column-gap: 20px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.3fr); grid-template-areas: "say ipa ru" "ex ex ex"; column-gap: 20px; align-items: center; position: relative; padding: 11px 50px 11px 0; border-top: 1px solid var(--line); }
 .row.phrase { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); grid-template-areas: "say ru" "ipa ru" "ex ex"; }
 .row.phrase .ipa { padding-left: 46px; }
 
@@ -141,6 +142,31 @@ h1 em { color: var(--garden); }
 .ex-ru { font-size: 14px; color: var(--muted); }
 .ex-label { flex-basis: 100%; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--garden); }
 .ipa-sm { flex-basis: 100%; padding-left: 34px; font-family: var(--f-ipa); font-size: 15px; color: var(--muted); overflow-wrap: anywhere; }
+
+/* Flag: send a word to the «На повторение» list (kept in this browser) */
+.flag { position: absolute; top: 11px; right: 0; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer; padding: 0; }
+.flag svg { width: 18px; height: 18px; }
+.flag:hover { border-color: var(--cherry); color: var(--cherry); }
+.flag[aria-pressed="true"] { background: var(--cherry); border-color: var(--cherry); color: var(--on-cherry); }
+.flag[aria-pressed="true"] .pen { fill: currentColor; }
+.seclink.review { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; background: var(--card); border-color: var(--cherry); color: var(--cherry); }
+.seclink.review svg { width: 16px; height: 16px; }
+.seclink.review[aria-pressed="true"] { background: var(--cherry); color: var(--on-cherry); }
+.seclink.review[aria-pressed="true"] .pen { fill: currentColor; }
+.badge { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; display: inline-grid; place-items: center; background: var(--cherry); color: var(--on-cherry); font-size: 12px; font-variant-numeric: tabular-nums; }
+.seclink.review[aria-pressed="true"] .badge { background: var(--on-cherry); color: var(--cherry); }
+.review-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 24px; padding: 16px 20px; border: 2px solid var(--cherry); border-radius: 14px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 76px); }
+.review-title { margin: 0; font-size: 22px; font-weight: 700; }
+.review-sub { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+.review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.review-ask { font-size: 15px; font-weight: 600; }
+.btn { height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 600; }
+.btn-ghost { background: var(--card); border: 1px solid var(--line); }
+.btn-danger { background: var(--cherry); border: 1px solid var(--cherry); color: var(--on-cherry); }
+
+/* Back to top */
+.totop { position: fixed; z-index: 6; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--ink); color: var(--paper); cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, .2); }
+.totop svg { width: 22px; height: 22px; }
 
 /* Self-check: translations hidden until tapped */
 .quiz-hint { margin: 20px 0 0; padding: 12px 16px; border: 1px dashed var(--garden); border-radius: 12px; font-size: 15px; }
@@ -179,7 +205,7 @@ h1 em { color: var(--garden); }
   <div class="wrap">
     <p class="eyebrow">English for travel · Elena</p>
     <h1>Elena's <em>Word Bank</em></h1>
-    <p class="lede">Все слова и фразы с наших уроков. Нажмите на слово, и оно прозвучит. Рядом транскрипция и перевод.</p>
+    <p class="lede">Все слова и фразы с наших уроков. Нажмите на слово, и оно прозвучит. Флажок справа отправляет слово в список «На повторение». Искать можно по-английски и по-русски.</p>
     <p class="stats" id="stats"></p>
   </div>
 </header>
@@ -204,10 +230,16 @@ h1 em { color: var(--garden); }
 </nav>
 
 <main class="wrap">
+  <div class="review-bar" id="review-bar" hidden>
+    <div><p class="review-title">На повторение</p><p class="review-sub" id="review-sub"></p></div>
+    <div class="review-actions" id="review-actions"></div>
+  </div>
   <p class="quiz-hint" id="quiz-hint" hidden>Перевод спрятан. Вспомните его сами, потом нажмите на размытый перевод, чтобы проверить себя.</p>
   <div id="list"></div>
   <p class="empty" id="empty" hidden>Ничего не нашли. Попробуйте написать слово по-другому, по-английски или по-русски.</p>
 </main>
+
+<button type="button" class="totop" id="totop" aria-label="Наверх" title="Наверх" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
 <footer class="foot">
   <div class="wrap">
@@ -359,8 +391,15 @@ h1 em { color: var(--garden); }
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
-  var state = { lesson: "all", q: "", slow: store.get("ewb-slow") === "1", quiz: store.get("ewb-quiz") === "1" };
+  var state = { lesson: "all", q: "", review: false, slow: store.get("ewb-slow") === "1", quiz: store.get("ewb-quiz") === "1" };
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* flags («На повторение») live in this browser only */
+  var FLAG_KEY = "elena-words:flags";
+  var flags = new Set((function () { try { var v = JSON.parse(localStorage.getItem(FLAG_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } })());
+  function saveFlags() { try { localStorage.setItem(FLAG_KEY, JSON.stringify(Array.from(flags))); } catch (e) {} }
+  function keyOf(it) { return norm(it.en).trim(); }
+  var FLAG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="pen" d="M6 4.5h11l-2.6 4 2.6 4H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 
   var MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
   var UNITS = { all: ["слово и фраза", "слова и фразы", "слов и фраз"], words: ["слово", "слова", "слов"], phrases: ["фраза", "фразы", "фраз"] };
@@ -441,6 +480,21 @@ h1 em { color: var(--garden); }
     if (it.note) ru.append(el("span", "note", it.note));
     revealable(ru, li);
     li.append(b, ipa, ru);
+    var k = keyOf(it), f = el("button", "flag"); f.type = "button";
+    f.insertAdjacentHTML("beforeend", FLAG_SVG);
+    function syncFlag() {
+      var on = flags.has(k);
+      f.setAttribute("aria-pressed", String(on));
+      f.setAttribute("aria-label", (on ? "Убрать из повторения: " : "Добавить на повторение: ") + it.en);
+      f.title = on ? "Убрать из списка «На повторение»" : "Добавить в список «На повторение»";
+    }
+    syncFlag();
+    f.addEventListener("click", function () {
+      if (flags.has(k)) flags.delete(k); else flags.add(k);
+      saveFlags(); syncFlag(); updateReviewCount();
+      if (state.review) render();
+    });
+    li.append(f);
     if (it.ex || it.ex2 || it.a) {
       var exs = el("div", "exs");
       if (it.ex) exs.append(exLine(li, it.ex, it.exRu));
@@ -487,7 +541,7 @@ h1 em { color: var(--garden); }
           var src = g.items.slice(); if (block.sort === "alpha") src.sort(byEn);
           var step = 0;
           var items = src.map(function (it) { return { it: it, step: (g.ordered || block.ordered) ? ++step : 0 }; })
-                         .filter(function (x) { return !q || matches(x.it, q); });
+                         .filter(function (x) { return (!state.review || flags.has(keyOf(x.it))) && (!q || matches(x.it, q)); });
           if (!items.length) return;
           if (g.label) bEl.append(el("p", "group-label", g.label));
           if (g.tip && !q) bEl.append(rich(g.tip));
@@ -502,8 +556,42 @@ h1 em { color: var(--garden); }
       });
       if (inLesson) { list.append(sec); shown += inLesson; }
     });
-    $("#empty").hidden = shown > 0;
+    var empty = $("#empty");
+    empty.hidden = shown > 0;
+    empty.textContent = (state.review && !q)
+      ? "Здесь пока пусто. Нажмите на флажок рядом со словом, и оно появится в этом списке."
+      : "Ничего не нашли. Попробуйте написать слово по-другому, по-английски или по-русски.";
+    renderReviewBar();
     watchSections();
+  }
+
+  /* ---------- «На повторение» ---------- */
+  function flaggedCount() {
+    var n = 0;
+    DATA.lessons.forEach(function (l) { l.blocks.forEach(function (b) { b.groups.forEach(function (g) { g.items.forEach(function (it) { if (flags.has(keyOf(it))) n++; }); }); }); });
+    return n;
+  }
+  function updateReviewCount() { var b = $("#review-count"); if (b) b.textContent = String(flaggedCount()); }
+  var confirming = false;
+  function renderReviewBar() {
+    var bar = $("#review-bar"); bar.hidden = !state.review;
+    if (!state.review) { confirming = false; return; }
+    var n = flaggedCount();
+    $("#review-sub").textContent = n ? (n + " " + plural(n, UNITS.all) + ". Повторяйте их, а когда выучите, очистите список.") : "Список пуст.";
+    var box = $("#review-actions"); box.replaceChildren();
+    if (!n) return;
+    if (!confirming) {
+      var c = el("button", "btn btn-ghost", "Всё выучила, очистить список"); c.type = "button";
+      c.addEventListener("click", function () { confirming = true; renderReviewBar(); });
+      box.append(c);
+    } else {
+      box.append(el("span", "review-ask", "Убрать все флажки?"));
+      var yes = el("button", "btn btn-danger", "Да, очистить"); yes.type = "button";
+      yes.addEventListener("click", function () { flags.clear(); saveFlags(); confirming = false; updateReviewCount(); render(); });
+      var no = el("button", "btn btn-ghost", "Отмена"); no.type = "button";
+      no.addEventListener("click", function () { confirming = false; renderReviewBar(); });
+      box.append(yes, no);
+    }
   }
 
   /* ---------- section links ---------- */
@@ -527,6 +615,18 @@ h1 em { color: var(--garden); }
       });
       box.append(a);
     });
+    var r = el("button", "seclink review"); r.type = "button";
+    r.setAttribute("aria-pressed", String(state.review));
+    r.insertAdjacentHTML("beforeend", FLAG_SVG);
+    var badge = el("span", "badge", String(flaggedCount())); badge.id = "review-count";
+    r.append(el("span", null, "На повторение"), badge);
+    r.addEventListener("click", function () {
+      state.review = !state.review; confirming = false;
+      r.setAttribute("aria-pressed", String(state.review));
+      render();
+      (state.review ? $("#review-bar") : $("#list")).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    });
+    box.append(r);
   }
   function watchSections() {
     if (!("IntersectionObserver" in window)) return;
@@ -569,7 +669,12 @@ h1 em { color: var(--garden); }
   $("#q").addEventListener("input", function (e) { state.q = e.target.value; render(); });
   bindToggle("slow", "slow");
   bindToggle("quiz", "quiz");
-  renderStats(); renderChips(); renderNav(); render();
+  var totop = $("#totop");
+  function onScroll() { totop.hidden = (window.scrollY || document.documentElement.scrollTop || 0) < 600; }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  totop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); });
+
+  renderStats(); renderChips(); renderNav(); render(); onScroll();
 })();
 </script>
 </body>

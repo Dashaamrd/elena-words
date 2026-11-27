@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Your Way to Dubai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one column. Header, sticky route bar (4 stages of the airport), a chat transcript, and an answer panel under it. Same tokens as the word bank. */
+:root {
+  color-scheme: light;
+  --paper: #FBFAF7; --card: #FFFFFF; --sand: #EDE3D3; --ink: #161616; --muted: #5F625B; --line: #E4DED3;
+  --garden: #2D5A44; --garden-soft: #E1EBE4; --on-garden: #FBFAF7; --cherry: #A3303B; --on-cherry: #FFFFFF; --sky: #DFE9F3;
+  --f-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-body: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #111512; --card: #171D19; --sand: #29271F; --ink: #ECE8DF; --muted: #A2A99F; --line: #2B332D;
+    --garden: #93C7A8; --garden-soft: #1F2E25; --on-garden: #111512; --cherry: #EE8A92; --on-cherry: #111512; --sky: #1D2833;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #111512; --card: #171D19; --sand: #29271F; --ink: #ECE8DF; --muted: #A2A99F; --line: #2B332D;
+  --garden: #93C7A8; --garden-soft: #1F2E25; --on-garden: #111512; --cherry: #EE8A92; --on-cherry: #111512; --sky: #1D2833;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--garden); outline-offset: 3px; border-radius: 6px; }
+
+.top .wrap { padding-block: 24px 16px; }
+.back { display: inline-block; margin-bottom: 16px; color: var(--garden); font-weight: 600; font-size: 15px; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+.eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--garden); }
+h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(42px, 8vw, 64px); line-height: 1; text-wrap: balance; }
+h1 em { color: var(--garden); }
+.lede { margin: 12px 0 0; max-width: 60ch; font-size: 17px; }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-block: 1px solid var(--line); }
+.bar-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-block: 10px; }
+.stages { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.stages li { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 13px; font-weight: 600; color: var(--muted); }
+.stages li.done { background: var(--garden-soft); color: var(--garden); border-color: transparent; }
+.stages li.now { background: var(--garden); color: var(--on-garden); border-color: var(--garden); }
+.count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; margin-left: auto; }
+.toggle { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-size: 13px; font-weight: 600; }
+.toggle[aria-pressed="true"] { background: var(--garden); border-color: var(--garden); color: var(--on-garden); }
+
+.chat { display: flex; flex-direction: column; gap: 10px; padding-block: 20px 8px; }
+.scene { align-self: center; margin: 10px 0 2px; padding: 5px 14px; border-radius: 999px; background: var(--sky); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.msg { max-width: 88%; padding: 12px 16px 12px 14px; border-radius: 18px; }
+.msg.staff { align-self: flex-start; background: var(--sand); border-bottom-left-radius: 6px; }
+.msg.me { align-self: flex-end; background: var(--garden-soft); border-bottom-right-radius: 6px; }
+.who { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.me .who { color: var(--garden); text-align: right; }
+.say { display: flex; align-items: flex-start; gap: 10px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.ico { flex: none; width: 30px; height: 30px; margin-top: 2px; border-radius: 50%; display: grid; place-items: center; background: var(--card); color: var(--garden); }
+.ico svg { width: 16px; height: 16px; }
+.say.is-playing .ico { background: var(--garden); color: var(--on-garden); }
+.say.is-playing .w { animation: wave .9s ease-in-out infinite; }
+@keyframes wave { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.line { font-family: var(--f-display); font-size: 24px; line-height: 1.2; }
+.ru { margin: 6px 0 0 40px; font-size: 14px; color: var(--muted); }
+.rubtn { margin: 6px 0 0 40px; padding: 0; border: 0; background: none; color: var(--garden); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+.panel { margin: 14px 0 48px; padding: 18px; border: 2px solid var(--garden); border-radius: 18px; background: var(--card); scroll-margin-bottom: 24px; }
+.task { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+.gap { margin: 0 0 14px; font-family: var(--f-display); font-size: 26px; line-height: 1.25; }
+.gap .blank { display: inline-block; min-width: 110px; border-bottom: 2px solid var(--ink); }
+.opts { display: grid; gap: 10px; }
+.opt { min-height: 54px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--paper); text-align: left; font-size: 18px; cursor: pointer; }
+.opt:hover { border-color: var(--garden); }
+.opt.wrong { border-color: var(--cherry); color: var(--cherry); text-decoration: line-through; cursor: default; }
+.opt.right { background: var(--garden); border-color: var(--garden); color: var(--on-garden); }
+.hint { margin: 12px 0 0; font-size: 15px; color: var(--cherry); }
+.next { margin-top: 14px; height: 50px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 16px; font-weight: 600; cursor: pointer; }
+.start-title { margin: 0 0 6px; font-family: var(--f-display); font-size: 32px; line-height: 1.1; }
+.start-text { margin: 0 0 4px; font-size: 16px; }
+.done-title { margin: 0 0 8px; font-family: var(--f-display); font-size: 38px; line-height: 1.05; }
+.done-text { margin: 0 0 10px; font-size: 16px; }
+.missed { margin: 0 0 12px; padding-left: 20px; }
+.missed li { font-size: 16px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ghost { display: inline-flex; align-items: center; height: 50px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-weight: 600; text-decoration: none; }
+@media (max-width: 560px) {
+  .line { font-size: 22px; }
+  .gap { font-size: 23px; }
+  .opt { font-size: 17px; }
+  .count { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .say.is-playing .w { animation: none; opacity: 1; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="./">← Мой словарь</a>
+    <p class="eyebrow">Урок 3 · Домашнее задание 2</p>
+    <h1>Your way <em>to Dubai</em></h1>
+    <p class="lede">Пройдите аэропорт от стойки регистрации до самолёта. Сотрудник говорит, вы выбираете ответ. Нажмите на любую фразу, чтобы её послушать.</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap bar-in">
+    <ol class="stages" id="stages">
+      <li data-s="checkin">Регистрация</li>
+      <li data-s="security">Досмотр</li>
+      <li data-s="gate">Выход</li>
+      <li data-s="plane">Самолёт</li>
+    </ol>
+    <span class="count" id="count"></span>
+    <button type="button" class="toggle" id="slow" aria-pressed="false">Медленнее</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <section class="panel" id="panel"></section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var WHO = { agent: "Сотрудник на регистрации", officer: "Сотрудник досмотра", gate: "Сотрудник у выхода", crew: "Бортпроводник" };
+  var SCENES = { checkin: "Стойка регистрации", security: "Паспортный контроль и досмотр", gate: "Выход на посадку", plane: "В самолёте" };
+  /* flag: the word bank entry (its English text) that goes to «На повторение» after a mistake */
+  var TURNS = [
+    { scene: "checkin", who: "agent", line: "Good morning! Where are you flying today?", ru: "Доброе утро! Куда вы летите сегодня?",
+      options: ["To Dubai.", "At ten o'clock.", "A window seat, please."], correct: 0, replyRu: "В Дубай." },
+    { scene: "checkin", who: "agent", line: "Can I see your passport, please?", ru: "Можно ваш паспорт?",
+      options: ["Chicken, please.", "Here you are.", "Yes, it is."], correct: 1, replyRu: "Вот, пожалуйста.", flag: "Can I see your passport, please?" },
+    { scene: "checkin", who: "agent", line: "Thank you. How many bags are you checking in?", ru: "Спасибо. Сколько сумок вы сдаёте в багаж?",
+      gap: "Just one ___.", options: ["suitcase", "tray", "gate"], correct: 0, replyRu: "Только один чемодан.", flag: "suitcase" },
+    { scene: "checkin", who: "agent", line: "Please put your bag on the scale.", ru: "Поставьте, пожалуйста, сумку на весы.",
+      task: "Что вы делаете?", gap: "I put my bag on the ___.", options: ["plane", "scale", "board"], correct: 1, replyRu: "Я ставлю сумку на весы.",
+      after: "22 kilos. That's fine.", afterRu: "22 килограмма. Всё в порядке.", flag: "Please put your bag on the scale." },
+    { scene: "checkin", who: "agent", line: "Window or aisle?", ru: "У окна или у прохода?",
+      options: ["Just one suitcase.", "A window seat, please.", "Here you are."], correct: 1, replyRu: "Место у окна, пожалуйста.", flag: "Window or aisle?" },
+    { scene: "checkin", who: "agent", line: "Here is your boarding pass. Gate B12. Boarding starts at ten.", ru: "Вот ваш посадочный талон. Выход B12. Посадка начинается в десять.",
+      task: "Вы не расслышали. Попросите повторить.", options: ["Is this your bag?", "Sorry, can you say that again?", "Chicken or fish?"], correct: 1,
+      replyRu: "Простите, можете повторить?", after: "Of course. Gate B12. Boarding starts at ten.", afterRu: "Конечно. Выход B12. Посадка начинается в десять.",
+      flag: "Sorry, can you say that again?" },
+
+    { scene: "security", task: "Вы идёте дальше. Что дальше по порядку?", gap: "Next, I go through passport ___.",
+      options: ["claim", "seat", "control"], correct: 2, replyRu: "Дальше я прохожу паспортный контроль.", flag: "go through passport control" },
+    { scene: "security", who: "officer", line: "Please put your bag, phone and keys in a tray.", ru: "Положите сумку, телефон и ключи в лоток.",
+      task: "Куда вы кладёте вещи?", gap: "I put my things in a ___.", options: ["tray", "suitcase", "gate"], correct: 0, replyRu: "Я кладу вещи в лоток.", flag: "tray" },
+    { scene: "security", who: "officer", line: "Please take off your shoes and belt.", ru: "Снимите, пожалуйста, обувь и ремень.",
+      task: "Что вы снимаете?", gap: "I take off my ___.", options: ["passport and phone", "shoes and belt", "boarding pass"], correct: 1,
+      replyRu: "Я снимаю обувь и ремень.", flag: "take off" },
+    { scene: "security", who: "officer", line: "Is this your bag?", ru: "Это ваша сумка?",
+      options: ["To Dubai.", "A window seat, please.", "Yes, it is."], correct: 2, replyRu: "Да, моя.", flag: "Is this your bag?" },
+    { scene: "security", who: "officer", line: "There is a bottle of water in it.", ru: "В ней бутылка воды.",
+      task: "Спросите, можно ли взять её в самолёт.", options: ["Can I have some water, please?", "Can I take this on the plane?", "Where is gate B12?"], correct: 1,
+      replyRu: "Можно взять это в самолёт?", after: "No, sorry. No liquids over 100 ml in hand luggage.", afterRu: "Нет, извините. Жидкости больше 100 мл в ручную кладь нельзя.",
+      flag: "liquids" },
+
+    { scene: "gate", task: "Вы не знаете, где ваш выход. Спросите.", options: ["Where is gate B12?", "Is the flight on time?", "How often do you fly?"], correct: 0,
+      replyRu: "Где выход B12?", afterWho: "gate", after: "It's over there, on the left.", afterRu: "Вон там, слева.", flag: "Where is gate B12?" },
+    { scene: "gate", task: "На табло написано DELAYED. Спросите, вылетает ли рейс вовремя.", options: ["Is this your bag?", "Is the flight on time?", "Can I see your passport, please?"], correct: 1,
+      replyRu: "Рейс вылетает вовремя?", afterWho: "gate", after: "No, it's delayed. Boarding starts at 10:40.", afterRu: "Нет, он задерживается. Посадка начинается в 10:40.", flag: "delayed" },
+    { scene: "gate", who: "gate", line: "Boarding! Gate B12.", ru: "Посадка! Выход B12.",
+      task: "Что вы показываете у выхода?", gap: "I show my ___ at the gate.", options: ["make-up bag", "boarding pass", "pill box"], correct: 1,
+      replyRu: "Я показываю посадочный талон у выхода.", after: "Thank you. Have a nice flight!", afterRu: "Спасибо. Хорошего полёта!", flag: "boarding pass" },
+
+    { scene: "plane", who: "crew", line: "Chicken or fish?", ru: "Курица или рыба?",
+      options: ["Chicken, please.", "Just one suitcase.", "Yes, it is."], correct: 0, replyRu: "Курицу, пожалуйста.", flag: "Chicken or fish?" },
+    { scene: "plane", task: "Вы хотите пить. Попросите воды.", options: ["Can I take this on the plane?", "Where is gate B12?", "Can I have some water, please?"], correct: 2,
+      replyRu: "Можно воды, пожалуйста?", afterWho: "crew", after: "Of course! Here you are.", afterRu: "Конечно! Вот, пожалуйста.", flag: "Can I have some water, please?" }
+  ];
+  var ORDER = ["checkin", "security", "gate", "plane"];
+  var SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path class="w" d="M15.4 9.3a4 4 0 0 1 0 5.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path class="w" d="M18.1 6.9a7.4 7.4 0 0 1 0 10.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+  var $ = function (s) { return document.querySelector(s); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var slow = false;
+  try { slow = localStorage.getItem("ewb-slow") === "1"; } catch (e) {}
+
+  /* speech */
+  var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null, voice = null, playing = null;
+  var PREFER = ["Daniel", "Serena", "Kate", "Arthur", "Martha", "Google UK English Female", "Google UK English Male", "Sonia", "Libby", "Ryan", "Samantha", "Google US English"];
+  function pickVoice() {
+    if (!synth) return;
+    var en = (synth.getVoices() || []).filter(function (v) { return /^en([-_]|$)/i.test(v.lang); });
+    if (!en.length) return;
+    for (var i = 0; i < PREFER.length; i++) { var h = en.find(function (v) { return v.name.indexOf(PREFER[i]) !== -1; }); if (h) { voice = h; return; } }
+    voice = en.find(function (v) { return /GB/i.test(v.lang); }) || en[0];
+  }
+  if (synth) { pickVoice(); try { synth.onvoiceschanged = pickVoice; } catch (e) {} }
+  function unmark() { if (playing) { playing.classList.remove("is-playing"); playing = null; } }
+  /* speak a list of [text, button] in order; a new call replaces what is playing */
+  function speakAll(list) {
+    if (!synth || !list.length) return;
+    synth.cancel(); unmark(); if (!voice) pickVoice();
+    list.forEach(function (pair) {
+      var u = new SpeechSynthesisUtterance(pair[0]);
+      if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = "en-GB"; }
+      u.rate = slow ? 0.6 : 0.92;
+      u.onstart = function () { unmark(); if (pair[1]) { pair[1].classList.add("is-playing"); playing = pair[1]; } };
+      u.onend = u.onerror = function () { if (playing === pair[1]) unmark(); };
+      synth.speak(u);
+    });
+    try { synth.resume(); } catch (e) {}
+  }
+
+  /* flags shared with the word bank (same site) */
+  function addFlag(en) {
+    try {
+      var key = String(en).toLowerCase().replace(/ё/g, "е").trim();
+      var arr = JSON.parse(localStorage.getItem("elena-words:flags") || "[]");
+      if (!Array.isArray(arr)) arr = [];
+      if (arr.indexOf(key) === -1) { arr.push(key); localStorage.setItem("elena-words:flags", JSON.stringify(arr)); }
+    } catch (e) {}
+  }
+
+  var chat = $("#chat"), panel = $("#panel");
+  var step = -1, mistakes = 0, missed = [], scene = null;
+
+  function bubble(kind, whoKey, text, ru, showRu) {
+    var m = el("div", "msg " + kind);
+    m.append(el("span", "who", kind === "me" ? "Вы" : WHO[whoKey] || ""));
+    var b = el("button", "say"); b.type = "button"; b.setAttribute("aria-label", "Послушать: " + text);
+    var ico = el("span", "ico"); ico.innerHTML = SPEAKER;
+    b.append(ico, el("span", "line", text));
+    b.addEventListener("click", function () { speakAll([[text, b]]); });
+    m.append(b);
+    if (ru) {
+      var r = el("p", "ru", ru);
+      if (showRu) m.append(r);
+      else {
+        var t = el("button", "rubtn", "перевод"); t.type = "button";
+        t.addEventListener("click", function () { t.replaceWith(r); });
+        m.append(t);
+      }
+    }
+    chat.append(m);
+    return b;
+  }
+  function sceneNote(s) { chat.append(el("p", "scene", SCENES[s])); }
+  function updateBar(s) {
+    var idx = ORDER.indexOf(s);
+    document.querySelectorAll("#stages li").forEach(function (li) {
+      var k = ORDER.indexOf(li.dataset.s);
+      li.className = k < idx ? "done" : (k === idx ? "now" : "");
+    });
+    $("#count").textContent = step >= 0 && step < TURNS.length ? "Шаг " + (step + 1) + " из " + TURNS.length : "";
+  }
+  function keepInView() {
+    panel.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "end" });
+  }
+
+  function renderStart() {
+    chat.replaceChildren(); panel.replaceChildren(); step = -1; mistakes = 0; missed = []; scene = null;
+    updateBar("none");
+    panel.append(el("p", "start-title", "Ready to fly?"),
+      el("p", "start-text", "16 шагов: регистрация, досмотр, выход на посадку и самолёт. Ошибаться можно: просто попробуйте ещё раз."),
+      el("p", "start-text", "Фразы, в которых вы ошиблись, сами попадут в список «На повторение» в вашем словаре."));
+    var go = el("button", "next", "Начать"); go.type = "button";
+    go.addEventListener("click", next);
+    panel.append(go);
+  }
+
+  function next() {
+    step++;
+    if (step >= TURNS.length) return finish();
+    var t = TURNS[step];
+    if (t.scene !== scene) { scene = t.scene; sceneNote(scene); }
+    updateBar(scene);
+    var said = [];
+    if (t.line) { var b = bubble("staff", t.who, t.line, t.ru, false); said.push([t.line, b]); }
+    renderOptions(t);
+    speakAll(said);
+    keepInView();
+  }
+
+  function renderOptions(t) {
+    panel.replaceChildren();
+    if (t.task) panel.append(el("p", "task", t.task));
+    else panel.append(el("p", "task", t.gap ? "Вставьте слово:" : "Выберите ответ:"));
+    if (t.gap) {
+      var g = el("p", "gap"), parts = t.gap.split("___");
+      g.append(document.createTextNode(parts[0]), el("span", "blank"), document.createTextNode(parts[1] || ""));
+      panel.append(g);
+    }
+    var box = el("div", "opts"), hint = el("p", "hint"); hint.hidden = true;
+    t.options.forEach(function (o, k) {
+      var b = el("button", "opt", o); b.type = "button";
+      b.addEventListener("click", function () { choose(t, k, b, box, hint); });
+      box.append(b);
+    });
+    panel.append(box, hint);
+  }
+
+  function choose(t, k, btn, box, hint) {
+    if (btn.classList.contains("wrong")) return;
+    if (k !== t.correct) {
+      mistakes++; btn.classList.add("wrong"); btn.setAttribute("aria-disabled", "true");
+      hint.hidden = false; hint.textContent = "Не совсем. Попробуйте ещё раз.";
+      if (t.flag && missed.indexOf(t.flag) === -1) { missed.push(t.flag); addFlag(t.flag); }
+      return;
+    }
+    box.querySelectorAll(".opt").forEach(function (b) { b.disabled = true; });
+    btn.classList.add("right");
+    var reply = t.gap ? t.gap.replace("___", t.options[k]) : t.options[k];
+    var said = [[reply, bubble("me", null, reply, t.replyRu, true)]];
+    if (t.after) said.push([t.after, bubble("staff", t.afterWho || t.who, t.after, t.afterRu, false)]);
+    speakAll(said);
+    hint.hidden = true;
+    var go = el("button", "next", step === TURNS.length - 1 ? "Готово" : "Дальше →"); go.type = "button";
+    go.addEventListener("click", next);
+    panel.append(go);
+    keepInView();
+  }
+
+  function finish() {
+    document.querySelectorAll("#stages li").forEach(function (li) { li.className = "done"; });
+    $("#count").textContent = "Все " + TURNS.length + " шагов";
+    chat.append(el("p", "scene", "The plane takes off ✈"));
+    panel.replaceChildren();
+    panel.append(el("p", "done-title", "Welcome to Dubai!"));
+    panel.append(el("p", "done-text", mistakes === 0
+      ? "Вы прошли весь аэропорт без единой ошибки. Отлично!"
+      : "Вы прошли весь аэропорт. Ошибок: " + mistakes + ". Эти фразы теперь в списке «На повторение» в словаре:"));
+    if (missed.length) { var ul = el("ul", "missed"); missed.forEach(function (m) { ul.append(el("li", null, m)); }); panel.append(ul); }
+    panel.append(el("p", "done-text", "Сделайте скриншот этого экрана и пришлите Даше."));
+    var links = el("div", "links");
+    var again = el("button", "next", "Пройти ещё раз"); again.type = "button"; again.style.marginTop = "0";
+    again.addEventListener("click", function () { renderStart(); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); });
+    var dict = el("a", "ghost", "Открыть словарь"); dict.href = "./";
+    links.append(again, dict);
+    panel.append(links);
+    keepInView();
+  }
+
+  var slowBtn = $("#slow");
+  slowBtn.setAttribute("aria-pressed", String(slow));
+  slowBtn.addEventListener("click", function () {
+    slow = !slow; slowBtn.setAttribute("aria-pressed", String(slow));
+    try { localStorage.setItem("ewb-slow", slow ? "1" : "0"); } catch (e) {}
+  });
+
+  renderStart();
+})();
+</script>
+</body>
+</html>

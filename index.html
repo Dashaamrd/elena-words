@@ -176,6 +176,15 @@ h1 em { color: var(--garden); }
 .empty { margin: 40px 0; font-size: 17px; color: var(--muted); }
 .foot .wrap { padding-block: 48px 40px; font-size: 14px; color: var(--muted); }
 .foot p { margin: 0; max-width: 65ch; }
+#list { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 70px); }
+.lesson-index { margin-bottom: 28px; }
+.index-title { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--garden); }
+.index-list { list-style: none; margin: 0; padding: 0; }
+.index-item { display: flex; align-items: baseline; gap: 14px; width: 100%; padding: 12px 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; cursor: pointer; color: var(--ink); font-size: 16px; }
+.index-n { flex: none; width: 72px; font-weight: 700; color: var(--garden); font-variant-numeric: tabular-nums; }
+.index-t { min-width: 0; }
+.index-en { color: var(--muted); }
+.index-item:hover .index-t { color: var(--garden); }
 
 @media (max-width: 719px) {
   .hero .wrap { padding-block: 28px 12px; }
@@ -243,6 +252,7 @@ h1 em { color: var(--garden); }
 
 <footer class="foot">
   <div class="wrap">
+    <nav class="lesson-index" id="lesson-index" aria-label="Наши уроки"></nav>
     <p>Новые слова появляются здесь после каждого урока. Голос для озвучки берётся из вашего браузера, поэтому на телефоне и на компьютере он может звучать немного по-разному.</p>
   </div>
 </footer>
@@ -254,9 +264,10 @@ h1 em { color: var(--garden); }
 {
   "lessons": [
     {
-      "n": 1,
+      "n": 3,
       "date": "2026-11-27",
       "title": "Аэропорт: регистрация и досмотр",
+      "short": "Аэропорт",
       "titleEn": "At the airport: check-in and security",
       "blocks": [
         {
@@ -377,6 +388,157 @@ h1 em { color: var(--garden); }
           ]
         }
       ]
+    },
+    {
+      "n": 2,
+      "title": "Картины: «Молочница» и коты Эрмитажа",
+      "titleEn": "The Milkmaid and the Hermitage cats",
+      "short": "Молочница и коты",
+      "blocks": [
+        {
+          "id": "words",
+          "en": "Word bank",
+          "ru": "Главный словарь: «Молочница» Вермеера и коты Эрмитажа",
+          "unit": "words",
+          "sort": "alpha",
+          "groups": [
+            { "items": [
+              { "en": "pour milk", "ipa": "/ˌpɔː ˈmɪlk/", "ru": "наливать молоко", "ex": "The milkmaid pours milk into a bowl.", "exRu": "Молочница наливает молоко в миску." },
+              { "en": "jug", "ipa": "/dʒʌɡ/", "ru": "кувшин", "ex": "a jug of milk", "exRu": "кувшин молока" },
+              { "en": "cup", "ipa": "/kʌp/", "ru": "чашка", "ex": "a cup of tea", "exRu": "чашка чая" },
+              { "en": "full of light", "ipa": "/ˌfʊl əv ˈlaɪt/", "ru": "полный света", "ex": "The room is full of light.", "exRu": "Комната полна света." },
+              { "en": "take care of", "ipa": "/ˌteɪk ˈkeər əv/", "ru": "заботиться о", "ex": "Volunteers take care of the cats.", "exRu": "Волонтёры заботятся о котах." },
+              { "en": "basement", "ipa": "/ˈbeɪsmənt/", "ru": "подвал", "ex": "The cats live in the basement.", "exRu": "Коты живут в подвале." },
+              { "en": "catch mice", "ipa": "/ˌkætʃ ˈmaɪs/", "ru": "ловить мышей", "note": "одна мышь — mouse, много — mice", "ex": "Cats catch mice.", "exRu": "Коты ловят мышей." },
+              { "en": "guard", "ipa": "/ɡɑːd/", "ru": "охранник; охранять", "ex": "The cats guard the museum.", "exRu": "Коты охраняют музей." },
+              { "en": "feed", "ipa": "/fiːd/", "ru": "кормить", "ex": "Workers feed the cats every day.", "exRu": "Сотрудники кормят котов каждый день." },
+              { "en": "drawer", "ipa": "/drɔː/", "ru": "ящик (выдвижной)", "ex": "The keys are in the drawer.", "exRu": "Ключи в ящике." },
+              { "en": "work / workers", "ipa": "/wɜːk/ · /ˈwɜːkəz/", "ru": "работа, работать / работники", "ex": "The museum workers love the cats.", "exRu": "Сотрудники музея любят котов." }
+            ] }
+          ]
+        },
+        {
+          "id": "everyday",
+          "en": "Everyday English",
+          "ru": "Слова на каждый день, по алфавиту",
+          "unit": "words",
+          "sort": "alpha",
+          "groups": [
+            { "items": [
+              { "en": "weekend", "ipa": "/ˌwiːkˈend/", "ru": "выходные" },
+              { "en": "for", "ipa": "/fɔː/", "ru": "для; в течение", "ex": "a present for my daughter", "exRu": "подарок для дочери", "ex2": "for two hours", "ex2Ru": "в течение двух часов" },
+              { "en": "wake up", "ipa": "/ˌweɪk ˈʌp/", "ru": "просыпаться", "ex": "I wake up at seven.", "exRu": "Я просыпаюсь в семь." },
+              { "en": "get up", "ipa": "/ˌɡet ˈʌp/", "ru": "вставать (с кровати)", "ex": "I wake up at 7, but I get up at 7:30.", "exRu": "Я просыпаюсь в 7, но встаю в 7:30." },
+              { "en": "wake-up call", "ipa": "/ˈweɪk ʌp ˌkɔːl/", "ru": "звонок-будильник (в отеле)" },
+              { "en": "snow", "ipa": "/snəʊ/", "ru": "снег; идёт снег", "note": "It is snowing — снег идёт сейчас. It snows — снег бывает обычно, например зимой.", "ex": "It is snowing now.", "exRu": "Сейчас идёт снег.", "ex2": "It snows a lot in winter.", "ex2Ru": "Зимой часто идёт снег." },
+              { "en": "have / has", "ipa": "/hæv/ · /hæz/", "ru": "иметь, есть (у кого-то)", "note": "have — I, you, we, they; has — he, she, it", "ex": "I have a cat.", "exRu": "У меня есть кошка.", "ex2": "My daughter has a flat in Dubai.", "ex2Ru": "У моей дочери есть квартира в Дубае." },
+              { "en": "hot", "ipa": "/hɒt/", "ru": "горячий; жаркий", "ex": "hot tea", "exRu": "горячий чай", "ex2": "It's hot in Dubai.", "ex2Ru": "В Дубае жарко." },
+              { "en": "quiet", "ipa": "/ˈkwaɪət/", "ru": "тихий, спокойный", "note": "Не путать с quite [квайт] — довольно.", "ex": "The room is quiet.", "exRu": "В комнате тихо." },
+              { "en": "look", "ipa": "/lʊk/", "ru": "смотреть; выглядеть", "ex": "Look at the picture!", "exRu": "Посмотри на картину!", "ex2": "She looks calm.", "ex2Ru": "Она выглядит спокойной." },
+              { "en": "even", "ipa": "/ˈiːvn/", "ru": "даже", "ex": "Even the bread looks real!", "exRu": "Даже хлеб выглядит настоящим!" },
+              { "en": "made", "ipa": "/meɪd/", "ru": "сделал(а)", "note": "make → made", "ex": "Who made this painting?", "exRu": "Кто написал эту картину?" },
+              { "en": "said", "ipa": "/sed/", "ru": "сказал(а)", "note": "say → said, читается [сэд]", "ex": "She said: “Thank you.”", "exRu": "Она сказала: «Спасибо»." },
+              { "en": "here / there", "ipa": "/hɪə/ · /ðeə/", "ru": "здесь / там", "ex": "The cats sleep here.", "exRu": "Коты спят здесь.", "ex2": "The paintings are there.", "ex2Ru": "Картины там." },
+              { "en": "five", "ipa": "/faɪv/", "ru": "пять · 5" },
+              { "en": "fifteen", "ipa": "/ˌfɪfˈtiːn/", "ru": "пятнадцать · 15", "note": "ударение в конце: fif-TEEN" },
+              { "en": "fifty", "ipa": "/ˈfɪfti/", "ru": "пятьдесят · 50", "note": "ударение в начале: FIF-ty. 15 и 50 легко спутать на слух." },
+              { "en": "five hundred", "ipa": "/ˌfaɪv ˈhʌndrəd/", "ru": "пятьсот · 500", "note": "hundred без -s" }
+            ] }
+          ]
+        },
+        {
+          "id": "phrases",
+          "en": "Phrases",
+          "ru": "Фразы с урока",
+          "unit": "phrases",
+          "groups": [
+            { "phrase": true, "items": [
+              { "en": "Are you tired?", "ipa": "/ɑː juː ˈtaɪəd/", "ru": "Ты устала? Вы устали?", "a": "Yes, a little.", "aIpa": "/ˈjes ə ˈlɪtl/", "aRu": "Да, немного." },
+              { "en": "What do you do at the weekend?", "ipa": "/ˈwɒt də juː ˈduː ət ðə ˌwiːkˈend/", "ru": "Что вы делаете в выходные?" },
+              { "en": "Can I have a wake-up call at six, please?", "ipa": "/kən aɪ ˈhæv ə ˈweɪk ʌp ˌkɔːl ət ˈsɪks ˌpliːz/", "ru": "Можно звонок-будильник в шесть, пожалуйста?", "note": "так просят на ресепшене в отеле" }
+            ] }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 1,
+      "title": "Картины: два Лувра",
+      "titleEn": "Stories behind paintings",
+      "short": "Картины",
+      "blocks": [
+        {
+          "id": "words",
+          "en": "Word bank",
+          "ru": "Главный словарь: картины и музеи",
+          "unit": "words",
+          "sort": "alpha",
+          "groups": [
+            { "items": [
+              { "en": "beautiful", "ipa": "/ˈbjuːtɪfl/", "ru": "красивый" },
+              { "en": "bright", "ipa": "/braɪt/", "ru": "яркий" },
+              { "en": "crowd", "ipa": "/kraʊd/", "ru": "толпа" },
+              { "en": "dome", "ipa": "/dəʊm/", "ru": "купол" },
+              { "en": "entrance", "ipa": "/ˈentrəns/", "ru": "вход" },
+              { "en": "exhibition", "ipa": "/ˌeksɪˈbɪʃn/", "ru": "выставка", "ex": "an exhibition of Vasnetsov's paintings", "exRu": "выставка картин Васнецова" },
+              { "en": "famous", "ipa": "/ˈfeɪməs/", "ru": "знаменитый" },
+              { "en": "huge", "ipa": "/hjuːdʒ/", "ru": "огромный" },
+              { "en": "painting", "ipa": "/ˈpeɪntɪŋ/", "ru": "картина" },
+              { "en": "screaming", "ipa": "/ˈskriːmɪŋ/", "ru": "кричащий" },
+              { "en": "small", "ipa": "/smɔːl/", "ru": "маленький" },
+              { "en": "smile", "ipa": "/smaɪl/", "ru": "улыбка; улыбаться" },
+              { "en": "stars", "ipa": "/stɑːz/", "ru": "звёзды" },
+              { "en": "terrifying", "ipa": "/ˈterɪfaɪɪŋ/", "ru": "пугающий" }
+            ] }
+          ]
+        },
+        {
+          "id": "everyday",
+          "en": "Everyday English",
+          "ru": "Слова на каждый день, по алфавиту",
+          "unit": "words",
+          "sort": "alpha",
+          "groups": [
+            { "items": [
+              { "en": "an answer", "ipa": "/ən ˈɑːnsə/", "ru": "ответ" },
+              { "en": "a question", "ipa": "/ə ˈkwestʃən/", "ru": "вопрос" },
+              { "en": "become", "ipa": "/bɪˈkʌm/", "ru": "становиться" },
+              { "en": "different", "ipa": "/ˈdɪfrənt/", "ru": "разный, другой" },
+              { "en": "difficult", "ipa": "/ˈdɪfɪkəlt/", "ru": "трудный" },
+              { "en": "education", "ipa": "/ˌedʒuˈkeɪʃn/", "ru": "образование" },
+              { "en": "educational", "ipa": "/ˌedʒuˈkeɪʃənl/", "ru": "образовательный, познавательный" },
+              { "en": "favourite", "ipa": "/ˈfeɪvərɪt/", "ru": "любимый" },
+              { "en": "have / has", "ipa": "/hæv/ · /hæz/", "ru": "иметь", "note": "have — I, you, we, they; has — he, she, it" },
+              { "en": "hobby", "ipa": "/ˈhɒbi/", "ru": "хобби" },
+              { "en": "home / house", "ipa": "/həʊm/ · /haʊs/", "ru": "дом", "note": "home — где живёшь, house — здание" },
+              { "en": "I am sick / I am ill", "ipa": "/aɪ æm ˈsɪk/ · /aɪ æm ˈɪl/", "ru": "я болею" },
+              { "en": "lesson", "ipa": "/ˈlesn/", "ru": "урок" },
+              { "en": "rain", "ipa": "/reɪn/", "ru": "дождь" },
+              { "en": "sew", "ipa": "/səʊ/", "ru": "шить", "note": "читается «соу»" },
+              { "en": "today", "ipa": "/təˈdeɪ/", "ru": "сегодня" },
+              { "en": "United Arab Emirates", "ipa": "/juˌnaɪtɪd ˌærəb ˈemɪrəts/", "ru": "Объединённые Арабские Эмираты" }
+            ] }
+          ]
+        },
+        {
+          "id": "phrases",
+          "en": "Phrases",
+          "ru": "Фразы с урока",
+          "unit": "phrases",
+          "groups": [
+            { "phrase": true, "items": [
+              { "en": "Altay is sleeping.", "ipa": "/ˈæltaɪ ɪz ˈsliːpɪŋ/", "ru": "Алтай спит." },
+              { "en": "He is 11 months old.", "ipa": "/hi ɪz ɪˈlevn ˈmʌnθs ˈəʊld/", "ru": "Ему 11 месяцев." },
+              { "en": "I think you have a dog.", "ipa": "/aɪ ˈθɪŋk juː ˈhæv ə ˈdɒɡ/", "ru": "Я думаю, у тебя есть собака." },
+              { "en": "It is false.", "ipa": "/ɪt ɪz ˈfɔːls/", "ru": "Это неправда." },
+              { "en": "Can you explain why?", "ipa": "/kən juː ɪkˈspleɪn ˈwaɪ/", "ru": "Можешь объяснить почему?" },
+              { "en": "I like picture number 5.", "ipa": "/aɪ ˈlaɪk ˈpɪktʃə ˌnʌmbə ˈfaɪv/", "ru": "Мне нравится картина номер 5." },
+              { "en": "I went to the museum last year.", "ipa": "/aɪ ˈwent tə ðə mjuˈziːəm ˌlɑːst ˈjɪə/", "ru": "Я ходила в музей в прошлом году.", "note": "Past Simple: go → went" },
+              { "en": "My dog's name is Altay.", "ipa": "/maɪ ˈdɒɡz ˈneɪm ɪz ˈæltaɪ/", "ru": "Мою собаку зовут Алтай." }
+            ] }
+          ]
+        }
+      ]
     }
   ]
 }
@@ -454,7 +616,7 @@ h1 em { color: var(--garden); }
     if (step) ico.append(el("b", null, String(step)));
     ico.insertAdjacentHTML("beforeend", SPEAKER);
     b.append(ico);
-    b.addEventListener("click", function () { speak(text, b); });
+    b.addEventListener("click", function () { speak(text.replace(/\s*\/\s*/g, ", "), b); });
     return b;
   }
   function revealable(node, li) {
@@ -509,13 +671,14 @@ h1 em { color: var(--garden); }
     var num = el("div", "stub-num");
     num.append(el("span", "stub-k", "Lesson"), el("b", "stub-n", String(lesson.n).padStart(2, "0")));
     var body = el("div", "stub-body"); var n = countLesson(lesson);
-    body.append(el("p", "stub-meta", fmtDate(lesson.date) + " · " + n + " " + plural(n, UNITS.all)), el("h2", "stub-title", "Урок " + lesson.n + " · " + lesson.title));
+    body.append(el("p", "stub-meta", (lesson.date ? fmtDate(lesson.date) + " · " : "") + n + " " + plural(n, UNITS.all)),el("h2", "stub-title", "Урок " + lesson.n + " · " + lesson.title));
     if (lesson.titleEn) body.append(el("p", "stub-en", lesson.titleEn));
     h.append(num, body);
     return h;
   }
   function matches(it, q) { return [it.en, it.ru, it.ex, it.exRu, it.ex2, it.ex2Ru, it.a, it.aRu, it.note].some(function (s) { return norm(s).indexOf(q) !== -1; }); }
-  function byEn(a, b) { return a.en.localeCompare(b.en, "en", { sensitivity: "base" }); }
+  function sortKey(s) { return String(s).toLowerCase().replace(/^(a|an|the|to)\s+/, ""); }
+  function byEn(a, b) { return sortKey(a.en).localeCompare(sortKey(b.en), "en", { sensitivity: "base" }); }
 
   var observer = null;
   function render() {
@@ -639,7 +802,7 @@ h1 em { color: var(--garden); }
 
   function renderChips() {
     var box = $("#lessons"); box.replaceChildren();
-    var opts = [["all", "Все уроки"]].concat(DATA.lessons.slice().sort(function (a, b) { return a.n - b.n; }).map(function (l) { return [String(l.n), "Урок " + l.n]; }));
+    var opts = [["all", "Все уроки"]].concat(DATA.lessons.slice().sort(function (a, b) { return a.n - b.n; }).map(function (l) { return [String(l.n), "Урок " + l.n + (l.short ? " · " + l.short : "")]; }));
     opts.forEach(function (o) {
       var c = el("button", "chip", o[1]); c.type = "button";
       c.setAttribute("aria-pressed", String(state.lesson === o[0]));
@@ -651,8 +814,8 @@ h1 em { color: var(--garden); }
   function renderStats() {
     var total = DATA.lessons.reduce(function (s, l) { return s + countLesson(l); }, 0);
     var n = DATA.lessons.length;
-    var last = DATA.lessons.reduce(function (a, b) { return a.date > b.date ? a : b; });
-    $("#stats").textContent = total + " " + plural(total, UNITS.all) + " · " + n + " " + plural(n, LESSONS) + " · обновлено " + fmtDate(last.date);
+    var dates = DATA.lessons.map(function (l) { return l.date; }).filter(Boolean).sort();
+    $("#stats").textContent = total + " " + plural(total, UNITS.all) + " · " + n + " " + plural(n, LESSONS) + (dates.length ? " · обновлено " + fmtDate(dates[dates.length - 1]) : "");
   }
 
   function bindToggle(id, key) {
@@ -674,7 +837,25 @@ h1 em { color: var(--garden); }
   window.addEventListener("scroll", onScroll, { passive: true });
   totop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); });
 
-  renderStats(); renderChips(); renderNav(); render(); onScroll();
+  function renderIndex() {
+    var box = $("#lesson-index"); box.replaceChildren();
+    box.append(el("p", "index-title", "Наши уроки"));
+    var ul = el("ul", "index-list");
+    DATA.lessons.slice().sort(function (a, b) { return a.n - b.n; }).forEach(function (l) {
+      var li = el("li"), b = el("button", "index-item"); b.type = "button";
+      var t = el("span", "index-t", l.title);
+      if (l.titleEn) { t.append(document.createTextNode(" · ")); t.append(el("span", "index-en", l.titleEn)); }
+      b.append(el("span", "index-n", "Урок " + l.n), t);
+      b.addEventListener("click", function () {
+        state.lesson = String(l.n); renderChips(); render();
+        $("#list").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      });
+      li.append(b); ul.append(li);
+    });
+    box.append(ul);
+  }
+
+  renderStats(); renderChips(); renderNav(); renderIndex(); render(); onScroll();
 })();
 </script>
 </body>

@@ -161,9 +161,9 @@ h1 em { color: var(--garden); }
   <section id="menu">
     <div class="top">
       <a class="back" href="https://dashaamrd.github.io/elena-words/">← Word Bank</a>
-      <p class="eyebrow">English for travel · Elena · тема «Аэропорт»</p>
+      <p class="eyebrow">Домашнее задание · тема «Аэропорт»</p>
       <h1>Airport <em>Games</em></h1>
-      <p class="lede">Игры и задания по всем словам и выражениям темы. Можно играть на телефоне и на компьютере, в любом порядке. За каждую игру — до трёх звёзд.</p>
+      <p class="lede">Домашка по всей теме: слова и выражения в играх. Играйте на телефоне или на компьютере, в любом порядке. Каждый раз задания новые: игра не повторяется, пока не пройдёт весь свой набор. За каждую игру — до трёх звёзд.</p>
       <div class="total">
         <span>Ваши звёзды: <b id="stars-total">0</b> из <span id="stars-max">0</span></span>
         <span class="opts-len" role="group" aria-label="Сколько заданий в игре">Заданий в игре:
@@ -341,6 +341,15 @@ h1 em { color: var(--garden); }
     { "ru": "На досмотре сотрудник просит:", "a": "Please take off your shoes and belt.", "o": ["Please fasten your seat belt.", "Chicken or fish?"] }
   ],
   "routes": [
+    {"title": "Онлайн-регистрация", "steps": [{"en": "open the airline app", "ru": "открыть приложение авиакомпании"}, {"en": "check in online", "ru": "зарегистрироваться онлайн"}, {"en": "choose a seat", "ru": "выбрать место"}, {"en": "download your boarding pass", "ru": "скачать посадочный"}, {"en": "print a paper copy, just in case", "ru": "распечатать копию на всякий случай"}]},
+    {"title": "Досмотр", "steps": [{"en": "join the queue at security", "ru": "встать в очередь на досмотр"}, {"en": "put your things in a tray", "ru": "положить вещи в лоток"}, {"en": "walk through the scanner", "ru": "пройти через рамку"}, {"en": "take your things from the tray", "ru": "забрать вещи из лотка"}, {"en": "put your shoes back on", "ru": "снова надеть обувь"}]},
+    {"title": "Посадка", "steps": [{"en": "hear the announcement", "ru": "услышать объявление"}, {"en": "go to the gate", "ru": "пройти к выходу"}, {"en": "show your passport and boarding pass", "ru": "показать паспорт и посадочный"}, {"en": "get on the plane", "ru": "сесть в самолёт"}, {"en": "find your seat", "ru": "найти своё место"}]},
+    {"title": "Перед взлётом", "steps": [{"en": "find your seat", "ru": "найти своё место"}, {"en": "put your bag in the overhead locker", "ru": "убрать сумку на полку"}, {"en": "sit down", "ru": "сесть"}, {"en": "fasten your seat belt", "ru": "пристегнуть ремень"}, {"en": "the plane takes off", "ru": "самолёт взлетает"}]},
+    {"title": "Паспортный контроль в Дубае", "steps": [{"en": "get off the plane", "ru": "выйти из самолёта"}, {"en": "follow the signs to passport control", "ru": "идти по указателям к паспортному контролю"}, {"en": "show your passport", "ru": "показать паспорт"}, {"en": "look at the camera", "ru": "посмотреть в камеру"}, {"en": "get your passport back", "ru": "получить паспорт обратно"}, {"en": "go to baggage claim", "ru": "пойти на выдачу багажа"}]},
+    {"title": "Таможня в Дубае", "steps": [{"en": "collect your suitcase", "ru": "забрать чемодан"}, {"en": "put it on a trolley", "ru": "поставить его на тележку"}, {"en": "go to customs", "ru": "пойти на таможню"}, {"en": "put your bags on the scanner", "ru": "поставить сумки на сканер"}, {"en": "take your bags", "ru": "забрать сумки"}, {"en": "walk to arrivals", "ru": "выйти в зону прилёта"}]},
+    {"title": "Чемодан не приехал", "steps": [{"en": "wait at baggage claim", "ru": "ждать на выдаче багажа"}, {"en": "your suitcase doesn't arrive", "ru": "чемодан не приезжает"}, {"en": "go to the lost luggage office", "ru": "пойти в бюро потерянного багажа"}, {"en": "describe your suitcase", "ru": "описать чемодан"}, {"en": "fill in a form", "ru": "заполнить бланк"}, {"en": "wait for a call", "ru": "ждать звонка"}]},
+    {"title": "Такси до отеля", "steps": [{"en": "follow the signs to the taxi rank", "ru": "идти по указателям к стоянке такси"}, {"en": "wait in the queue", "ru": "подождать в очереди"}, {"en": "get in the taxi", "ru": "сесть в такси"}, {"en": "show the address on your phone", "ru": "показать адрес в телефоне"}, {"en": "pay by card", "ru": "заплатить картой"}, {"en": "get out of the taxi", "ru": "выйти из такси"}]},
+    {"title": "Деньги и связь", "steps": [{"en": "find an exchange office", "ru": "найти обменный пункт"}, {"en": "change money", "ru": "поменять деньги"}, {"en": "get your dirhams", "ru": "получить дирхамы"}, {"en": "buy a SIM card", "ru": "купить сим-карту"}, {"en": "call your daughter", "ru": "позвонить дочери"}]},
     { "title": "Перед поездкой", "steps": [
       { "en": "book a flight", "ru": "забронировать рейс" },
       { "en": "pack your suitcase", "ru": "собрать чемодан" },
@@ -386,6 +395,22 @@ h1 em { color: var(--garden); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function pick(a, n) { return shuffle(a).slice(0, n); }
+  /* Decks: every game draws tasks it has not shown yet (remembered in this browser).
+     Only when a whole deck has been played does it start over, so each replay brings new tasks. */
+  function deckKey(x) { return x.q ? x.q + "|" + (x.a || "") : x.title || x.en || x.ru; }
+  function draw(name, arr, n, avoid) {
+    var sk = "elena-train:seen:" + name, seen = {};
+    try { (JSON.parse(store.get(sk) || "[]") || []).forEach(function (k) { seen[k] = 1; }); } catch (e) {}
+    var out = [], taken = {};
+    function fresh() { return shuffle(arr).filter(function (x) { var k = deckKey(x); return !seen[k] && !taken[k] && !(avoid && avoid[k]); }); }
+    while (out.length < n) {
+      var pool = fresh();
+      if (!pool.length) { seen = {}; pool = fresh(); if (!pool.length) break; }
+      var x = pool[0], k = deckKey(x); out.push(x); taken[k] = 1; seen[k] = 1;
+    }
+    store.set(sk, JSON.stringify(Object.keys(seen)));
+    return out;
+  }
   function norm(s) { return String(s || "").toLowerCase().replace(/ё/g, "е"); }
   function clean(s) { return norm(s).replace(/[’']/g, "'").replace(/[-‐–]/g, " ").replace(/[^a-z' ]/g, "").replace(/\s+/g, " ").trim(); }
   var store = {
@@ -431,19 +456,19 @@ h1 em { color: var(--garden); }
     return shuffle(pool).filter(function (x) { var k = norm(x[field]); if (seen[k] || norm(x.ru) === norm(item.ru) || norm(x.en) === norm(item.en)) return false; seen[k] = 1; return true; }).slice(0, n).map(function (x) { return x[field]; });
   }
   var GEN = {
-    verb: function () { var d = pick(H.drill, 1)[0];
+    verb: function (av) { var d = draw("verb", H.drill, 1, av)[0];
       return { type: "choice", kind: "Подбери глагол", ru: d.ru, gapq: d.q, answer: d.a, options: shuffle([d.a].concat(d.o)), full: d.q.replace("___", d.a), tip: d.tip, k: (D.drillKeys || {})[d.q + "|" + d.a], mru: d.ru }; },
-    word: function () { var w = pick(D.words, 1)[0];
+    word: function (av) { var w = draw("word", D.words, 1, av)[0];
       return { type: "choice", kind: "Как это по-английски?", q: w.ru, answer: w.en, options: shuffle([w.en].concat(others(D.words, w, "en", 3))), full: w.en, k: w.k, mru: w.ru, enOpts: true }; },
-    expr: function () { var w = pick(D.expr, 1)[0];
+    expr: function (av) { var w = draw("expr", D.expr, 1, av)[0];
       return { type: "choice", kind: "Выбери выражение", q: w.ru, answer: w.en, options: shuffle([w.en].concat(others(D.expr, w, "en", 3))), full: w.en, k: w.k, mru: w.ru, enOpts: true }; },
-    listen: function () { var w = pick(D.words.concat(D.expr), 1)[0], pool = D.words.concat(D.expr);
+    listen: function (av) { var w = draw("listen", D.words.concat(D.expr), 1, av)[0], pool = D.words.concat(D.expr);
       return { type: "listen", kind: "Послушай и выбери перевод", say: w.en, answer: w.ru, options: shuffle([w.ru].concat(others(pool, w, "ru", 3))), full: w.en, k: w.k, mru: w.ru }; },
-    type: function () { var s = pick(D.gaps, 1)[0];
+    type: function (av) { var s = draw("type", D.gaps, 1, av)[0];
       return { type: "type", kind: "Впиши слово", gapq: s.q, ru: s.ru, answer: s.a, full: s.q.replace("___", s.a), k: s.k, mru: s.ru }; },
-    order: function () { var s = pick(D.sents, 1)[0];
+    order: function (av) { var s = draw("order", D.sents, 1, av)[0];
       return { type: "order", kind: "Собери предложение", ru: s.ru, answer: s.en, full: s.en, k: s.k, mru: s.ru }; },
-    situation: function () { var s = pick(H.situations, 1)[0];
+    situation: function (av) { var s = draw("situation", H.situations, 1, av)[0];
       return { type: "choice", kind: "Что вы скажете?", q: s.ru, answer: s.a, options: shuffle([s.a].concat(s.o)), full: s.a, mru: s.ru, enOpts: true }; }
   };
   var GAMES = [
@@ -488,8 +513,8 @@ h1 em { color: var(--garden); }
 
   function start(g) {
     var tasks = [];
-    if (g.special === "match") tasks = [0, 1, 2].map(function () { return { type: "match", kind: "Найди пары", pairs: pick(D.words.concat(D.expr.filter(function (x) { return x.en.length < 26; })), 6) }; });
-    else if (g.special === "route") tasks = shuffle(H.routes).map(function (r) { return { type: "route", kind: "Весь путь по порядку", route: r }; });
+    if (g.special === "match") { var mp = draw("match", D.words.concat(D.expr.filter(function (x) { return x.en.length < 26; })), 18); tasks = [0, 6, 12].map(function (i) { return { type: "match", kind: "Найди пары", pairs: mp.slice(i, i + 6) }; }); }
+    else if (g.special === "route") tasks = draw("route", H.routes, 4).map(function (r) { return { type: "route", kind: "Весь путь по порядку", route: r }; });
     else {
       var used = {}, guard = 0, n = g.exam ? 20 : len;
       var gens = g.gen.filter(function (k) { return k !== "listen" || synth; });

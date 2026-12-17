@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Airport Games · Elena</title>
+<meta name="description" content="Игры и задания по теме «Аэропорт»: слова, выражения, фразовые глаголы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one column, same tokens as the word bank. Menu view: a grid of game cards, an exam card, a homework archive. Game view: progress bar, one task at a time, result screen with mistakes. */
+:root {
+  color-scheme: light;
+  --paper: #FBFAF7; --card: #FFFFFF; --sand: #EDE3D3; --ink: #161616; --muted: #5F625B; --line: #E4DED3;
+  --garden: #2D5A44; --garden-soft: #E1EBE4; --on-garden: #FBFAF7; --cherry: #A3303B; --on-cherry: #FFFFFF; --sky: #DFE9F3; --rose: #F3E1E1; --gold: #B7861F;
+  --f-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-body: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111512; --card: #171D19; --sand: #29271F; --ink: #ECE8DF; --muted: #A2A99F; --line: #2B332D;
+    --garden: #93C7A8; --garden-soft: #1F2E25; --on-garden: #111512; --cherry: #EE8A92; --on-cherry: #111512; --sky: #1D2833; --rose: #33232A; --gold: #E2B653;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5; }
+[hidden] { display: none !important; }
+.wrap { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--garden); outline-offset: 3px; border-radius: 6px; }
+a { color: var(--garden); }
+
+.top { padding-block: 18px 4px; }
+.back { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--garden); text-decoration: none; background: none; border: 0; padding: 0; cursor: pointer; }
+.back:hover { text-decoration: underline; }
+.eyebrow { margin: 6px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--garden); }
+h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(44px, 8vw, 72px); line-height: 1; }
+h1 em { color: var(--garden); }
+.lede { margin: 12px 0 0; max-width: 60ch; font-size: 18px; }
+.total { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 18px 0 0; padding: 14px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; font-size: 15px; }
+.total b { font-family: var(--f-display); font-weight: 400; font-size: 30px; color: var(--gold); line-height: 1; }
+.opts-len { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.len { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); cursor: pointer; font-size: 14px; font-weight: 600; }
+.len[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.nospeech { margin: 10px 0 0; font-size: 14px; color: var(--cherry); }
+
+.sec-t { margin: 36px 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--garden); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.game { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 150px; padding: 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--tint, var(--card)); text-align: left; cursor: pointer; text-decoration: none; color: var(--ink); }
+.game:hover { border-color: var(--garden); transform: translateY(-1px); }
+.game:disabled { opacity: .5; cursor: default; transform: none; }
+.g-n { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--garden); }
+.g-en { font-family: var(--f-display); font-size: 28px; line-height: 1.05; }
+.g-ru { font-size: 15px; font-weight: 600; }
+.g-d { font-size: 14px; color: var(--muted); }
+.g-stars { margin-top: auto; padding-top: 8px; font-size: 18px; letter-spacing: 2px; color: var(--gold); }
+.g-stars .off { color: color-mix(in srgb, var(--muted) 40%, transparent); }
+.game.exam { grid-column: 1 / -1; background: var(--garden); color: var(--on-garden); border-color: var(--garden); min-height: 0; }
+.game.exam .g-n, .game.exam .g-d { color: var(--on-garden); opacity: .85; }
+.game.exam .g-stars .off { color: color-mix(in srgb, var(--on-garden) 35%, transparent); }
+
+/* Game view */
+.play-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.play-title { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 34px; line-height: 1.1; }
+.counter { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar { height: 8px; margin: 12px 0 0; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--garden); border-radius: 99px; transition: width .25s; }
+.task { margin-top: 18px; padding: 24px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+.t-kind { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--garden); }
+.t-ru { margin: 10px 0 0; font-size: 18px; }
+.t-q { margin: 8px 0 0; font-family: var(--f-display); font-size: clamp(28px, 5vw, 40px); line-height: 1.2; overflow-wrap: anywhere; }
+.t-q .gap { display: inline-block; min-width: 2.6em; border-bottom: 3px solid var(--garden); color: var(--garden); text-align: center; }
+.choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 20px; }
+.choice { min-height: 54px; padding: 10px 16px; border-radius: 14px; border: 2px solid var(--line); background: var(--paper); cursor: pointer; font-size: 17px; font-weight: 600; text-align: left; line-height: 1.3; }
+.choice:hover:not(:disabled) { border-color: var(--garden); }
+.choice.right { background: var(--garden); border-color: var(--garden); color: var(--on-garden); }
+.choice.wrong { background: var(--cherry); border-color: var(--cherry); color: var(--on-cherry); }
+.choice:disabled { cursor: default; }
+.big-say { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; min-height: 64px; padding: 0 24px 0 14px; border-radius: 999px; border: 0; background: var(--garden); color: var(--on-garden); cursor: pointer; font-size: 18px; font-weight: 600; }
+.big-say svg { width: 34px; height: 34px; }
+.mini { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--garden-soft); color: var(--garden); cursor: pointer; vertical-align: middle; }
+.mini svg { width: 20px; height: 20px; }
+.feedback { min-height: 26px; margin: 16px 0 0; font-size: 16px; }
+.feedback.ok { color: var(--garden); font-weight: 600; }
+.feedback.no { color: var(--cherry); font-weight: 600; }
+.feedback .full { display: block; margin-top: 4px; font-family: var(--f-display); font-size: 22px; font-weight: 400; color: var(--ink); font-style: italic; }
+.feedback .tip { display: block; margin-top: 2px; font-weight: 400; color: var(--muted); font-size: 15px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.btn { min-height: 48px; padding: 0 22px; border-radius: 999px; border: 0; background: var(--ink); color: var(--paper); cursor: pointer; font-size: 16px; font-weight: 600; }
+.btn.soft { background: var(--garden-soft); color: var(--garden); }
+.btn.green { background: var(--garden); color: var(--on-garden); }
+.btn:disabled { opacity: .45; cursor: default; }
+
+.typein { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.typein input { flex: 1 1 220px; min-width: 0; height: 52px; padding: 0 16px; border-radius: 14px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; font-size: 20px; }
+.typein input:focus { outline: 0; border-color: var(--garden); }
+.typein input.right { border-color: var(--garden); }
+.typein input.wrong { border-color: var(--cherry); }
+.hint { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+
+.built { display: flex; flex-wrap: wrap; gap: 8px; min-height: 62px; margin-top: 18px; padding: 10px; border-radius: 14px; border: 2px dashed var(--line); }
+.built.right { border-color: var(--garden); border-style: solid; }
+.built.wrong { border-color: var(--cherry); border-style: solid; }
+.pool { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tile { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 2px solid var(--line); background: var(--paper); cursor: pointer; font-family: var(--f-display); font-size: 22px; }
+.tile:hover:not(:disabled) { border-color: var(--garden); }
+.tile.used { visibility: hidden; }
+.built .tile { background: var(--garden-soft); border-color: var(--garden-soft); }
+
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.mcol { display: flex; flex-direction: column; gap: 10px; }
+.mtile { min-height: 56px; padding: 8px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--paper); cursor: pointer; text-align: left; font-size: 16px; line-height: 1.25; }
+.mtile.en { font-family: var(--f-display); font-size: 21px; }
+.mtile.sel { border-color: var(--garden); background: var(--garden-soft); }
+.mtile.done { background: var(--garden); border-color: var(--garden); color: var(--on-garden); cursor: default; opacity: .55; }
+.mtile.bad { border-color: var(--cherry); background: var(--rose); }
+
+.route { list-style: none; margin: 18px 0 0; padding: 0; counter-reset: step; display: flex; flex-direction: column; gap: 8px; }
+.route li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; background: var(--garden-soft); }
+.route li::before { counter-increment: step; content: counter(step); flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--garden); color: var(--on-garden); font-weight: 700; font-size: 14px; }
+.route .r-en { font-family: var(--f-display); font-size: 21px; line-height: 1.2; }
+.route .r-ru { font-size: 14px; color: var(--muted); }
+.steps { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.step { display: flex; flex-direction: column; align-items: flex-start; padding: 10px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--paper); cursor: pointer; text-align: left; }
+.step:hover { border-color: var(--garden); }
+.step.bad { border-color: var(--cherry); background: var(--rose); }
+.step .r-en { font-family: var(--f-display); font-size: 21px; line-height: 1.2; }
+.step .r-ru { font-size: 14px; color: var(--muted); }
+
+.result { text-align: left; }
+.r-stars { font-size: 44px; letter-spacing: 6px; color: var(--gold); line-height: 1; }
+.r-stars .off { color: color-mix(in srgb, var(--muted) 35%, transparent); }
+.r-score { margin: 10px 0 0; font-family: var(--f-display); font-size: 54px; line-height: 1; color: var(--garden); }
+.r-msg { margin: 8px 0 0; font-size: 17px; }
+.mist { list-style: none; margin: 18px 0 0; padding: 0; }
+.mist li { padding: 10px 0; border-top: 1px solid var(--line); }
+.mist .m-en { font-family: var(--f-display); font-size: 21px; }
+.mist .m-ru { display: block; font-size: 14px; color: var(--muted); }
+
+.foot { padding-block: 40px; font-size: 14px; color: var(--muted); }
+@media (max-width: 600px) {
+  .lede { font-size: 16px; }
+  .task { padding: 20px 16px; }
+  .choices { grid-template-columns: 1fr; }
+  .match { gap: 8px; }
+  .mtile { font-size: 14px; padding: 8px 10px; }
+  .mtile.en { font-size: 18px; }
+  .opts-len { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } .game:hover { transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- MENU -->
+  <section id="menu">
+    <div class="top">
+      <a class="back" href="https://dashaamrd.github.io/elena-words/">← Word Bank</a>
+      <p class="eyebrow">English for travel · Elena · тема «Аэропорт»</p>
+      <h1>Airport <em>Games</em></h1>
+      <p class="lede">Игры и задания по всем словам и выражениям темы. Можно играть на телефоне и на компьютере, в любом порядке. За каждую игру — до трёх звёзд.</p>
+      <div class="total">
+        <span>Ваши звёзды: <b id="stars-total">0</b> из <span id="stars-max">0</span></span>
+        <span class="opts-len" role="group" aria-label="Сколько заданий в игре">Заданий в игре:
+          <button type="button" class="len" data-len="10">10</button>
+          <button type="button" class="len" data-len="20">20</button>
+        </span>
+      </div>
+      <p class="nospeech" id="nospeech" hidden>В этом браузере нет озвучки, поэтому игра «Послушай» выключена. Откройте страницу в Safari или Chrome.</p>
+    </div>
+    <p class="sec-t">Игры</p>
+    <div class="grid" id="games"></div>
+    <p class="sec-t">Архив домашек</p>
+    <div class="grid">
+      <a class="game" href="https://dashaamrd.github.io/elena-words/airport.html" style="--tint: var(--sand)">
+        <span class="g-n">Урок 3 · домашка</span><span class="g-en">Your way to Dubai</span><span class="g-ru">Игра-диалог в аэропорту</span><span class="g-d">Пройти весь путь до Дубая и ответить сотрудникам.</span>
+      </a>
+    </div>
+    <p class="foot">Ошибки из любой игры можно одной кнопкой отправить в список «На повторение» в словаре. Звёзды сохраняются в этом браузере.</p>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" hidden>
+    <div class="top"><button type="button" class="back" id="quit">← Все игры</button></div>
+    <div class="play-head"><h2 class="play-title" id="p-title"></h2><span class="counter" id="p-count"></span></div>
+    <div class="bar"><i id="p-bar"></i></div>
+    <div class="task" id="task" aria-live="polite"></div>
+  </section>
+</div>
+
+<!-- DATA. "words", "expr" and "sents" are filled from the word bank by build_training.py (do not edit by hand).
+     Hand-made: drill (verb gap: q, ru, a, o = wrong options, tip), situations (ru, a, o), routes (title, steps in the right order). -->
+<script type="application/json" id="data">
+{"words": [{"en": "empty seat", "ru": "свободное место", "k": "empty seat"}, {"en": "extra legroom", "ru": "больше места для ног", "k": "extra legroom"}, {"en": "charger", "ru": "зарядка, зарядное устройство", "k": "charger"}, {"en": "printed boarding pass", "ru": "распечатанный посадочный талон", "k": "printed boarding pass"}, {"en": "paper copy", "ru": "бумажная копия", "k": "paper copy"}, {"en": "digital pass", "ru": "электронный посадочный (в телефоне)", "k": "digital pass"}, {"en": "queue", "ru": "очередь", "k": "queue"}, {"en": "announcement", "ru": "объявление", "k": "announcement"}, {"en": "staff", "ru": "персонал, сотрудники", "k": "staff"}, {"en": "name tag", "ru": "бирка с именем (на сумке)", "k": "name tag"}, {"en": "cabin bag", "ru": "сумка в салон", "k": "cabin bag"}, {"en": "storm", "ru": "гроза, шторм", "k": "storm"}, {"en": "conference", "ru": "конференция", "k": "conference"}, {"en": "board / boarding", "ru": "садиться на борт (глагол) / посадка (сущ.)", "k": "board / boarding"}, {"en": "arrive / arrival", "ru": "прилетать, прибывать (глагол) / прилёт (сущ.)", "k": "arrive / arrival"}, {"en": "depart / departure", "ru": "вылетать (глагол) / вылет (сущ.)", "k": "depart / departure"}, {"en": "check in / check-in", "ru": "регистрироваться (глагол) / регистрация (сущ.)", "k": "check in / check-in"}, {"en": "land / landing", "ru": "приземляться (глагол) / посадка самолёта (сущ.)", "k": "land / landing"}, {"en": "delay / delayed", "ru": "задержка (сущ.) / задержанный, «задерживается» (прилаг.)", "k": "delay / delayed"}, {"en": "paint / painting", "ru": "писать красками (глагол) / картина (сущ.)", "k": "paint / painting"}, {"en": "as planned", "ru": "по плану", "k": "as planned"}, {"en": "beside", "ru": "рядом с", "k": "beside"}, {"en": "cheap", "ru": "дешёвый", "k": "cheap"}, {"en": "choose", "ru": "выбирать", "k": "choose"}, {"en": "collect", "ru": "забирать (багаж)", "k": "collect"}, {"en": "comfortable", "ru": "удобный", "k": "comfortable"}, {"en": "crowded", "ru": "переполненный, где много людей", "k": "crowded"}, {"en": "easily", "ru": "легко", "k": "easily"}, {"en": "expensive", "ru": "дорогой", "k": "expensive"}, {"en": "explore", "ru": "осматривать, исследовать", "k": "explore"}, {"en": "find", "ru": "находить", "k": "find"}, {"en": "information", "ru": "информация", "k": "information"}, {"en": "just in case", "ru": "на всякий случай", "k": "just in case"}, {"en": "light", "ru": "1) лёгкий; 2) свет", "k": "light"}, {"en": "miss", "ru": "опоздать на, пропустить; скучать", "k": "miss"}, {"en": "mood", "ru": "настроение", "k": "mood"}, {"en": "offer", "ru": "предлагать", "k": "offer"}, {"en": "appear / disappear", "ru": "появляться / исчезать", "k": "appear / disappear"}, {"en": "report", "ru": "сообщать, заявлять (о проблеме)", "k": "report"}, {"en": "save", "ru": "беречь, экономить; сохранять", "k": "save"}, {"en": "sign", "ru": "1) знак, указатель; 2) подписывать", "k": "sign"}, {"en": "similar", "ru": "похожий", "k": "similar"}, {"en": "stressful", "ru": "напряжённый, вызывающий стресс", "k": "stressful"}, {"en": "Thursday", "ru": "четверг", "k": "thursday"}, {"en": "trust", "ru": "доверять", "k": "trust"}, {"en": "unclear", "ru": "неясный, нечёткий", "k": "unclear"}, {"en": "flight attendant", "ru": "бортпроводник, бортпроводница", "k": "flight attendant"}, {"en": "seat belt", "ru": "ремень безопасности", "k": "seat belt"}, {"en": "overhead locker", "ru": "багажная полка", "k": "overhead locker"}, {"en": "tray table", "ru": "откидной столик", "k": "tray table"}, {"en": "pillow", "ru": "подушка", "k": "pillow"}, {"en": "landing", "ru": "посадка самолёта", "k": "landing"}, {"en": "arrivals", "ru": "прилёт, зона прилёта", "k": "arrivals"}, {"en": "customs", "ru": "таможня", "k": "customs"}, {"en": "trolley", "ru": "тележка для багажа", "k": "trolley"}, {"en": "lost luggage", "ru": "потерянный багаж", "k": "lost luggage"}, {"en": "duty free", "ru": "магазин дьюти-фри", "k": "duty free"}, {"en": "taxi rank", "ru": "стоянка такси", "k": "taxi rank"}, {"en": "gate", "ru": "выход на посадку", "k": "gate"}, {"en": "passport", "ru": "паспорт", "k": "passport"}, {"en": "boarding pass", "ru": "посадочный талон", "k": "boarding pass"}, {"en": "tray", "ru": "лоток на досмотре", "k": "tray"}, {"en": "security", "ru": "досмотр, контроль безопасности", "k": "security"}, {"en": "window seat", "ru": "место у окна", "k": "window seat"}, {"en": "baggage claim", "ru": "выдача багажа", "k": "baggage claim"}, {"en": "liquids", "ru": "жидкости", "k": "liquids"}, {"en": "departures board", "ru": "табло вылета", "k": "departures board"}, {"en": "hand luggage", "ru": "ручная кладь", "k": "hand luggage"}, {"en": "check-in desk", "ru": "стойка регистрации", "k": "check-in desk"}, {"en": "suitcase", "ru": "чемодан", "k": "suitcase"}, {"en": "plane", "ru": "самолёт", "k": "plane"}, {"en": "departure", "ru": "вылет, отправление", "k": "departure"}, {"en": "boarding", "ru": "посадка", "k": "boarding"}, {"en": "delay", "ru": "задержка", "k": "delay"}, {"en": "delayed", "ru": "задерживается", "k": "delayed"}, {"en": "on time", "ru": "вовремя", "k": "on time"}, {"en": "take off", "ru": "1) взлетать; 2) снимать (одежду)", "k": "take off"}, {"en": "take-off", "ru": "взлёт", "k": "take-off"}, {"en": "aisle seat", "ru": "место у прохода", "k": "aisle seat"}, {"en": "heavy suitcase", "ru": "тяжёлый чемодан", "k": "heavy suitcase"}, {"en": "make-up bag", "ru": "косметичка", "k": "make-up bag"}, {"en": "pill box", "ru": "таблетница", "k": "pill box"}, {"en": "arrive", "ru": "прибывать, приезжать", "k": "arrive"}, {"en": "be nervous", "ru": "волноваться (прямо сейчас)", "k": "be nervous"}, {"en": "belt", "ru": "ремень", "k": "belt"}, {"en": "clothes", "ru": "одежда", "k": "clothes"}, {"en": "come", "ru": "приходить, приезжать", "k": "come"}, {"en": "early", "ru": "рано", "k": "early"}, {"en": "get nervous", "ru": "начинать волноваться (обычно, каждый раз)", "k": "get nervous"}, {"en": "go through", "ru": "проходить (через)", "k": "go through"}, {"en": "heavy", "ru": "тяжёлый", "k": "heavy"}, {"en": "how often", "ru": "как часто", "k": "how often"}, {"en": "late", "ru": "поздно", "k": "late"}, {"en": "like", "ru": "любить, нравиться", "k": "like"}, {"en": "often", "ru": "часто", "k": "often"}, {"en": "prefer", "ru": "предпочитать", "k": "prefer"}, {"en": "put", "ru": "класть, ставить", "k": "put"}, {"en": "scroll through", "ru": "листать", "k": "scroll through"}, {"en": "shoes", "ru": "обувь", "k": "shoes"}, {"en": "sit", "ru": "сидеть", "k": "sit"}, {"en": "take", "ru": "брать; ездить на (транспорте)", "k": "take"}, {"en": "train", "ru": "поезд", "k": "train"}, {"en": "use", "ru": "пользоваться, использовать", "k": "use"}, {"en": "wait for", "ru": "ждать", "k": "wait for"}, {"en": "want", "ru": "хотеть", "k": "want"}], "expr": [{"en": "book a flight", "ru": "забронировать рейс", "k": "book a flight"}, {"en": "take a flight to Dubai", "ru": "полететь рейсом в Дубай", "k": "take a flight to dubai"}, {"en": "catch a flight", "ru": "успеть на рейс", "k": "catch a flight"}, {"en": "miss a flight", "ru": "опоздать на рейс", "k": "miss a flight"}, {"en": "a direct flight", "ru": "прямой рейс", "k": "a direct flight"}, {"en": "a connecting flight", "ru": "стыковочный рейс, с пересадкой", "k": "a connecting flight"}, {"en": "buy a ticket online", "ru": "купить билет онлайн", "k": "buy a ticket online"}, {"en": "a one-way ticket", "ru": "билет в одну сторону", "k": "a one-way ticket"}, {"en": "a return ticket", "ru": "билет туда и обратно", "k": "a return ticket"}, {"en": "pack your suitcase", "ru": "собрать чемодан", "k": "pack your suitcase"}, {"en": "unpack your suitcase", "ru": "разобрать чемодан", "k": "unpack your suitcase"}, {"en": "weigh your suitcase", "ru": "взвесить чемодан", "k": "weigh your suitcase"}, {"en": "carry a heavy suitcase", "ru": "нести тяжёлый чемодан", "k": "carry a heavy suitcase"}, {"en": "order a taxi", "ru": "вызвать такси", "k": "order a taxi"}, {"en": "take a taxi to the airport", "ru": "поехать в аэропорт на такси", "k": "take a taxi to the airport"}, {"en": "get out of the taxi", "ru": "выйти из такси", "k": "get out of the taxi"}, {"en": "arrive at the airport", "ru": "приехать в аэропорт", "k": "arrive at the airport"}, {"en": "get to the airport early", "ru": "приехать в аэропорт заранее", "k": "get to the airport early"}, {"en": "find your terminal", "ru": "найти свой терминал", "k": "find your terminal"}, {"en": "check the departures board", "ru": "посмотреть табло вылета", "k": "check the departures board"}, {"en": "look for your flight on the board", "ru": "искать свой рейс на табло", "k": "look for your flight on the board"}, {"en": "stand in a queue", "ru": "стоять в очереди", "k": "stand in a queue"}, {"en": "join the queue", "ru": "встать в очередь", "k": "join the queue"}, {"en": "skip the queue", "ru": "пройти без очереди", "k": "skip the queue"}, {"en": "a long queue", "ru": "длинная очередь", "k": "a long queue"}, {"en": "check in online", "ru": "зарегистрироваться онлайн", "k": "check in online"}, {"en": "check in at the desk", "ru": "зарегистрироваться на стойке", "k": "check in at the desk"}, {"en": "drop off your suitcase", "ru": "сдать чемодан в багаж", "k": "drop off your suitcase"}, {"en": "show your passport", "ru": "показать паспорт", "k": "show your passport"}, {"en": "forget your passport", "ru": "забыть паспорт", "k": "forget your passport"}, {"en": "keep your passport in your hand luggage", "ru": "держать паспорт в ручной клади", "k": "keep your passport in your hand luggage"}, {"en": "get your boarding pass", "ru": "получить посадочный талон", "k": "get your boarding pass"}, {"en": "print your boarding pass", "ru": "распечатать посадочный", "k": "print your boarding pass"}, {"en": "download your boarding pass", "ru": "скачать посадочный в телефон", "k": "download your boarding pass"}, {"en": "show your boarding pass", "ru": "показать посадочный", "k": "show your boarding pass"}, {"en": "scan your boarding pass", "ru": "отсканировать посадочный", "k": "scan your boarding pass"}, {"en": "lose your boarding pass", "ru": "потерять посадочный", "k": "lose your boarding pass"}, {"en": "keep your boarding pass somewhere easy to find", "ru": "держать посадочный там, где его легко найти", "k": "keep your boarding pass somewhere easy to find"}, {"en": "go through security", "ru": "пройти досмотр", "k": "go through security"}, {"en": "put your bag in a tray", "ru": "положить сумку в лоток", "k": "put your bag in a tray"}, {"en": "take out your liquids", "ru": "достать жидкости", "k": "take out your liquids"}, {"en": "take off your coat and shoes", "ru": "снять пальто и обувь", "k": "take off your coat and shoes"}, {"en": "empty your pockets", "ru": "выложить всё из карманов", "k": "empty your pockets"}, {"en": "walk through the scanner", "ru": "пройти через рамку", "k": "walk through the scanner"}, {"en": "go through passport control", "ru": "пройти паспортный контроль", "k": "go through passport control"}, {"en": "get a stamp in your passport", "ru": "получить штамп в паспорт", "k": "get a stamp in your passport"}, {"en": "a two-hour delay", "ru": "задержка на два часа", "k": "a two-hour delay"}, {"en": "listen to the announcement", "ru": "слушать объявление", "k": "listen to the announcement"}, {"en": "hear an announcement", "ru": "услышать объявление", "k": "hear an announcement"}, {"en": "miss an announcement", "ru": "пропустить объявление", "k": "miss an announcement"}, {"en": "make an announcement", "ru": "сделать объявление", "k": "make an announcement"}, {"en": "an unclear announcement", "ru": "нечёткое объявление", "k": "an unclear announcement"}, {"en": "shop at duty free", "ru": "пройтись по дьюти-фри", "k": "shop at duty free"}, {"en": "explore the shops", "ru": "походить по магазинам", "k": "explore the shops"}, {"en": "find a quiet place", "ru": "найти тихое место", "k": "find a quiet place"}, {"en": "charge your phone", "ru": "зарядить телефон", "k": "charge your phone"}, {"en": "find your gate", "ru": "найти свой выход", "k": "find your gate"}, {"en": "go to gate B12", "ru": "пройти к выходу B12", "k": "go to gate b12"}, {"en": "wait at the gate", "ru": "ждать у выхода", "k": "wait at the gate"}, {"en": "wait for boarding", "ru": "ждать посадку", "k": "wait for boarding"}, {"en": "board the plane", "ru": "сесть в самолёт", "k": "board the plane"}, {"en": "get on the plane", "ru": "сесть в самолёт", "k": "get on the plane"}, {"en": "find your seat", "ru": "найти своё место", "k": "find your seat"}, {"en": "take your seat", "ru": "сесть на своё место", "k": "take your seat"}, {"en": "choose an aisle seat", "ru": "выбрать место у прохода", "k": "choose an aisle seat"}, {"en": "change seats", "ru": "поменяться местами", "k": "change seats"}, {"en": "recline your seat", "ru": "откинуть спинку кресла", "k": "recline your seat"}, {"en": "fasten your seat belt", "ru": "пристегнуть ремень", "k": "fasten your seat belt"}, {"en": "unfasten your seat belt", "ru": "отстегнуть ремень", "k": "unfasten your seat belt"}, {"en": "keep your seat belt fastened", "ru": "не отстёгивать ремень", "k": "keep your seat belt fastened"}, {"en": "put your bag in the overhead locker", "ru": "убрать сумку на полку", "k": "put your bag in the overhead locker"}, {"en": "take your bag out of the overhead locker", "ru": "достать сумку с полки", "k": "take your bag out of the overhead locker"}, {"en": "put your tray table down", "ru": "опустить столик", "k": "put your tray table down"}, {"en": "put your tray table up", "ru": "поднять столик", "k": "put your tray table up"}, {"en": "ask a flight attendant for water", "ru": "попросить у бортпроводника воды", "k": "ask a flight attendant for water"}, {"en": "ask for a pillow", "ru": "попросить подушку", "k": "ask for a pillow"}, {"en": "press the call button", "ru": "нажать кнопку вызова", "k": "press the call button"}, {"en": "switch your phone to flight mode", "ru": "включить авиарежим", "k": "switch your phone to flight mode"}, {"en": "turn off your phone", "ru": "выключить телефон", "k": "turn off your phone"}, {"en": "before take-off", "ru": "перед взлётом", "k": "before take-off"}, {"en": "a smooth landing", "ru": "мягкая посадка", "k": "a smooth landing"}, {"en": "get off the plane", "ru": "выйти из самолёта", "k": "get off the plane"}, {"en": "land in Dubai", "ru": "приземлиться в Дубае", "k": "land in dubai"}, {"en": "arrive in Dubai", "ru": "прилететь в Дубай", "k": "arrive in dubai"}, {"en": "meet someone at arrivals", "ru": "встречать кого-то в зоне прилёта", "k": "meet someone at arrivals"}, {"en": "go to baggage claim", "ru": "пойти на выдачу багажа", "k": "go to baggage claim"}, {"en": "wait for your suitcase", "ru": "ждать свой чемодан", "k": "wait for your suitcase"}, {"en": "collect your suitcase", "ru": "забрать чемодан", "k": "collect your suitcase"}, {"en": "check the name tag", "ru": "проверить бирку", "k": "check the name tag"}, {"en": "report lost luggage", "ru": "заявить о потере багажа", "k": "report lost luggage"}, {"en": "fill in a form", "ru": "заполнить бланк", "k": "fill in a form"}, {"en": "go through customs", "ru": "пройти таможню", "k": "go through customs"}, {"en": "take the green channel", "ru": "пройти по зелёному коридору", "k": "take the green channel"}, {"en": "take a trolley", "ru": "взять тележку", "k": "take a trolley"}, {"en": "push a trolley", "ru": "катить тележку", "k": "push a trolley"}, {"en": "put your suitcase on a trolley", "ru": "поставить чемодан на тележку", "k": "put your suitcase on a trolley"}, {"en": "follow the signs to the taxi rank", "ru": "идти по указателям к стоянке такси", "k": "follow the signs to the taxi rank"}, {"en": "wait at the taxi rank", "ru": "ждать на стоянке такси", "k": "wait at the taxi rank"}, {"en": "take a taxi to the hotel", "ru": "поехать в отель на такси", "k": "take a taxi to the hotel"}, {"en": "check in", "ru": "зарегистрироваться (на рейс, в отеле)", "k": "check in"}, {"en": "check out", "ru": "выехать из отеля", "k": "check out"}, {"en": "drop off", "ru": "1) сдать (багаж); 2) подвезти, высадить (кого-то)", "k": "drop off"}, {"en": "pick up", "ru": "забрать, встретить (кого-то); забрать (вещь)", "k": "pick up"}, {"en": "set off", "ru": "отправиться в путь", "k": "set off"}, {"en": "take off", "ru": "1) взлетать; 2) снимать (одежду)", "k": "take off"}, {"en": "get on / get off", "ru": "сесть в / выйти из (самолёта, поезда, автобуса)", "k": "get on / get off"}, {"en": "get in / get out of", "ru": "сесть в / выйти из (такси, машины)", "k": "get in / get out of"}, {"en": "go through", "ru": "проходить (досмотр, контроль, таможню)", "k": "go through"}, {"en": "look for", "ru": "искать", "k": "look for"}, {"en": "fill in", "ru": "заполнить (бланк, анкету)", "k": "fill in"}, {"en": "hurry up", "ru": "поторопиться", "k": "hurry up"}, {"en": "run out of", "ru": "закончиться (у кого-то)", "k": "run out of"}, {"en": "sit down / stand up", "ru": "сесть / встать", "k": "sit down / stand up"}, {"en": "calm down", "ru": "успокоиться", "k": "calm down"}, {"en": "get back", "ru": "вернуться", "k": "get back"}, {"en": "look forward to", "ru": "ждать с нетерпением", "k": "look forward to"}], "gaps": [{"q": "I always ___ a flight two months before the trip.", "a": "book", "ru": "Я всегда бронирую рейс за два месяца до поездки.", "k": "book a flight"}, {"q": "Next month I ___ a flight to Dubai to see my daughter.", "a": "take", "ru": "В следующем месяце я лечу в Дубай к дочери.", "k": "take a flight to dubai"}, {"q": "We need to leave at five to ___ our flight.", "a": "catch", "ru": "Нам надо выйти в пять, чтобы успеть на рейс.", "k": "catch a flight"}, {"q": "Hurry up, or we'll ___ our flight!", "a": "miss", "ru": "Скорее, а то опоздаем на рейс!", "k": "miss a flight"}, {"q": "It's cheap to ___ a ticket online.", "a": "buy", "ru": "Билет онлайн купить дёшево.", "k": "buy a ticket online"}, {"q": "I ___ my suitcase the night before.", "a": "pack", "ru": "Я собираю чемодан накануне вечером.", "k": "pack your suitcase"}, {"q": "At the hotel, I ___ my suitcase first.", "a": "unpack", "ru": "В отеле я первым делом разбираю чемодан.", "k": "unpack your suitcase"}, {"q": "___ your suitcase at home, just in case.", "a": "Weigh", "ru": "Взвесьте чемодан дома, на всякий случай.", "k": "weigh your suitcase"}, {"q": "I can't ___ a heavy suitcase, so I take a trolley.", "a": "carry", "ru": "Я не могу нести тяжёлый чемодан, поэтому беру тележку.", "k": "carry a heavy suitcase"}, {"q": "I ___ a taxi on my phone.", "a": "order", "ru": "Я вызываю такси через телефон.", "k": "order a taxi"}, {"q": "We ___ a taxi to the airport at six.", "a": "take", "ru": "В шесть мы едем на такси в аэропорт.", "k": "take a taxi to the airport"}, {"q": "I ___ the taxi and take my suitcase.", "a": "get out of", "ru": "Я выхожу из такси и беру чемодан.", "k": "get out of the taxi"}, {"q": "I ___ the airport three hours before my flight.", "a": "arrive at", "ru": "Я приезжаю в аэропорт за три часа до вылета.", "k": "arrive at the airport"}, {"q": "I like to ___ the airport early.", "a": "get to", "ru": "Я люблю приезжать в аэропорт заранее.", "k": "get to the airport early"}, {"q": "First, ___ your terminal on the ticket.", "a": "find", "ru": "Сначала найдите свой терминал в билете.", "k": "find your terminal"}, {"q": "I ___ the departures board for my gate.", "a": "check", "ru": "Я смотрю на табло вылета, чтобы узнать выход.", "k": "check the departures board"}, {"q": "___ your flight on the board: Dubai, 10:15.", "a": "Look for", "ru": "Найдите свой рейс на табло: Дубай, 10:15.", "k": "look for your flight on the board"}, {"q": "We ___ in a queue for twenty minutes.", "a": "stand", "ru": "Мы стоим в очереди двадцать минут.", "k": "stand in a queue"}, {"q": "Please ___ the queue for check-in.", "a": "join", "ru": "Пожалуйста, встаньте в очередь на регистрацию.", "k": "join the queue"}, {"q": "With a business ticket, you can ___ the queue.", "a": "skip", "ru": "С билетом бизнес-класса можно пройти без очереди.", "k": "skip the queue"}, {"q": "I ___ online the day before my flight.", "a": "check in", "ru": "Я регистрируюсь онлайн за день до рейса.", "k": "check in online"}, {"q": "I have a big suitcase, so I ___ at the desk.", "a": "check in", "ru": "У меня большой чемодан, поэтому я регистрируюсь на стойке.", "k": "check in at the desk"}, {"q": "___ your suitcase at desk 12.", "a": "Drop off", "ru": "Сдайте чемодан на стойке 12.", "k": "drop off your suitcase"}, {"q": "___ your passport at the check-in desk.", "a": "Show", "ru": "Покажите паспорт на стойке регистрации.", "k": "show your passport"}, {"q": "Don't ___ your passport!", "a": "forget", "ru": "Не забудьте паспорт!", "k": "forget your passport"}, {"q": "___ your passport in your hand luggage, not in your suitcase.", "a": "Keep", "ru": "Держите паспорт в ручной клади, а не в чемодане.", "k": "keep your passport in your hand luggage"}, {"q": "I ___ my boarding pass at the check-in desk.", "a": "get", "ru": "Я получаю посадочный на стойке регистрации.", "k": "get your boarding pass"}, {"q": "I ___ my boarding pass at home.", "a": "print", "ru": "Я распечатываю посадочный дома.", "k": "print your boarding pass"}, {"q": "___ your boarding pass to your phone.", "a": "Download", "ru": "Скачайте посадочный в телефон.", "k": "download your boarding pass"}, {"q": "___ your boarding pass at the gate.", "a": "Show", "ru": "Покажите посадочный на выходе.", "k": "show your boarding pass"}, {"q": "___ your boarding pass here, please.", "a": "Scan", "ru": "Отсканируйте посадочный здесь, пожалуйста.", "k": "scan your boarding pass"}, {"q": "Don't ___ your boarding pass!", "a": "lose", "ru": "Не потеряйте посадочный!", "k": "lose your boarding pass"}, {"q": "I ___ my boarding pass in my pocket, so it's easy to find.", "a": "keep", "ru": "Я держу посадочный в кармане, так его легко найти.", "k": "keep your boarding pass somewhere easy to find"}, {"q": "We ___ security after check-in.", "a": "go through", "ru": "После регистрации мы проходим досмотр.", "k": "go through security"}, {"q": "___ your bag and your phone in a tray.", "a": "Put", "ru": "Положите сумку и телефон в лоток.", "k": "put your bag in a tray"}, {"q": "___ your liquids and put them in a tray.", "a": "Take out", "ru": "Достаньте жидкости и положите их в лоток.", "k": "take out your liquids"}, {"q": "Please ___ your coat and shoes.", "a": "take off", "ru": "Пожалуйста, снимите пальто и обувь.", "k": "take off your coat and shoes"}, {"q": "___ your pockets: keys, coins, phone.", "a": "Empty", "ru": "Выложите всё из карманов: ключи, монеты, телефон.", "k": "empty your pockets"}, {"q": "I ___ the scanner, and it beeps.", "a": "walk through", "ru": "Я прохожу через рамку, и она пищит.", "k": "walk through the scanner"}, {"q": "After security, we ___ passport control.", "a": "go through", "ru": "После досмотра мы проходим паспортный контроль.", "k": "go through passport control"}, {"q": "You ___ a stamp in your passport at passport control.", "a": "get", "ru": "На паспортном контроле вам ставят штамп в паспорт.", "k": "get a stamp in your passport"}, {"q": "___ the announcement: our gate has changed.", "a": "Listen to", "ru": "Послушайте объявление: наш выход изменился.", "k": "listen to the announcement"}, {"q": "Did you ___ the announcement?", "a": "hear", "ru": "Вы слышали объявление?", "k": "hear an announcement"}, {"q": "I like to ___ at duty free before my flight.", "a": "shop", "ru": "Перед рейсом я люблю зайти в дьюти-фри.", "k": "shop at duty free"}, {"q": "We have an hour, let's ___ the shops.", "a": "explore", "ru": "У нас есть час, давай походим по магазинам.", "k": "explore the shops"}, {"q": "I ___ a quiet place and read a book.", "a": "find", "ru": "Я нахожу тихое место и читаю книгу.", "k": "find a quiet place"}, {"q": "You can ___ your phone near gate 5.", "a": "charge", "ru": "Зарядить телефон можно у выхода 5.", "k": "charge your phone"}, {"q": "First, ___ your gate, then have a coffee.", "a": "find", "ru": "Сначала найдите свой выход, потом выпейте кофе.", "k": "find your gate"}, {"q": "Passengers to Dubai, please ___ gate B12.", "a": "go to", "ru": "Пассажиры до Дубая, пройдите к выходу B12.", "k": "go to gate b12"}, {"q": "We ___ at the gate for half an hour.", "a": "wait", "ru": "Мы ждём у выхода полчаса.", "k": "wait at the gate"}, {"q": "I sit and ___ boarding.", "a": "wait for", "ru": "Я сижу и жду посадку.", "k": "wait for boarding"}, {"q": "We ___ the plane at 10:30.", "a": "board", "ru": "Мы садимся в самолёт в 10:30.", "k": "board the plane"}, {"q": "I ___ the plane and find my seat.", "a": "get on", "ru": "Я сажусь в самолёт и нахожу своё место.", "k": "get on the plane"}, {"q": "Your seat is 12A. Can you ___ your seat?", "a": "find", "ru": "Ваше место 12A. Найдёте своё место?", "k": "find your seat"}, {"q": "Please ___ your seat and fasten your seat belt.", "a": "take", "ru": "Пожалуйста, займите своё место и пристегните ремень.", "k": "take your seat"}, {"q": "I always ___ an aisle seat.", "a": "choose", "ru": "Я всегда выбираю место у прохода.", "k": "choose an aisle seat"}, {"q": "Can we ___ seats? I want to sit with my daughter.", "a": "change", "ru": "Можем поменяться местами? Я хочу сидеть с дочерью.", "k": "change seats"}, {"q": "You can ___ your seat after take-off.", "a": "recline", "ru": "Спинку кресла можно откинуть после взлёта.", "k": "recline your seat"}, {"q": "Please ___ your seat belt before take-off.", "a": "fasten", "ru": "Пожалуйста, пристегните ремень перед взлётом.", "k": "fasten your seat belt"}, {"q": "Don't ___ your seat belt until the plane stops.", "a": "unfasten", "ru": "Не отстёгивайте ремень, пока самолёт не остановится.", "k": "unfasten your seat belt"}, {"q": "Please ___ your seat belt fastened during the flight.", "a": "keep", "ru": "Пожалуйста, не отстёгивайте ремень во время полёта.", "k": "keep your seat belt fastened"}, {"q": "The flight attendant helps me ___ my bag in the overhead locker.", "a": "put", "ru": "Бортпроводник помогает мне убрать сумку на полку.", "k": "put your bag in the overhead locker"}, {"q": "After landing, I ___ my bag out of the overhead locker.", "a": "take", "ru": "После посадки я достаю сумку с полки.", "k": "take your bag out of the overhead locker"}, {"q": "___ your tray table down: it's time for dinner.", "a": "Put", "ru": "Опустите столик: пора ужинать.", "k": "put your tray table down"}, {"q": "Please ___ your tray table up for landing.", "a": "put", "ru": "Пожалуйста, поднимите столик перед посадкой.", "k": "put your tray table up"}, {"q": "I'm thirsty, so I ___ a flight attendant for water.", "a": "ask", "ru": "Я хочу пить, поэтому прошу у бортпроводника воды.", "k": "ask a flight attendant for water"}, {"q": "I always ___ a pillow on a long flight.", "a": "ask for", "ru": "На длинном рейсе я всегда прошу подушку.", "k": "ask for a pillow"}, {"q": "If you need help, ___ the call button.", "a": "press", "ru": "Если нужна помощь, нажмите кнопку вызова.", "k": "press the call button"}, {"q": "Please ___ your phone to flight mode.", "a": "switch", "ru": "Пожалуйста, включите на телефоне авиарежим.", "k": "switch your phone to flight mode"}, {"q": "I ___ my phone and sleep.", "a": "turn off", "ru": "Я выключаю телефон и сплю.", "k": "turn off your phone"}, {"q": "We ___ the plane and go to passport control.", "a": "get off", "ru": "Мы выходим из самолёта и идём на паспортный контроль.", "k": "get off the plane"}, {"q": "We ___ in Dubai at six in the evening.", "a": "land", "ru": "Мы приземляемся в Дубае в шесть вечера.", "k": "land in dubai"}, {"q": "When do you ___ Dubai?", "a": "arrive in", "ru": "Когда вы прилетаете в Дубай?", "k": "arrive in dubai"}, {"q": "After passport control, ___ baggage claim.", "a": "go to", "ru": "После паспортного контроля идите на выдачу багажа.", "k": "go to baggage claim"}, {"q": "I ___ my suitcase for twenty minutes.", "a": "wait for", "ru": "Я жду свой чемодан двадцать минут.", "k": "wait for your suitcase"}, {"q": "I ___ my suitcase and go to the taxi rank.", "a": "collect", "ru": "Я забираю чемодан и иду к стоянке такси.", "k": "collect your suitcase"}, {"q": "___ the name tag. Is this your suitcase?", "a": "Check", "ru": "Проверьте бирку. Это ваш чемодан?", "k": "check the name tag"}, {"q": "My suitcase didn't arrive, so I ___ lost luggage.", "a": "report", "ru": "Мой чемодан не прилетел, поэтому я заявляю о потере багажа.", "k": "report lost luggage"}, {"q": "Please ___ a form with your address.", "a": "fill in", "ru": "Пожалуйста, заполните бланк, укажите адрес.", "k": "fill in a form"}, {"q": "We ___ customs and walk to arrivals.", "a": "go through", "ru": "Мы проходим таможню и идём в зону прилёта.", "k": "go through customs"}, {"q": "I have nothing to declare, so I ___ the green channel.", "a": "take", "ru": "Мне нечего декларировать, поэтому я иду по зелёному коридору.", "k": "take the green channel"}, {"q": "My suitcase is heavy, so I ___ a trolley.", "a": "take", "ru": "Чемодан тяжёлый, поэтому я беру тележку.", "k": "take a trolley"}, {"q": "I ___ a trolley to the taxi rank.", "a": "push", "ru": "Я качу тележку к стоянке такси.", "k": "push a trolley"}, {"q": "___ your suitcase on a trolley, it's easier.", "a": "Put", "ru": "Поставьте чемодан на тележку, так легче.", "k": "put your suitcase on a trolley"}, {"q": "___ the signs to the taxi rank outside arrivals.", "a": "Follow", "ru": "Идите по указателям к стоянке такси у выхода из зоны прилёта.", "k": "follow the signs to the taxi rank"}, {"q": "We ___ at the taxi rank for five minutes.", "a": "wait", "ru": "Мы ждём на стоянке такси пять минут.", "k": "wait at the taxi rank"}, {"q": "We ___ a taxi to the hotel. It's not expensive.", "a": "take", "ru": "Мы едем в отель на такси. Это недорого.", "k": "take a taxi to the hotel"}, {"q": "We ___ at the hotel at three.", "a": "check in", "ru": "Мы заселяемся в отель в три.", "k": "check in"}, {"q": "I ___ at eleven.", "a": "check out", "ru": "Я выезжаю из отеля в одиннадцать.", "k": "check out"}, {"q": "We ___ for the airport at six.", "a": "set off", "ru": "Мы выезжаем в аэропорт в шесть.", "k": "set off"}, {"q": "We ___ security in ten minutes.", "a": "go through", "ru": "Мы проходим досмотр за десять минут.", "k": "go through"}, {"q": "Please ___ this form.", "a": "fill in", "ru": "Заполните, пожалуйста, этот бланк.", "k": "fill in"}, {"q": "___! Boarding closes in ten minutes.", "a": "Hurry up", "ru": "Скорее! Посадка заканчивается через десять минут.", "k": "hurry up"}, {"q": "___, we have time.", "a": "Calm down", "ru": "Успокойся, у нас есть время.", "k": "calm down"}, {"q": "I ___ from Dubai on Monday.", "a": "get back", "ru": "Я возвращаюсь из Дубая в понедельник.", "k": "get back"}, {"q": "There is an ___ beside me.", "a": "empty seat", "ru": "Рядом со мной свободное место.", "k": "empty seat"}, {"q": "I would choose ___ because it is comfortable.", "a": "extra legroom", "ru": "Я бы выбрала место, где больше места для ног, потому что так удобно.", "k": "extra legroom"}, {"q": "My phone is at 5%. I need a ___.", "a": "charger", "ru": "У меня 5% заряда. Мне нужна зарядка.", "k": "charger"}, {"q": "I always keep a ___.", "a": "paper copy", "ru": "Я всегда беру с собой бумажную копию.", "k": "paper copy"}, {"q": "I prefer a ___ because it is always on my phone.", "a": "digital pass", "ru": "Я предпочитаю электронный посадочный, потому что он всегда в телефоне.", "k": "digital pass"}, {"q": "There is a long ___ at security.", "a": "queue", "ru": "На досмотре длинная очередь.", "k": "queue"}, {"q": "I find an unclear ___ stressful.", "a": "announcement", "ru": "Меня напрягает нечёткое объявление.", "k": "announcement"}, {"q": "Before I decide, I would check with ___.", "a": "staff", "ru": "Прежде чем решать, я бы уточнила у сотрудников.", "k": "staff"}, {"q": "I would check the ___ first.", "a": "name tag", "ru": "Сначала я бы проверила бирку.", "k": "name tag"}, {"q": "Put your ___ in the overhead locker.", "a": "cabin bag", "ru": "Положите сумку на багажную полку.", "k": "cabin bag"}, {"q": "The ___ caused a two-hour delay.", "a": "storm", "ru": "Из-за грозы рейс задержали на два часа.", "k": "storm"}, {"q": "Mara flew to Lisbon for a ___.", "a": "conference", "ru": "Мара полетела в Лиссабон на конференцию.", "k": "conference"}, {"q": "Boarding starts ___.", "a": "as planned", "ru": "Посадка начинается по плану.", "k": "as planned"}, {"q": "an empty seat ___ you", "a": "beside", "ru": "свободное место рядом с вами", "k": "beside"}, {"q": "Coffee at the airport isn't ___.", "a": "cheap", "ru": "Кофе в аэропорту недешёвый.", "k": "cheap"}, {"q": "I ___ an aisle seat.", "a": "choose", "ru": "Я выбираю место у прохода.", "k": "choose"}, {"q": "___ your suitcase from baggage claim.", "a": "Collect", "ru": "Заберите чемодан на выдаче багажа.", "k": "collect"}, {"q": "Extra legroom is ___.", "a": "comfortable", "ru": "С местом для ног удобно.", "k": "comfortable"}, {"q": "The airport is ___ today.", "a": "crowded", "ru": "Сегодня в аэропорту много людей.", "k": "crowded"}, {"q": "She wanted to stand up ___.", "a": "easily", "ru": "Она хотела легко вставать с места.", "k": "easily"}, {"q": "Duty free can be ___.", "a": "expensive", "ru": "В дьюти-фри бывает дорого.", "k": "expensive"}, {"q": "While I wait, I ___ the shops.", "a": "explore", "ru": "Пока жду, я хожу по магазинам.", "k": "explore"}, {"q": "I can't ___ my gate.", "a": "find", "ru": "Не могу найти свой выход.", "k": "find"}, {"q": "I would check the ___ with staff.", "a": "information", "ru": "Я бы уточнила информацию у сотрудников.", "k": "information"}, {"q": "I would check the name tag first, ___.", "a": "just in case", "ru": "Сначала я бы проверила бирку, на всякий случай.", "k": "just in case"}, {"q": "My bag is ___.", "a": "light", "ru": "Моя сумка лёгкая.", "k": "light"}, {"q": "I don't want to ___ my flight.", "a": "miss", "ru": "Я не хочу опоздать на рейс.", "k": "miss"}, {"q": "I'm in a good ___ today.", "a": "mood", "ru": "У меня сегодня хорошее настроение.", "k": "mood"}, {"q": "___ your lost luggage.", "a": "Report", "ru": "Заявите о потерянном багаже.", "k": "report"}, {"q": "___ your battery for the boarding pass.", "a": "Save", "ru": "Поберегите заряд для посадочного.", "k": "save"}, {"q": "This bag is ___ to my bag.", "a": "similar", "ru": "Эта сумка похожа на мою.", "k": "similar"}, {"q": "Airports are ___ for me.", "a": "stressful", "ru": "Аэропорты для меня — стресс.", "k": "stressful"}, {"q": "on a rainy ___", "a": "Thursday", "ru": "в дождливый четверг", "k": "thursday"}, {"q": "I don't ___ strangers at the airport.", "a": "trust", "ru": "Я не доверяю незнакомцам в аэропорту.", "k": "trust"}, {"q": "an ___ announcement", "a": "unclear", "ru": "нечёткое объявление", "k": "unclear"}, {"q": "The ___ brings water.", "a": "flight attendant", "ru": "Бортпроводник приносит воду.", "k": "flight attendant"}, {"q": "Please fasten your ___.", "a": "seat belt", "ru": "Пожалуйста, пристегните ремень безопасности.", "k": "seat belt"}, {"q": "I put my bag in the ___.", "a": "overhead locker", "ru": "Я кладу сумку на багажную полку.", "k": "overhead locker"}, {"q": "Please put your ___ up.", "a": "tray table", "ru": "Пожалуйста, поднимите откидной столик.", "k": "tray table"}, {"q": "Can I have a ___, please?", "a": "pillow", "ru": "Можно мне подушку, пожалуйста?", "k": "pillow"}, {"q": "___ is in twenty minutes.", "a": "Landing", "ru": "Посадка через двадцать минут.", "k": "landing"}, {"q": "My daughter waits for me at ___.", "a": "arrivals", "ru": "Дочь ждёт меня в зоне прилёта.", "k": "arrivals"}, {"q": "I go through ___.", "a": "customs", "ru": "Я прохожу таможню.", "k": "customs"}, {"q": "I put my suitcase on a ___.", "a": "trolley", "ru": "Я ставлю чемодан на тележку.", "k": "trolley"}, {"q": "Where is the ___ office?", "a": "lost luggage", "ru": "Где бюро потерянного багажа?", "k": "lost luggage"}, {"q": "I buy perfume at ___.", "a": "duty free", "ru": "Я покупаю духи в дьюти-фри.", "k": "duty free"}, {"q": "The ___ is outside arrivals.", "a": "taxi rank", "ru": "Стоянка такси у выхода из зоны прилёта.", "k": "taxi rank"}, {"q": "My flight is ___.", "a": "delayed", "ru": "Мой рейс задерживается.", "k": "delayed"}, {"q": "My flight is ___.", "a": "on time", "ru": "Мой рейс вылетает вовремя.", "k": "on time"}, {"q": "I ___ at the airport.", "a": "get nervous", "ru": "Я всегда волнуюсь в аэропорту.", "k": "get nervous"}, {"q": "I ___ security.", "a": "go through", "ru": "Я прохожу досмотр.", "k": "go through"}, {"q": "My suitcase is ___.", "a": "heavy", "ru": "Мой чемодан тяжёлый.", "k": "heavy"}, {"q": "___ do you fly?", "a": "How often", "ru": "Как часто вы летаете?", "k": "how often"}, {"q": "I ___ an aisle seat.", "a": "prefer", "ru": "Я предпочитаю место у прохода.", "k": "prefer"}, {"q": "___ your bag on the scale.", "a": "Put", "ru": "Поставьте сумку на весы.", "k": "put"}, {"q": "I ___ my phone.", "a": "scroll through", "ru": "Я листаю телефон.", "k": "scroll through"}, {"q": "I usually ___ a train.", "a": "take", "ru": "Обычно я езжу на поезде.", "k": "take"}, {"q": "I ___ my phone.", "a": "use", "ru": "Я пользуюсь телефоном.", "k": "use"}, {"q": "I ___ my flight at the gate.", "a": "wait for", "ru": "Я жду свой рейс у выхода.", "k": "wait for"}, {"q": "I ___ a window seat.", "a": "want", "ru": "Я хочу место у окна.", "k": "want"}], "sents": [{"en": "Hurry up, or we'll miss our flight!", "ru": "Скорее, а то опоздаем на рейс!", "k": "miss a flight"}, {"en": "I prefer a direct flight because it is faster.", "ru": "Я предпочитаю прямой рейс, потому что так быстрее.", "k": "a direct flight"}, {"en": "I have a connecting flight in Istanbul.", "ru": "У меня пересадка в Стамбуле.", "k": "a connecting flight"}, {"en": "It's cheap to buy a ticket online.", "ru": "Билет онлайн купить дёшево.", "k": "buy a ticket online"}, {"en": "A one-way ticket to Dubai, please.", "ru": "Билет в одну сторону до Дубая, пожалуйста.", "k": "a one-way ticket"}, {"en": "A return ticket is often cheaper.", "ru": "Билет туда и обратно часто дешевле.", "k": "a return ticket"}, {"en": "I pack my suitcase the night before.", "ru": "Я собираю чемодан накануне вечером.", "k": "pack your suitcase"}, {"en": "At the hotel, I unpack my suitcase first.", "ru": "В отеле я первым делом разбираю чемодан.", "k": "unpack your suitcase"}, {"en": "Weigh your suitcase at home, just in case.", "ru": "Взвесьте чемодан дома, на всякий случай.", "k": "weigh your suitcase"}, {"en": "I order a taxi on my phone.", "ru": "Я вызываю такси через телефон.", "k": "order a taxi"}, {"en": "We take a taxi to the airport at six.", "ru": "В шесть мы едем на такси в аэропорт.", "k": "take a taxi to the airport"}, {"en": "I like to get to the airport early.", "ru": "Я люблю приезжать в аэропорт заранее.", "k": "get to the airport early"}, {"en": "First, find your terminal on the ticket.", "ru": "Сначала найдите свой терминал в билете.", "k": "find your terminal"}, {"en": "I check the departures board for my gate.", "ru": "Я смотрю на табло вылета, чтобы узнать выход.", "k": "check the departures board"}, {"en": "Look for your flight on the board: Dubai, 10:15.", "ru": "Найдите свой рейс на табло: Дубай, 10:15.", "k": "look for your flight on the board"}, {"en": "We stand in a queue for twenty minutes.", "ru": "Мы стоим в очереди двадцать минут.", "k": "stand in a queue"}, {"en": "Please join the queue for check-in.", "ru": "Пожалуйста, встаньте в очередь на регистрацию.", "k": "join the queue"}, {"en": "With a business ticket, you can skip the queue.", "ru": "С билетом бизнес-класса можно пройти без очереди.", "k": "skip the queue"}, {"en": "There is a long queue at security.", "ru": "На досмотре длинная очередь.", "k": "a long queue"}, {"en": "I check in online the day before my flight.", "ru": "Я регистрируюсь онлайн за день до рейса.", "k": "check in online"}, {"en": "Drop off your suitcase at desk 12.", "ru": "Сдайте чемодан на стойке 12.", "k": "drop off your suitcase"}, {"en": "Show your passport at the check-in desk.", "ru": "Покажите паспорт на стойке регистрации.", "k": "show your passport"}, {"en": "Don't forget your passport!", "ru": "Не забудьте паспорт!", "k": "forget your passport"}, {"en": "I get my boarding pass at the check-in desk.", "ru": "Я получаю посадочный на стойке регистрации.", "k": "get your boarding pass"}, {"en": "I print my boarding pass at home.", "ru": "Я распечатываю посадочный дома.", "k": "print your boarding pass"}, {"en": "Download your boarding pass to your phone.", "ru": "Скачайте посадочный в телефон.", "k": "download your boarding pass"}, {"en": "Show your boarding pass at the gate.", "ru": "Покажите посадочный на выходе.", "k": "show your boarding pass"}, {"en": "Scan your boarding pass here, please.", "ru": "Отсканируйте посадочный здесь, пожалуйста.", "k": "scan your boarding pass"}, {"en": "Don't lose your boarding pass!", "ru": "Не потеряйте посадочный!", "k": "lose your boarding pass"}, {"en": "We go through security after check-in.", "ru": "После регистрации мы проходим досмотр.", "k": "go through security"}, {"en": "Put your bag and your phone in a tray.", "ru": "Положите сумку и телефон в лоток.", "k": "put your bag in a tray"}, {"en": "Please take off your coat and shoes.", "ru": "Пожалуйста, снимите пальто и обувь.", "k": "take off your coat and shoes"}, {"en": "Empty your pockets: keys, coins, phone.", "ru": "Выложите всё из карманов: ключи, монеты, телефон.", "k": "empty your pockets"}, {"en": "I walk through the scanner, and it beeps.", "ru": "Я прохожу через рамку, и она пищит.", "k": "walk through the scanner"}, {"en": "After security, we go through passport control.", "ru": "После досмотра мы проходим паспортный контроль.", "k": "go through passport control"}, {"en": "There is a two-hour delay because of the storm.", "ru": "Из-за грозы задержка два часа.", "k": "a two-hour delay"}, {"en": "Listen to the announcement: our gate has changed.", "ru": "Послушайте объявление: наш выход изменился.", "k": "listen to the announcement"}, {"en": "Did you hear the announcement?", "ru": "Вы слышали объявление?", "k": "hear an announcement"}, {"en": "I was in the shop and missed the announcement.", "ru": "Я была в магазине и пропустила объявление.", "k": "miss an announcement"}, {"en": "The airline makes an announcement about the delay.", "ru": "Авиакомпания делает объявление о задержке.", "k": "make an announcement"}, {"en": "We have an hour, let's explore the shops.", "ru": "У нас есть час, давай походим по магазинам.", "k": "explore the shops"}, {"en": "I find a quiet place and read a book.", "ru": "Я нахожу тихое место и читаю книгу.", "k": "find a quiet place"}, {"en": "You can charge your phone near gate 5.", "ru": "Зарядить телефон можно у выхода 5.", "k": "charge your phone"}, {"en": "First, find your gate, then have a coffee.", "ru": "Сначала найдите свой выход, потом выпейте кофе.", "k": "find your gate"}, {"en": "Passengers to Dubai, please go to gate B12.", "ru": "Пассажиры до Дубая, пройдите к выходу B12.", "k": "go to gate b12"}, {"en": "We wait at the gate for half an hour.", "ru": "Мы ждём у выхода полчаса.", "k": "wait at the gate"}, {"en": "I sit and wait for boarding.", "ru": "Я сижу и жду посадку.", "k": "wait for boarding"}, {"en": "We board the plane at 10:30.", "ru": "Мы садимся в самолёт в 10:30.", "k": "board the plane"}, {"en": "I get on the plane and find my seat.", "ru": "Я сажусь в самолёт и нахожу своё место.", "k": "get on the plane"}, {"en": "Your seat is 12A. Can you find your seat?", "ru": "Ваше место 12A. Найдёте своё место?", "k": "find your seat"}, {"en": "Please take your seat and fasten your seat belt.", "ru": "Пожалуйста, займите своё место и пристегните ремень.", "k": "take your seat"}, {"en": "I always choose an aisle seat.", "ru": "Я всегда выбираю место у прохода.", "k": "choose an aisle seat"}, {"en": "You can recline your seat after take-off.", "ru": "Спинку кресла можно откинуть после взлёта.", "k": "recline your seat"}, {"en": "Please fasten your seat belt before take-off.", "ru": "Пожалуйста, пристегните ремень перед взлётом.", "k": "fasten your seat belt"}, {"en": "Don't unfasten your seat belt until the plane stops.", "ru": "Не отстёгивайте ремень, пока самолёт не остановится.", "k": "unfasten your seat belt"}, {"en": "Please keep your seat belt fastened during the flight.", "ru": "Пожалуйста, не отстёгивайте ремень во время полёта.", "k": "keep your seat belt fastened"}, {"en": "Put your tray table down: it's time for dinner.", "ru": "Опустите столик: пора ужинать.", "k": "put your tray table down"}, {"en": "Please put your tray table up for landing.", "ru": "Пожалуйста, поднимите столик перед посадкой.", "k": "put your tray table up"}, {"en": "If you need help, press the call button.", "ru": "Если нужна помощь, нажмите кнопку вызова.", "k": "press the call button"}, {"en": "Please switch your phone to flight mode.", "ru": "Пожалуйста, включите на телефоне авиарежим.", "k": "switch your phone to flight mode"}, {"en": "I turn off my phone and sleep.", "ru": "Я выключаю телефон и сплю.", "k": "turn off your phone"}, {"en": "I get nervous before take-off.", "ru": "Я волнуюсь перед взлётом.", "k": "before take-off"}, {"en": "It was a smooth landing. Thank you, captain!", "ru": "Посадка была мягкой. Спасибо, капитан!", "k": "a smooth landing"}, {"en": "We land in Dubai at six in the evening.", "ru": "Мы приземляемся в Дубае в шесть вечера.", "k": "land in dubai"}, {"en": "When do you arrive in Dubai?", "ru": "Когда вы прилетаете в Дубай?", "k": "arrive in dubai"}, {"en": "My daughter meets me at arrivals.", "ru": "Дочь встречает меня в зоне прилёта.", "k": "meet someone at arrivals"}, {"en": "After passport control, go to baggage claim.", "ru": "После паспортного контроля идите на выдачу багажа.", "k": "go to baggage claim"}, {"en": "I wait for my suitcase for twenty minutes.", "ru": "Я жду свой чемодан двадцать минут.", "k": "wait for your suitcase"}, {"en": "Check the name tag. Is this your suitcase?", "ru": "Проверьте бирку. Это ваш чемодан?", "k": "check the name tag"}, {"en": "My suitcase didn't arrive, so I report lost luggage.", "ru": "Мой чемодан не прилетел, поэтому я заявляю о потере багажа.", "k": "report lost luggage"}, {"en": "Please fill in a form with your address.", "ru": "Пожалуйста, заполните бланк, укажите адрес.", "k": "fill in a form"}, {"en": "We go through customs and walk to arrivals.", "ru": "Мы проходим таможню и идём в зону прилёта.", "k": "go through customs"}, {"en": "My suitcase is heavy, so I take a trolley.", "ru": "Чемодан тяжёлый, поэтому я беру тележку.", "k": "take a trolley"}, {"en": "I push a trolley to the taxi rank.", "ru": "Я качу тележку к стоянке такси.", "k": "push a trolley"}, {"en": "Put your suitcase on a trolley, it's easier.", "ru": "Поставьте чемодан на тележку, так легче.", "k": "put your suitcase on a trolley"}, {"en": "Follow the signs to the taxi rank outside arrivals.", "ru": "Идите по указателям к стоянке такси у выхода из зоны прилёта.", "k": "follow the signs to the taxi rank"}, {"en": "We wait at the taxi rank for five minutes.", "ru": "Мы ждём на стоянке такси пять минут.", "k": "wait at the taxi rank"}, {"en": "We check in at the hotel at three.", "ru": "Мы заселяемся в отель в три.", "k": "check in"}, {"en": "I check out at eleven.", "ru": "Я выезжаю из отеля в одиннадцать.", "k": "check out"}, {"en": "My son drops me off at the airport.", "ru": "Сын подвозит меня до аэропорта.", "k": "drop off"}, {"en": "My daughter picks me up at the airport.", "ru": "Дочь встречает меня в аэропорту.", "k": "pick up"}, {"en": "We set off for the airport at six.", "ru": "Мы выезжаем в аэропорт в шесть.", "k": "set off"}, {"en": "The plane takes off at eleven.", "ru": "Самолёт взлетает в одиннадцать.", "k": "take off"}, {"en": "We go through security in ten minutes.", "ru": "Мы проходим досмотр за десять минут.", "k": "go through"}, {"en": "I'm looking for gate B12.", "ru": "Я ищу выход B12.", "k": "look for"}, {"en": "Please fill in this form.", "ru": "Заполните, пожалуйста, этот бланк.", "k": "fill in"}, {"en": "Hurry up! Boarding closes in ten minutes.", "ru": "Скорее! Посадка заканчивается через десять минут.", "k": "hurry up"}, {"en": "My phone is running out of battery.", "ru": "У меня садится телефон.", "k": "run out of"}, {"en": "Please sit down and fasten your seat belt.", "ru": "Пожалуйста, сядьте и пристегните ремень.", "k": "sit down / stand up"}, {"en": "Calm down, we have time.", "ru": "Успокойся, у нас есть время.", "k": "calm down"}, {"en": "I get back from Dubai on Monday.", "ru": "Я возвращаюсь из Дубая в понедельник.", "k": "get back"}, {"en": "I'm looking forward to seeing my daughter.", "ru": "Я с нетерпением жду встречи с дочерью.", "k": "look forward to"}, {"en": "There is an empty seat beside me.", "ru": "Рядом со мной свободное место.", "k": "empty seat"}, {"en": "I would choose extra legroom because it is comfortable.", "ru": "Я бы выбрала место, где больше места для ног, потому что так удобно.", "k": "extra legroom"}, {"en": "My phone is at 5%. I need a charger.", "ru": "У меня 5% заряда. Мне нужна зарядка.", "k": "charger"}, {"en": "I always keep a paper copy.", "ru": "Я всегда беру с собой бумажную копию.", "k": "paper copy"}, {"en": "I find an unclear announcement stressful.", "ru": "Меня напрягает нечёткое объявление.", "k": "announcement"}, {"en": "Before I decide, I would check with staff.", "ru": "Прежде чем решать, я бы уточнила у сотрудников.", "k": "staff"}, {"en": "I would check the name tag first.", "ru": "Сначала я бы проверила бирку.", "k": "name tag"}, {"en": "Put your cabin bag in the overhead locker.", "ru": "Положите сумку на багажную полку.", "k": "cabin bag"}, {"en": "The storm caused a two-hour delay.", "ru": "Из-за грозы рейс задержали на два часа.", "k": "storm"}, {"en": "Mara flew to Lisbon for a conference.", "ru": "Мара полетела в Лиссабон на конференцию.", "k": "conference"}, {"en": "We board at gate 5.", "ru": "Мы садимся в самолёт у выхода 5.", "k": "board / boarding"}, {"en": "Boarding starts at ten.", "ru": "Посадка начинается в десять.", "k": "board / boarding"}, {"en": "We arrive in Dubai at six.", "ru": "Мы прилетаем в Дубай в шесть.", "k": "arrive / arrival"}, {"en": "What is your arrival time?", "ru": "Во сколько вы прилетаете?", "k": "arrive / arrival"}, {"en": "The flight departs at 10:15.", "ru": "Рейс вылетает в 10:15.", "k": "depart / departure"}, {"en": "Check the departure time.", "ru": "Проверьте время вылета.", "k": "depart / departure"}, {"en": "I check in online.", "ru": "Я регистрируюсь онлайн.", "k": "check in / check-in"}, {"en": "Check-in closes at 9:15.", "ru": "Регистрация заканчивается в 9:15.", "k": "check in / check-in"}, {"en": "We land at 18:30.", "ru": "Мы приземляемся в 18:30.", "k": "land / landing"}, {"en": "It was a smooth landing.", "ru": "Посадка была мягкой.", "k": "land / landing"}, {"en": "There is a two-hour delay.", "ru": "Задержка два часа.", "k": "delay / delayed"}, {"en": "The flight is delayed by an hour.", "ru": "Рейс задерживается на час.", "k": "delay / delayed"}, {"en": "Vermeer painted The Milkmaid.", "ru": "Вермеер написал «Молочницу».", "k": "paint / painting"}, {"en": "This is my favourite painting.", "ru": "Это моя любимая картина.", "k": "paint / painting"}, {"en": "Boarding starts as planned.", "ru": "Посадка начинается по плану.", "k": "as planned"}, {"en": "an empty seat beside you", "ru": "свободное место рядом с вами", "k": "beside"}, {"en": "Coffee at the airport isn't cheap.", "ru": "Кофе в аэропорту недешёвый.", "k": "cheap"}, {"en": "I choose an aisle seat.", "ru": "Я выбираю место у прохода.", "k": "choose"}, {"en": "Collect your suitcase from baggage claim.", "ru": "Заберите чемодан на выдаче багажа.", "k": "collect"}, {"en": "Extra legroom is comfortable.", "ru": "С местом для ног удобно.", "k": "comfortable"}, {"en": "The airport is crowded today.", "ru": "Сегодня в аэропорту много людей.", "k": "crowded"}, {"en": "She wanted to stand up easily.", "ru": "Она хотела легко вставать с места.", "k": "easily"}, {"en": "Duty free can be expensive.", "ru": "В дьюти-фри бывает дорого.", "k": "expensive"}, {"en": "While I wait, I explore the shops.", "ru": "Пока жду, я хожу по магазинам.", "k": "explore"}, {"en": "I can't find my gate.", "ru": "Не могу найти свой выход.", "k": "find"}, {"en": "I would check the information with staff.", "ru": "Я бы уточнила информацию у сотрудников.", "k": "information"}, {"en": "My bag is light.", "ru": "Моя сумка лёгкая.", "k": "light"}, {"en": "The room is full of light.", "ru": "Комната полна света.", "k": "light"}, {"en": "I don't want to miss my flight.", "ru": "Я не хочу опоздать на рейс.", "k": "miss"}, {"en": "I'm in a good mood today.", "ru": "У меня сегодня хорошее настроение.", "k": "mood"}, {"en": "The flight attendant offered her a pillow.", "ru": "Бортпроводница предложила ей подушку.", "k": "offer"}, {"en": "A delay appeared on the board.", "ru": "На табло появилась задержка.", "k": "appear / disappear"}, {"en": "She disappeared into the crowd.", "ru": "Она исчезла в толпе.", "k": "appear / disappear"}, {"en": "Report your lost luggage.", "ru": "Заявите о потерянном багаже.", "k": "report"}, {"en": "Save your battery for the boarding pass.", "ru": "Поберегите заряд для посадочного.", "k": "save"}, {"en": "Follow the signs to the gate.", "ru": "Идите по указателям к выходу.", "k": "sign"}, {"en": "This bag is similar to my bag.", "ru": "Эта сумка похожа на мою.", "k": "similar"}, {"en": "Airports are stressful for me.", "ru": "Аэропорты для меня — стресс.", "k": "stressful"}, {"en": "on a rainy Thursday", "ru": "в дождливый четверг", "k": "thursday"}, {"en": "I don't trust strangers at the airport.", "ru": "Я не доверяю незнакомцам в аэропорту.", "k": "trust"}, {"en": "First, I would save it for my boarding pass.", "ru": "Сначала я бы поберегла заряд для посадочного.", "k": "first, i would …"}, {"en": "First, I would check the departures board.", "ru": "Сначала я бы посмотрела на табло вылета.", "k": "first, i would …"}, {"en": "First, I would find a charger.", "ru": "Сначала я бы нашла зарядку.", "k": "first, i would …"}, {"en": "While I wait, I would find a quiet place.", "ru": "Пока жду, я бы нашла тихое место.", "k": "while i wait, i would …"}, {"en": "While I wait, I would charge my phone.", "ru": "Пока жду, я бы зарядила телефон.", "k": "while i wait, i would …"}, {"en": "I find take-off more stressful than landing.", "ru": "Взлёт напрягает меня больше, чем посадка.", "k": "i find … more stressful because …"}, {"en": "I prefer a paper copy, just in case.", "ru": "Я предпочитаю бумажную копию, на всякий случай.", "k": "i prefer … because …"}, {"en": "Before I decide, I would ask a flight attendant.", "ru": "Прежде чем решать, я бы спросила бортпроводника.", "k": "before i decide, i would …"}, {"en": "Before I decide, I would check the prices.", "ru": "Прежде чем решать, я бы сравнила цены.", "k": "before i decide, i would …"}, {"en": "I would weigh my suitcase before I leave home.", "ru": "Я бы взвесила чемодан, прежде чем выходить из дома.", "k": "i would … before …"}, {"en": "I would buy some water before boarding.", "ru": "Я бы купила воды перед посадкой.", "k": "i would … before …"}, {"en": "I prefer an aisle seat. What about you?", "ru": "Я предпочитаю место у прохода. А вы?", "k": "what about you?"}, {"en": "Not me. I prefer a window seat.", "ru": "А я нет. Я предпочитаю место у окна.", "k": "what about you?"}, {"en": "The flight attendant brings water.", "ru": "Бортпроводник приносит воду.", "k": "flight attendant"}, {"en": "Please fasten your seat belt.", "ru": "Пожалуйста, пристегните ремень безопасности.", "k": "seat belt"}, {"en": "I put my bag in the overhead locker.", "ru": "Я кладу сумку на багажную полку.", "k": "overhead locker"}, {"en": "Please put your tray table up.", "ru": "Пожалуйста, поднимите откидной столик.", "k": "tray table"}, {"en": "Can I have a pillow, please?", "ru": "Можно мне подушку, пожалуйста?", "k": "pillow"}, {"en": "Landing is in twenty minutes.", "ru": "Посадка через двадцать минут.", "k": "landing"}, {"en": "My daughter waits for me at arrivals.", "ru": "Дочь ждёт меня в зоне прилёта.", "k": "arrivals"}, {"en": "I go through customs.", "ru": "Я прохожу таможню.", "k": "customs"}, {"en": "I put my suitcase on a trolley.", "ru": "Я ставлю чемодан на тележку.", "k": "trolley"}, {"en": "Where is the lost luggage office?", "ru": "Где бюро потерянного багажа?", "k": "lost luggage"}, {"en": "I buy perfume at duty free.", "ru": "Я покупаю духи в дьюти-фри.", "k": "duty free"}, {"en": "The taxi rank is outside arrivals.", "ru": "Стоянка такси у выхода из зоны прилёта.", "k": "taxi rank"}, {"en": "My flight is delayed.", "ru": "Мой рейс задерживается.", "k": "delayed"}, {"en": "My flight is on time.", "ru": "Мой рейс вылетает вовремя.", "k": "on time"}, {"en": "The plane takes off at 11.", "ru": "Самолёт взлетает в 11.", "k": "take off"}, {"en": "Take off your shoes, please.", "ru": "Снимите, пожалуйста, обувь.", "k": "take off"}, {"en": "I get nervous at the airport.", "ru": "Я всегда волнуюсь в аэропорту.", "k": "get nervous"}, {"en": "I go through security.", "ru": "Я прохожу досмотр.", "k": "go through"}, {"en": "My suitcase is heavy.", "ru": "Мой чемодан тяжёлый.", "k": "heavy"}, {"en": "How often do you fly?", "ru": "Как часто вы летаете?", "k": "how often"}, {"en": "I prefer an aisle seat.", "ru": "Я предпочитаю место у прохода.", "k": "prefer"}, {"en": "Put your bag on the scale.", "ru": "Поставьте сумку на весы.", "k": "put"}, {"en": "I scroll through my phone.", "ru": "Я листаю телефон.", "k": "scroll through"}, {"en": "I usually take a train.", "ru": "Обычно я езжу на поезде.", "k": "take"}, {"en": "I use my phone.", "ru": "Я пользуюсь телефоном.", "k": "use"}, {"en": "I wait for my flight at the gate.", "ru": "Я жду свой рейс у выхода.", "k": "wait for"}, {"en": "I want a window seat.", "ru": "Я хочу место у окна.", "k": "want"}, {"en": "A window seat, please.", "ru": "Место у окна, пожалуйста.", "k": "window or aisle?"}, {"en": "I fly two or three times a year.", "ru": "Я летаю два-три раза в год.", "k": "how often do you fly?"}, {"en": "Yes, I do. I get nervous at security.", "ru": "Да. Я волнуюсь на досмотре.", "k": "do you get nervous at the airport?"}, {"en": "I sit and scroll through my phone.", "ru": "Сижу и листаю телефон.", "k": "what do you do at the gate?"}], "drillKeys": {"___ your seat belt|fasten": "fasten your seat belt", "___ your seat belt|unfasten": "unfasten your seat belt", "___ your seat belt fastened|keep": "keep your seat belt fastened", "___ a flight|miss": "miss a flight", "___ a flight|book": "book a flight", "___ a flight|catch": "catch a flight", "___ through security|go": "go through security", "___ your suitcase|pack": "pack your suitcase", "___ your suitcase|weigh": "weigh your suitcase", "___ a heavy suitcase|carry": "carry a heavy suitcase", "___ your suitcase|drop off": "drop off your suitcase", "___ the queue|join": "join the queue", "___ the queue|skip": "skip the queue", "___ in a queue|stand": "stand in a queue", "___ the departures board|check": "check the departures board", "___ online|check in": "check in online", "___ a taxi|order": "order a taxi", "___ the taxi|get out of": "get out of the taxi", "___ the airport early|get to": "get to the airport early", "___ the airport|arrive at": "arrive at the airport", "___ Dubai|arrive in": "arrive in dubai", "___ your terminal|find": "find your terminal", "___ your passport|show": "show your passport", "___ your passport|forget": "forget your passport", "___ your boarding pass|lose": "lose your boarding pass", "___ your boarding pass|print": "print your boarding pass", "___ your boarding pass|download": "download your boarding pass", "___ your boarding pass|scan": "scan your boarding pass", "___ your bag in a tray|put": "put your bag in a tray", "___ your liquids|take out": "take out your liquids", "___ your coat and shoes|take off": "take off your coat and shoes", "___ your pockets|empty": "empty your pockets", "___ through the scanner|walk": "walk through the scanner", "___ a stamp in your passport|get": "get a stamp in your passport", "___ to the announcement|listen": "listen to the announcement", "___ an announcement|hear": "hear an announcement", "___ an announcement|make": "make an announcement", "___ at duty free|shop": "shop at duty free", "___ the shops|explore": "explore the shops", "___ a quiet place|find": "find a quiet place", "___ your phone|charge": "charge your phone", "___ at the gate|wait": "wait at the gate", "___ for boarding|wait": "wait for boarding", "___ the plane|board": "board the plane", "___ the plane|get on": "get on the plane", "___ the plane|get off": "get off the plane", "___ your seat|take": "take your seat", "___ your seat|recline": "recline your seat", "___ an aisle seat|choose": "choose an aisle seat", "___ seats|change": "change seats", "___ your bag out of the overhead locker|take": "take your bag out of the overhead locker", "___ your tray table down|put": "put your tray table down", "___ a flight attendant for water|ask": "ask a flight attendant for water", "___ the call button|press": "press the call button", "___ your phone to flight mode|switch": "switch your phone to flight mode", "___ your phone|turn off": "turn off your phone", "___ in Dubai|land": "land in dubai", "___ someone at arrivals|meet": "meet someone at arrivals", "___ baggage claim|go to": "go to baggage claim", "___ the name tag|check": "check the name tag", "___ lost luggage|report": "report lost luggage", "___ a form|fill in": "fill in a form", "___ customs|go through": "go through customs", "___ the green channel|take": "take the green channel", "___ a trolley|take": "take a trolley", "___ a trolley|push": "push a trolley", "___ the signs to the taxi rank|follow": "follow the signs to the taxi rank"}}
+</script>
+<script type="application/json" id="hand">
+{
+  "drill": [
+    { "q": "___ your seat belt", "ru": "пристегнуть ремень", "a": "fasten", "o": ["close", "lock"] },
+    { "q": "___ your seat belt", "ru": "отстегнуть ремень", "a": "unfasten", "o": ["unlock", "open"] },
+    { "q": "___ your seat belt fastened", "ru": "не отстёгивать ремень", "a": "keep", "o": ["hold", "stay"] },
+    { "q": "___ a flight", "ru": "опоздать на рейс", "a": "miss", "o": ["lose", "forget"] },
+    { "q": "___ a flight", "ru": "забронировать рейс", "a": "book", "o": ["make", "write"] },
+    { "q": "___ a flight", "ru": "успеть на рейс", "a": "catch", "o": ["hold", "keep"] },
+    { "q": "___ through security", "ru": "пройти досмотр", "a": "go", "o": ["make", "do"] },
+    { "q": "___ your suitcase", "ru": "собрать чемодан", "a": "pack", "o": ["make", "fold"] },
+    { "q": "___ your suitcase", "ru": "взвесить чемодан", "a": "weigh", "o": ["count", "read"] },
+    { "q": "___ a heavy suitcase", "ru": "нести тяжёлый чемодан", "a": "carry", "o": ["wear", "drive"] },
+    { "q": "___ your suitcase from baggage claim", "ru": "забрать чемодан на выдаче багажа", "a": "collect", "o": ["pack", "weigh"] },
+    { "q": "___ your suitcase", "ru": "сдать чемодан в багаж", "a": "drop off", "o": ["drop down", "put off"] },
+    { "q": "___ the queue", "ru": "встать в очередь", "a": "join", "o": ["make", "open"] },
+    { "q": "___ the queue", "ru": "пройти без очереди", "a": "skip", "o": ["miss", "lose"] },
+    { "q": "___ in a queue", "ru": "стоять в очереди", "a": "stand", "o": ["sit", "lie"] },
+    { "q": "___ the departures board", "ru": "посмотреть табло вылета", "a": "check", "o": ["control", "visit"] },
+    { "q": "___ online", "ru": "зарегистрироваться онлайн", "a": "check in", "o": ["come in", "go in"] },
+    { "q": "___ a taxi", "ru": "вызвать такси", "a": "order", "o": ["make", "do"] },
+    { "q": "___ the taxi", "ru": "выйти из такси", "a": "get out of", "o": ["get off", "go out"], "tip": "taxi, car — get in / get out of." },
+    { "q": "___ the airport early", "ru": "приехать в аэропорт заранее", "a": "get to", "o": ["go at", "come at"] },
+    { "q": "___ the airport", "ru": "приехать в аэропорт", "a": "arrive at", "o": ["arrive to", "arrive in"], "tip": "arrive at the airport, но arrive in Dubai." },
+    { "q": "___ Dubai", "ru": "прилететь в Дубай", "a": "arrive in", "o": ["arrive to", "arrive at"], "tip": "in — город и страна." },
+    { "q": "___ your terminal", "ru": "найти свой терминал", "a": "find", "o": ["search", "look"] },
+    { "q": "___ your passport", "ru": "показать паспорт", "a": "show", "o": ["say", "tell"] },
+    { "q": "___ your passport", "ru": "забыть паспорт", "a": "forget", "o": ["remember", "miss"] },
+    { "q": "___ your boarding pass", "ru": "потерять посадочный", "a": "lose", "o": ["miss", "leak"] },
+    { "q": "___ your boarding pass", "ru": "распечатать посадочный", "a": "print", "o": ["write", "paint"] },
+    { "q": "___ your boarding pass", "ru": "скачать посадочный в телефон", "a": "download", "o": ["upload", "unload"] },
+    { "q": "___ your boarding pass", "ru": "отсканировать посадочный", "a": "scan", "o": ["scare", "search"] },
+    { "q": "___ your bag in a tray", "ru": "положить сумку в лоток", "a": "put", "o": ["take", "give"] },
+    { "q": "___ your liquids", "ru": "достать жидкости", "a": "take out", "o": ["take off", "give out"] },
+    { "q": "___ your coat and shoes", "ru": "снять пальто и обувь", "a": "take off", "o": ["take out", "put on"] },
+    { "q": "___ your pockets", "ru": "выложить всё из карманов", "a": "empty", "o": ["clean", "open"] },
+    { "q": "___ through the scanner", "ru": "пройти через рамку", "a": "walk", "o": ["sit", "fly"] },
+    { "q": "___ a stamp in your passport", "ru": "получить штамп в паспорт", "a": "get", "o": ["make", "write"] },
+    { "q": "___ to the announcement", "ru": "слушать объявление", "a": "listen", "o": ["hear", "look"], "tip": "hear — без to: hear an announcement." },
+    { "q": "___ an announcement", "ru": "услышать объявление", "a": "hear", "o": ["listen", "look"], "tip": "listen всегда с to: listen to." },
+    { "q": "___ an announcement", "ru": "сделать объявление", "a": "make", "o": ["do", "say"] },
+    { "q": "___ at duty free", "ru": "пройтись по дьюти-фри", "a": "shop", "o": ["sell", "pay"] },
+    { "q": "___ the shops", "ru": "походить по магазинам", "a": "explore", "o": ["open", "study"] },
+    { "q": "___ a quiet place", "ru": "найти тихое место", "a": "find", "o": ["look", "search"] },
+    { "q": "___ your phone", "ru": "зарядить телефон", "a": "charge", "o": ["feed", "fill"] },
+    { "q": "___ at the gate", "ru": "ждать у выхода", "a": "wait", "o": ["hope", "expect"] },
+    { "q": "___ for boarding", "ru": "ждать посадку", "a": "wait", "o": ["expect", "stay"] },
+    { "q": "___ the plane", "ru": "сесть на борт", "a": "board", "o": ["boarding", "bored"] },
+    { "q": "___ the plane", "ru": "сесть в самолёт", "a": "get on", "o": ["sit on", "put on"] },
+    { "q": "___ the plane", "ru": "выйти из самолёта", "a": "get off", "o": ["take off", "go out"], "tip": "take off — это «взлетать»." },
+    { "q": "___ your seat", "ru": "сесть на своё место", "a": "take", "o": ["sit", "put"] },
+    { "q": "___ your seat", "ru": "откинуть спинку кресла", "a": "recline", "o": ["lie", "fall"] },
+    { "q": "___ an aisle seat", "ru": "выбрать место у прохода", "a": "choose", "o": ["elect", "vote"] },
+    { "q": "___ seats", "ru": "поменяться местами", "a": "change", "o": ["turn", "replace"] },
+    { "q": "___ your bag out of the overhead locker", "ru": "достать сумку с полки", "a": "take", "o": ["make", "put"] },
+    { "q": "___ your tray table down", "ru": "опустить столик", "a": "put", "o": ["make", "give"] },
+    { "q": "___ a flight attendant for water", "ru": "попросить у бортпроводника воды", "a": "ask", "o": ["say", "tell"] },
+    { "q": "___ the call button", "ru": "нажать кнопку вызова", "a": "press", "o": ["make", "give"] },
+    { "q": "___ your phone to flight mode", "ru": "включить авиарежим", "a": "switch", "o": ["make", "give"] },
+    { "q": "___ your phone", "ru": "выключить телефон", "a": "turn off", "o": ["turn on", "turn up"] },
+    { "q": "___ in Dubai", "ru": "приземлиться в Дубае", "a": "land", "o": ["fall", "ground"] },
+    { "q": "___ someone at arrivals", "ru": "встречать кого-то в зоне прилёта", "a": "meet", "o": ["find", "know"] },
+    { "q": "___ baggage claim", "ru": "пойти на выдачу багажа", "a": "go to", "o": ["go on", "go at"] },
+    { "q": "___ the name tag", "ru": "проверить бирку", "a": "check", "o": ["control", "try"] },
+    { "q": "___ lost luggage", "ru": "заявить о потере багажа", "a": "report", "o": ["say", "tell"] },
+    { "q": "___ a form", "ru": "заполнить бланк", "a": "fill in", "o": ["put in", "make up"] },
+    { "q": "___ customs", "ru": "пройти таможню", "a": "go through", "o": ["go over", "go across"] },
+    { "q": "___ the green channel", "ru": "пройти по зелёному коридору", "a": "take", "o": ["make", "do"] },
+    { "q": "I have nothing to ___.", "ru": "Мне нечего декларировать.", "a": "declare", "o": ["say", "show"] },
+    { "q": "___ a trolley", "ru": "взять тележку", "a": "take", "o": ["give", "make"] },
+    { "q": "___ a trolley", "ru": "катить тележку", "a": "push", "o": ["drive", "ride"] },
+    { "q": "___ the signs to the taxi rank", "ru": "идти по указателям к стоянке такси", "a": "follow", "o": ["go", "watch"] },
+    { "q": "My daughter picks me ___ at the airport.", "ru": "Дочь встречает меня в аэропорту.", "a": "up", "o": ["on", "off"] },
+    { "q": "Hurry ___! Boarding closes in ten minutes.", "ru": "Скорее! Посадка заканчивается через десять минут.", "a": "up", "o": ["on", "off"] },
+    { "q": "My phone is running ___ of battery.", "ru": "У меня садится телефон.", "a": "out", "o": ["off", "away"] },
+    { "q": "We set ___ for the airport at six.", "ru": "Мы выезжаем в аэропорт в шесть.", "a": "off", "o": ["up", "on"] },
+    { "q": "Calm ___, we have time.", "ru": "Успокойся, у нас есть время.", "a": "down", "o": ["up", "off"] },
+    { "q": "I'm looking ___ gate B12.", "ru": "Я ищу выход B12.", "a": "for", "o": ["at", "after"] },
+    { "q": "I'm looking forward ___ seeing my daughter.", "ru": "Я с нетерпением жду встречи с дочерью.", "a": "to", "o": ["for", "at"] },
+    { "q": "I check ___ of the hotel at eleven.", "ru": "Я выезжаю из отеля в одиннадцать.", "a": "out", "o": ["off", "in"] },
+    { "q": "Please sit ___ and fasten your seat belt.", "ru": "Пожалуйста, сядьте и пристегните ремень.", "a": "down", "o": ["up", "on"] },
+    { "q": "I get ___ the taxi and say: “To the hotel, please.”", "ru": "Я сажусь в такси и говорю: «В отель, пожалуйста».", "a": "in", "o": ["on", "off"], "tip": "taxi, car — in; plane, bus — on." },
+    { "q": "We get ___ the plane and go to passport control.", "ru": "Мы выходим из самолёта и идём на паспортный контроль.", "a": "off", "o": ["out", "down"] },
+    { "q": "I get ___ from Dubai on Monday.", "ru": "Я возвращаюсь из Дубая в понедельник.", "a": "back", "o": ["out", "off"] },
+    { "q": "My son drops me ___ at the airport.", "ru": "Сын подвозит меня до аэропорта.", "a": "off", "o": ["out", "down"] },
+    { "q": "The plane takes ___ at eleven.", "ru": "Самолёт взлетает в одиннадцать.", "a": "off", "o": ["out", "up"] },
+    { "q": "We go ___ security in ten minutes.", "ru": "Мы проходим досмотр за десять минут.", "a": "through", "o": ["across", "over"] },
+    { "q": "Please fill ___ this form.", "ru": "Заполните, пожалуйста, этот бланк.", "a": "in", "o": ["on", "up"] },
+    { "q": "The flight is delayed ___ an hour.", "ru": "Рейс задерживается на час.", "a": "by", "o": ["on", "for"], "tip": "на сколько задержали — by: by an hour." },
+    { "q": "I buy perfume ___ duty free.", "ru": "Я покупаю духи в дьюти-фри.", "a": "at", "o": ["on", "to"] }
+  ],
+  "situations": [
+    { "ru": "Вы не можете найти свой выход на посадку.", "a": "I can't find my gate. Can you help me?", "o": ["I can't find my seat.", "Where is the taxi rank?"] },
+    { "ru": "Сотрудник говорит слишком быстро.", "a": "Could you speak more slowly, please?", "o": ["Can I change my seat?", "How long is the delay?"] },
+    { "ru": "Рейс задерживается. Хотите узнать, сколько ждать.", "a": "How long is the delay?", "o": ["Is this seat free?", "Where is gate B12?"] },
+    { "ru": "Кто-то сидит на вашем месте в самолёте.", "a": "Excuse me, you're in my seat.", "o": ["Excuse me, is this the queue for security?", "Sorry for the delay."] },
+    { "ru": "Телефон почти разрядился.", "a": "Where can I charge my phone?", "o": ["Can I take this on the plane?", "I've lost my boarding pass."] },
+    { "ru": "Ваш чемодан не приехал на ленту.", "a": "My suitcase didn't arrive.", "o": ["My suitcase is overweight.", "I have nothing to declare."] },
+    { "ru": "На таможне: декларировать вам нечего.", "a": "I have nothing to declare.", "o": ["I missed my flight.", "My suitcase is damaged."] },
+    { "ru": "Вы хотите пить в самолёте.", "a": "Can I have some water, please?", "o": ["Can I see your passport, please?", "Chicken or fish?"] },
+    { "ru": "Вы хотите пересесть на другое место.", "a": "Can I change my seat?", "o": ["Can I take this on the plane?", "Is the flight on time?"] },
+    { "ru": "Что скажет сотрудник на стойке регистрации?", "a": "Can I see your passport, please?", "o": ["Please fasten your seat belt.", "Last call for boarding!"] },
+    { "ru": "Вы опоздали на рейс.", "a": "I missed my flight. What should I do?", "o": ["My flight is on time.", "Boarding starts at 10:30."] },
+    { "ru": "Ваш рейс отменили.", "a": "My flight is cancelled. Can I get another flight?", "o": ["My flight is delayed by an hour.", "I check in online."] },
+    { "ru": "Не уверены, что стоите в очереди на досмотр.", "a": "Excuse me, is this the queue for security?", "o": ["Is this seat free?", "Is this your bag?"] },
+    { "ru": "Вам нехорошо в самолёте.", "a": "I don't feel well. Can I have some water?", "o": ["I'm in a good mood.", "I prefer an aisle seat."] },
+    { "ru": "Хотите сесть рядом с незнакомцем. Свободно ли место?", "a": "Is this seat free?", "o": ["Is this your bag?", "Is the flight on time?"] },
+    { "ru": "На регистрации спросили: «Window or aisle?» Вы хотите у окна.", "a": "A window seat, please.", "o": ["Chicken, please.", "Just one suitcase."] },
+    { "ru": "Спросили: «How many bags are you checking in?» У вас один чемодан.", "a": "Just one suitcase.", "o": ["A window seat, please.", "Yes, it is."] },
+    { "ru": "Вы потеряли посадочный талон.", "a": "I've lost my boarding pass.", "o": ["I print my boarding pass.", "Scan your boarding pass."] },
+    { "ru": "У вас пересадка, и вы боитесь не успеть.", "a": "Will I make my connecting flight?", "o": ["Where is the taxi rank?", "I have a window seat."] },
+    { "ru": "Вы не расслышали, что сказал сотрудник.", "a": "Sorry, can you say that again?", "o": ["Sorry for the delay.", "What about you?"] },
+    { "ru": "Ваш чемодан приехал сломанным.", "a": "My suitcase is damaged.", "o": ["My suitcase is light.", "My suitcase is on a trolley."] },
+    { "ru": "Вы садитесь в такси у аэропорта Дубая.", "a": "To the hotel, please.", "o": ["Fasten your seat belt.", "Window or aisle?"] },
+    { "ru": "Сотрудник показывает на сумку: «Is this your bag?» Да, ваша.", "a": "Yes, it is.", "o": ["Yes, I do.", "Yes, I am."] },
+    { "ru": "Хотите узнать, где выход B12.", "a": "Where is gate B12?", "o": ["What is gate B12?", "When is gate B12?"] },
+    { "ru": "Хотите узнать, можно ли взять бутылку воды в самолёт.", "a": "Can I take this on the plane?", "o": ["Can I have some water, please?", "Can I change my seat?"] },
+    { "ru": "Перед взлётом бортпроводник просит:", "a": "Please fasten your seat belt.", "o": ["Please take off your shoes.", "Please put your bag on the scale."] },
+    { "ru": "На досмотре сотрудник просит:", "a": "Please take off your shoes and belt.", "o": ["Please fasten your seat belt.", "Chicken or fish?"] }
+  ],
+  "routes": [
+    { "title": "Перед поездкой", "steps": [
+      { "en": "book a flight", "ru": "забронировать рейс" },
+      { "en": "pack your suitcase", "ru": "собрать чемодан" },
+      { "en": "weigh your suitcase", "ru": "взвесить чемодан" },
+      { "en": "order a taxi", "ru": "вызвать такси" },
+      { "en": "take a taxi to the airport", "ru": "поехать в аэропорт на такси" },
+      { "en": "arrive at the airport", "ru": "приехать в аэропорт" }
+    ] },
+    { "title": "В аэропорту", "steps": [
+      { "en": "check the departures board", "ru": "посмотреть табло вылета" },
+      { "en": "check in at the desk", "ru": "зарегистрироваться на стойке" },
+      { "en": "drop off your suitcase", "ru": "сдать чемодан" },
+      { "en": "go through security", "ru": "пройти досмотр" },
+      { "en": "find your gate", "ru": "найти свой выход" },
+      { "en": "board the plane", "ru": "сесть в самолёт" }
+    ] },
+    { "title": "В самолёте", "steps": [
+      { "en": "find your seat", "ru": "найти своё место" },
+      { "en": "put your bag in the overhead locker", "ru": "убрать сумку на полку" },
+      { "en": "fasten your seat belt", "ru": "пристегнуть ремень" },
+      { "en": "switch your phone to flight mode", "ru": "включить авиарежим" },
+      { "en": "put your tray table up for landing", "ru": "поднять столик перед посадкой" },
+      { "en": "get off the plane", "ru": "выйти из самолёта" }
+    ] },
+    { "title": "После прилёта", "steps": [
+      { "en": "go through passport control", "ru": "пройти паспортный контроль" },
+      { "en": "go to baggage claim", "ru": "пойти на выдачу багажа" },
+      { "en": "collect your suitcase", "ru": "забрать чемодан" },
+      { "en": "go through customs", "ru": "пройти таможню" },
+      { "en": "meet your daughter at arrivals", "ru": "встретиться с дочерью в зоне прилёта" },
+      { "en": "take a taxi to the hotel", "ru": "поехать в отель на такси" }
+    ] }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("data").textContent);
+  var H = JSON.parse(document.getElementById("hand").textContent);
+  var $ = function (s) { return document.querySelector(s); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pick(a, n) { return shuffle(a).slice(0, n); }
+  function norm(s) { return String(s || "").toLowerCase().replace(/ё/g, "е"); }
+  function clean(s) { return norm(s).replace(/[’']/g, "'").replace(/[-‐–]/g, " ").replace(/[^a-z' ]/g, "").replace(/\s+/g, " ").trim(); }
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path d="M15.4 9.3a4 4 0 0 1 0 5.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M18.1 6.9a7.4 7.4 0 0 1 0 10.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+
+  /* ---------- speech: same voice choice as the word bank ---------- */
+  var synth = ("speechSynthesis" in window) ? window.speechSynthesis : null, voice = null;
+  var PREFER = ["Daniel", "Serena", "Kate", "Arthur", "Martha", "Google UK English Female", "Google UK English Male", "Sonia", "Libby", "Ryan", "Hazel", "George", "Samantha", "Google US English"];
+  function pickVoice() {
+    if (!synth) return;
+    var en = (synth.getVoices() || []).filter(function (v) { return /^en([-_]|$)/i.test(v.lang); });
+    if (!en.length) return;
+    for (var i = 0; i < PREFER.length; i++) { var hit = en.find(function (v) { return v.name.indexOf(PREFER[i]) !== -1; }); if (hit) { voice = hit; return; } }
+    voice = en.find(function (v) { return /GB/i.test(v.lang); }) || en[0];
+  }
+  if (synth) { pickVoice(); try { synth.onvoiceschanged = pickVoice; } catch (e) {} } else { $("#nospeech").hidden = false; }
+  function speak(text, rate) {
+    if (!synth) return;
+    synth.cancel(); if (!voice) pickVoice();
+    var u = new SpeechSynthesisUtterance(String(text).replace(/\s*\/\s*/g, ", "));
+    if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = "en-GB";
+    u.rate = rate || (store.get("ewb-slow") === "1" ? 0.6 : 0.9);
+    try { synth.resume(); } catch (e) {}
+    synth.speak(u);
+  }
+  function sayBtn(text, cls) { var b = el("button", cls || "mini"); b.type = "button"; b.setAttribute("aria-label", "Послушать"); b.innerHTML = SPEAKER; b.addEventListener("click", function () { speak(text); }); return b; }
+
+  /* ---------- review flags shared with the word bank ---------- */
+  var FLAG_KEY = "elena-words:flags";
+  function addFlags(keys) {
+    var cur = []; try { cur = JSON.parse(localStorage.getItem(FLAG_KEY) || "[]"); } catch (e) {}
+    var set = new Set(Array.isArray(cur) ? cur : []);
+    keys.forEach(function (k) { if (k) set.add(k); });
+    try { localStorage.setItem(FLAG_KEY, JSON.stringify(Array.from(set))); } catch (e) {}
+  }
+
+  /* ---------- task generators ---------- */
+  function others(pool, item, field, n) {
+    var seen = {}; seen[norm(item[field])] = 1;
+    return shuffle(pool).filter(function (x) { var k = norm(x[field]); if (seen[k] || norm(x.ru) === norm(item.ru) || norm(x.en) === norm(item.en)) return false; seen[k] = 1; return true; }).slice(0, n).map(function (x) { return x[field]; });
+  }
+  var GEN = {
+    verb: function () { var d = pick(H.drill, 1)[0];
+      return { type: "choice", kind: "Подбери глагол", ru: d.ru, gapq: d.q, answer: d.a, options: shuffle([d.a].concat(d.o)), full: d.q.replace("___", d.a), tip: d.tip, k: (D.drillKeys || {})[d.q + "|" + d.a], mru: d.ru }; },
+    word: function () { var w = pick(D.words, 1)[0];
+      return { type: "choice", kind: "Как это по-английски?", q: w.ru, answer: w.en, options: shuffle([w.en].concat(others(D.words, w, "en", 3))), full: w.en, k: w.k, mru: w.ru, enOpts: true }; },
+    expr: function () { var w = pick(D.expr, 1)[0];
+      return { type: "choice", kind: "Выбери выражение", q: w.ru, answer: w.en, options: shuffle([w.en].concat(others(D.expr, w, "en", 3))), full: w.en, k: w.k, mru: w.ru, enOpts: true }; },
+    listen: function () { var w = pick(D.words.concat(D.expr), 1)[0], pool = D.words.concat(D.expr);
+      return { type: "listen", kind: "Послушай и выбери перевод", say: w.en, answer: w.ru, options: shuffle([w.ru].concat(others(pool, w, "ru", 3))), full: w.en, k: w.k, mru: w.ru }; },
+    type: function () { var s = pick(D.gaps, 1)[0];
+      return { type: "type", kind: "Впиши слово", gapq: s.q, ru: s.ru, answer: s.a, full: s.q.replace("___", s.a), k: s.k, mru: s.ru }; },
+    order: function () { var s = pick(D.sents, 1)[0];
+      return { type: "order", kind: "Собери предложение", ru: s.ru, answer: s.en, full: s.en, k: s.k, mru: s.ru }; },
+    situation: function () { var s = pick(H.situations, 1)[0];
+      return { type: "choice", kind: "Что вы скажете?", q: s.ru, answer: s.a, options: shuffle([s.a].concat(s.o)), full: s.a, mru: s.ru, enOpts: true }; }
+  };
+  var GAMES = [
+    { id: "verb", n: "Игра 1", en: "Pick the verb", ru: "Подбери глагол", d: "Какой глагол идёт с этим словом? fasten your seat belt, miss a flight…", tint: "var(--garden-soft)", gen: ["verb"] },
+    { id: "word", n: "Игра 2", en: "Word check", ru: "Слова уроков 3–5", d: "Перевод по-русски — выберите английское слово.", tint: "var(--sky)", gen: ["word"] },
+    { id: "expr", n: "Игра 3", en: "Phrase check", ru: "Выражения из финала", d: "Выберите выражение по переводу.", tint: "var(--sand)", gen: ["expr"] },
+    { id: "listen", n: "Игра 4", en: "Listen", ru: "Послушай и выбери", d: "Слово звучит по-английски — выберите перевод. Тренирует слух.", tint: "var(--rose)", gen: ["listen"], speech: true },
+    { id: "type", n: "Игра 5", en: "Fill the gap", ru: "Впиши слово", d: "В предложении пропуск. Напечатайте слово сами — первая буква подскажет.", tint: "var(--garden-soft)", gen: ["type"] },
+    { id: "order", n: "Игра 6", en: "Build it", ru: "Собери предложение", d: "Нажимайте на слова по порядку и соберите предложение.", tint: "var(--sky)", gen: ["order"] },
+    { id: "match", n: "Игра 7", en: "Match pairs", ru: "Найди пары", d: "Соедините английские слова с переводом. Три поля по шесть пар.", tint: "var(--sand)", special: "match" },
+    { id: "situation", n: "Игра 8", en: "What do you say?", ru: "Что вы скажете?", d: "Ситуация в аэропорту — выберите нужную фразу.", tint: "var(--rose)", gen: ["situation"] },
+    { id: "route", n: "Игра 9", en: "Step by step", ru: "Весь путь по порядку", d: "Расставьте действия по порядку: от билета до такси в Дубае.", tint: "var(--garden-soft)", special: "route" },
+    { id: "exam", n: "Финальный экзамен", en: "Airport exam", ru: "Все виды заданий вперемешку", d: "Проверьте себя по всей теме. Три звезды — тема закрыта!", exam: true, gen: ["verb", "word", "expr", "type", "order", "situation", "listen"] }
+  ];
+
+  /* ---------- menu ---------- */
+  var len = store.get("elena-train:len") === "20" ? 20 : 10;
+  function starsOf(id) { return Number(store.get("elena-train:stars:" + id) || 0); }
+  function starNodes(n) { var s = el("span", "g-stars"); for (var i = 0; i < 3; i++) s.append(el("span", i < n ? null : "off", "★")); return s; }
+  function renderMenu() {
+    var box = $("#games"); box.replaceChildren(); var total = 0;
+    GAMES.forEach(function (g) {
+      var b = el("button", "game" + (g.exam ? " exam" : "")); b.type = "button";
+      if (g.tint) b.style.setProperty("--tint", g.tint);
+      b.append(el("span", "g-n", g.n), el("span", "g-en", g.en), el("span", "g-ru", g.ru), el("span", "g-d", g.d), starNodes(starsOf(g.id)));
+      total += starsOf(g.id);
+      if (g.speech && !synth) b.disabled = true;
+      b.addEventListener("click", function () { start(g); });
+      box.append(b);
+    });
+    $("#stars-total").textContent = total; $("#stars-max").textContent = GAMES.length * 3;
+    document.querySelectorAll(".len").forEach(function (b) { b.setAttribute("aria-pressed", String(Number(b.dataset.len) === len)); });
+  }
+  document.querySelectorAll(".len").forEach(function (b) {
+    b.addEventListener("click", function () { len = Number(b.dataset.len); store.set("elena-train:len", String(len)); renderMenu(); });
+  });
+
+  /* ---------- play ---------- */
+  var run = null;
+  function show(view) { $("#menu").hidden = view !== "menu"; $("#play").hidden = view !== "play"; window.scrollTo(0, 0); }
+  $("#quit").addEventListener("click", function () { if (synth) synth.cancel(); run = null; renderMenu(); show("menu"); });
+
+  function start(g) {
+    var tasks = [];
+    if (g.special === "match") tasks = [0, 1, 2].map(function () { return { type: "match", kind: "Найди пары", pairs: pick(D.words.concat(D.expr.filter(function (x) { return x.en.length < 26; })), 6) }; });
+    else if (g.special === "route") tasks = shuffle(H.routes).map(function (r) { return { type: "route", kind: "Весь путь по порядку", route: r }; });
+    else {
+      var used = {}, guard = 0, n = g.exam ? 20 : len;
+      var gens = g.gen.filter(function (k) { return k !== "listen" || synth; });
+      while (tasks.length < n && guard++ < 500) {
+        var t = GEN[gens[tasks.length % gens.length]]();
+        var key = t.kind + "|" + t.full + "|" + (t.q || t.ru || "");
+        if (used[key]) continue; used[key] = 1; tasks.push(t);
+      }
+      if (g.exam) tasks = shuffle(tasks);
+    }
+    run = { g: g, tasks: tasks, i: 0, score: 0, max: 0, mistakes: [] };
+    $("#p-title").textContent = g.en + " · " + g.ru;
+    show("play"); next();
+  }
+  function progress() {
+    $("#p-count").textContent = Math.min(run.i + 1, run.tasks.length) + " / " + run.tasks.length;
+    $("#p-bar").style.width = (run.i / run.tasks.length * 100) + "%";
+  }
+  function next() {
+    if (run.i >= run.tasks.length) return finish();
+    progress();
+    var t = run.tasks[run.i], box = $("#task"); box.replaceChildren();
+    box.append(el("p", "t-kind", t.kind));
+    ({ choice: drawChoice, listen: drawChoice, type: drawType, order: drawOrder, match: drawMatch, route: drawRoute })[t.type](t, box);
+  }
+  function gapLine(text, fill) {
+    var p = el("p", "t-q"), parts = text.split("___"), gap = el("span", "gap", fill || "?");
+    p.append(document.createTextNode(parts[0]), gap, document.createTextNode(parts[1] || ""));
+    return { p: p, gap: gap };
+  }
+  function settle(t, box, ok, extra) {
+    run.max++; if (ok) run.score++; else run.mistakes.push(t);
+    var fb = el("p", "feedback " + (ok ? "ok" : "no"), ok ? pick(["Верно!", "Отлично!", "Да!", "Супер!"], 1)[0] : "Почти. Правильно так:");
+    if (t.full) { var f = el("span", "full", t.full); fb.append(f); }
+    if (t.tip) fb.append(el("span", "tip", t.tip));
+    if (extra) fb.append(el("span", "tip", extra));
+    box.append(fb);
+    if (t.full) speak(t.full);
+    var acts = el("div", "actions"), nb = el("button", "btn", run.i + 1 < run.tasks.length ? "Дальше" : "Результат"); nb.type = "button";
+    nb.addEventListener("click", function () { run.i++; next(); });
+    acts.append(nb); box.append(acts); nb.focus({ preventScroll: true });
+  }
+
+  function drawChoice(t, box) {
+    var g = null;
+    if (t.type === "listen") {
+      var big = el("button", "big-say"); big.type = "button"; big.innerHTML = SPEAKER; big.append(el("span", null, "Послушать ещё раз"));
+      big.addEventListener("click", function () { speak(t.say); }); box.append(big);
+      var slowB = el("button", "btn soft", "Медленно"); slowB.type = "button"; slowB.style.marginLeft = "10px";
+      slowB.addEventListener("click", function () { speak(t.say, 0.55); }); box.append(slowB);
+      setTimeout(function () { speak(t.say); }, 250);
+    } else {
+      if (t.ru) box.append(el("p", "t-ru", t.ru));
+      if (t.gapq) { g = gapLine(t.gapq); box.append(g.p); }
+      if (t.q) box.append(el("p", "t-q", t.q));
+    }
+    var wrap = el("div", "choices");
+    t.options.forEach(function (o) {
+      var b = el("button", "choice", o); b.type = "button";
+      if (t.enOpts) { b.style.fontFamily = "var(--f-display)"; b.style.fontSize = "21px"; b.style.fontWeight = "400"; }
+      b.addEventListener("click", function () {
+        var ok = o === t.answer;
+        Array.prototype.forEach.call(wrap.children, function (x) { x.disabled = true; if (x.textContent === t.answer) x.classList.add("right"); });
+        if (!ok) b.classList.add("wrong");
+        if (g) g.gap.textContent = t.answer;
+        settle(t, box, ok, t.type === "listen" ? "Перевод: " + t.answer : null);
+      });
+      wrap.append(b);
+    });
+    box.append(wrap);
+  }
+
+  function drawType(t, box) {
+    box.append(el("p", "t-ru", t.ru));
+    var g = gapLine(t.gapq); box.append(g.p);
+    var first = t.answer.charAt(0), dots = t.answer.slice(1).replace(/[a-z]/gi, "•");
+    box.append(el("p", "hint", "Подсказка: " + first + dots + " (" + t.answer.replace(/[^a-z]/gi, "").length + " букв)"));
+    var row = el("div", "typein"), inp = el("input"); inp.type = "text"; inp.autocomplete = "off"; inp.autocapitalize = "off"; inp.spellcheck = false; inp.setAttribute("aria-label", "Ваш ответ");
+    var go = el("button", "btn green", "Проверить"); go.type = "button";
+    var showB = el("button", "btn soft", "Не знаю"); showB.type = "button";
+    row.append(inp, go, showB); box.append(row);
+    function check(giveUp) {
+      var ok = !giveUp && clean(inp.value) === clean(t.answer);
+      inp.disabled = go.disabled = showB.disabled = true;
+      inp.classList.add(ok ? "right" : "wrong"); g.gap.textContent = t.answer;
+      settle(t, box, ok);
+    }
+    go.addEventListener("click", function () { if (inp.value.trim()) check(false); else inp.focus(); });
+    showB.addEventListener("click", function () { check(true); });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && inp.value.trim()) check(false); });
+    setTimeout(function () { inp.focus({ preventScroll: true }); }, 50);
+  }
+
+  function drawOrder(t, box) {
+    box.append(el("p", "t-ru", t.ru));
+    var words = t.answer.split(" "), built = el("div", "built"), pool = el("div", "pool"), picked = [];
+    box.append(built, pool);
+    var tiles = shuffle(words.map(function (w, i) { return { w: w, i: i }; }));
+    var acts = el("div", "actions"), go = el("button", "btn green", "Проверить"), reset = el("button", "btn soft", "Сначала"), giveUp = el("button", "btn soft", "Не знаю");
+    go.type = reset.type = giveUp.type = "button"; go.disabled = true;
+    function redraw() {
+      built.replaceChildren();
+      picked.forEach(function (x, pos) {
+        var b = el("button", "tile", x.w); b.type = "button";
+        b.addEventListener("click", function () { picked.splice(pos, 1); x.src.classList.remove("used"); redraw(); });
+        built.append(b);
+      });
+      go.disabled = picked.length !== words.length;
+    }
+    tiles.forEach(function (x) {
+      var b = el("button", "tile", x.w); b.type = "button"; x.src = b;
+      b.addEventListener("click", function () { if (b.classList.contains("used")) return; b.classList.add("used"); picked.push(x); redraw(); });
+      pool.append(b);
+    });
+    function end(ok) {
+      acts.remove(); pool.remove();
+      Array.prototype.forEach.call(built.children, function (b) { b.disabled = true; });
+      built.classList.add(ok ? "right" : "wrong");
+      settle(t, box, ok);
+    }
+    go.addEventListener("click", function () { end(picked.map(function (x) { return x.w; }).join(" ") === t.answer); });
+    reset.addEventListener("click", function () { picked.forEach(function (x) { x.src.classList.remove("used"); }); picked = []; redraw(); });
+    giveUp.addEventListener("click", function () { end(false); });
+    acts.append(go, reset, giveUp); box.append(acts);
+  }
+
+  function drawMatch(t, box) {
+    box.append(el("p", "t-ru", "Нажмите на английское слово, потом на его перевод."));
+    var m = el("div", "match"), L = el("div", "mcol"), R = el("div", "mcol"), sel = null, left = t.pairs.length, errors = 0, missed = {};
+    t.pairs.forEach(function (p, i) { p._i = i; });
+    shuffle(t.pairs).forEach(function (p) {
+      var b = el("button", "mtile en", p.en); b.type = "button"; b.dataset.i = p._i;
+      b.addEventListener("click", function () { if (b.classList.contains("done")) return; speak(p.en); if (sel) sel.classList.remove("sel"); sel = b; b.classList.add("sel"); });
+      L.append(b);
+    });
+    shuffle(t.pairs).forEach(function (p) {
+      var b = el("button", "mtile", p.ru); b.type = "button";
+      b.addEventListener("click", function () {
+        if (b.classList.contains("done") || !sel) return;
+        if (Number(sel.dataset.i) === p._i) {
+          sel.classList.remove("sel"); sel.classList.add("done"); b.classList.add("done"); sel.disabled = b.disabled = true; sel = null; left--;
+          if (!left) {
+            var good = t.pairs.length - Object.keys(missed).length;
+            run.max += t.pairs.length; run.score += good;
+            t.pairs.forEach(function (x) { if (missed[x._i]) run.mistakes.push({ full: x.en, ru: x.ru, k: x.k }); });
+            var fb = el("p", "feedback ok", errors ? "Готово! Ошибок: " + errors + "." : "Идеально, без ошибок!"); box.append(fb);
+            var acts = el("div", "actions"), nb = el("button", "btn", run.i + 1 < run.tasks.length ? "Следующее поле" : "Результат"); nb.type = "button";
+            nb.addEventListener("click", function () { run.i++; next(); }); acts.append(nb); box.append(acts); nb.focus({ preventScroll: true });
+          }
+        } else {
+          errors++; missed[sel.dataset.i] = 1; b.classList.add("bad");
+          setTimeout(function () { b.classList.remove("bad"); }, 500);
+        }
+      });
+      R.append(b);
+    });
+    m.append(L, R); box.append(m);
+  }
+
+  function drawRoute(t, box) {
+    box.append(el("p", "t-q", t.route.title), el("p", "t-ru", "Что вы делаете сначала? Нажимайте на шаги по порядку."));
+    var list = el("ol", "route"), steps = el("div", "steps"), nextIdx = 0, errors = 0;
+    box.append(list, steps);
+    shuffle(t.route.steps.map(function (s, i) { return { s: s, i: i }; })).forEach(function (x) {
+      var b = el("button", "step"); b.type = "button";
+      b.append(el("span", "r-en", x.s.en), el("span", "r-ru", x.s.ru));
+      b.addEventListener("click", function () {
+        if (x.i === nextIdx) {
+          speak(x.s.en); b.remove(); nextIdx++;
+          var li = el("li"), w = el("div"); w.append(el("span", "r-en", x.s.en), el("br"), el("span", "r-ru", x.s.ru)); li.append(w); list.append(li);
+          if (nextIdx === t.route.steps.length) {
+            var ok = errors <= 1; run.max++; if (ok) run.score++; else run.mistakes.push({ full: t.route.title + ": " + t.route.steps.map(function (s) { return s.en; }).join(" → "), ru: "" });
+            box.append(el("p", "feedback " + (ok ? "ok" : "no"), errors ? "Готово! Ошибок: " + errors + "." : "Идеально, всё по порядку!"));
+            var acts = el("div", "actions"), nb = el("button", "btn", run.i + 1 < run.tasks.length ? "Следующий этап" : "Результат"); nb.type = "button";
+            nb.addEventListener("click", function () { run.i++; next(); }); acts.append(nb); box.append(acts); nb.focus({ preventScroll: true });
+          }
+        } else { errors++; b.classList.add("bad"); setTimeout(function () { b.classList.remove("bad"); }, 500); }
+      });
+      steps.append(b);
+    });
+  }
+
+  function finish() {
+    $("#p-bar").style.width = "100%"; $("#p-count").textContent = "";
+    var pct = run.max ? run.score / run.max : 0, stars = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0;
+    var id = run.g.id; if (stars > starsOf(id)) store.set("elena-train:stars:" + id, String(stars));
+    var box = $("#task"); box.replaceChildren();
+    var r = el("div", "result"), st = el("div", "r-stars");
+    for (var i = 0; i < 3; i++) st.append(el("span", i < stars ? null : "off", "★"));
+    r.append(st, el("p", "r-score", run.score + " из " + run.max));
+    r.append(el("p", "r-msg", stars === 3 ? "Блестяще! Эта игра пройдена на три звезды." : stars === 2 ? "Очень хорошо! Ещё раз — и будет три звезды." : stars === 1 ? "Хорошее начало. Повторите ошибки и сыграйте снова." : "Ничего страшного: повторите слова в словаре и попробуйте ещё раз."));
+    if (run.mistakes.length) {
+      r.append(el("p", "t-kind", "Над чем поработать"));
+      var ul = el("ul", "mist");
+      run.mistakes.forEach(function (m) {
+        var li = el("li"), line = el("div");
+        line.append(el("span", "m-en", m.full + " ")); if (m.full) line.append(sayBtn(m.full));
+        li.append(line); var ru = m.mru || m.ru; if (ru) li.append(el("span", "m-ru", ru));
+        ul.append(li);
+      });
+      r.append(ul);
+    }
+    var acts = el("div", "actions");
+    var again = el("button", "btn green", "Сыграть ещё"); again.type = "button"; again.addEventListener("click", function () { start(run.g); });
+    acts.append(again);
+    var keys = run.mistakes.map(function (m) { return m.k; }).filter(Boolean);
+    if (keys.length) {
+      var fl = el("button", "btn soft", "Ошибки — на повторение (" + keys.length + ")"); fl.type = "button";
+      fl.addEventListener("click", function () { addFlags(keys); fl.disabled = true; fl.textContent = "Добавлено в «На повторение» в словаре"; });
+      acts.append(fl);
+    }
+    var menu = el("button", "btn soft", "Все игры"); menu.type = "button"; menu.addEventListener("click", function () { renderMenu(); show("menu"); });
+    acts.append(menu); r.append(acts); box.append(r);
+  }
+
+  renderMenu();
+})();
+</script>
+</body>
+</html>

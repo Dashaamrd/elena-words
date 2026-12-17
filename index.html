@@ -1375,32 +1375,30 @@ h1 em { color: var(--garden); }
   }
 
   var TOPICS = [["intro", "Картины · уроки 1–2"], ["airport", "Аэропорт · уроки 3–5 и финал"]];
-  var chipsOpen = false;
+  var chipsOpen = null; /* which panel of single lessons is open: null, "all" or a topic id */
   var quizBtn = document.getElementById("quiz");
   function renderChips() {
     var box = $("#lessons"); box.replaceChildren();
     var single = state.lesson !== "all" && state.lesson.indexOf("topic:") !== 0;
-    var open = chipsOpen || single;
-    /* Main row: «Все уроки» (opens the list of single lessons), one button per topic, «Проверить себя». */
-    var all = el("button", "chip", "Все уроки " + (open ? "▴" : "▾")); all.type = "button";
-    all.setAttribute("aria-pressed", String(state.lesson === "all"));
-    all.setAttribute("aria-expanded", String(open));
-    all.addEventListener("click", function () {
-      if (state.lesson === "all" || single) chipsOpen = !open; else chipsOpen = true;
-      state.lesson = "all"; renderChips(); render();
-    });
-    box.append(all);
-    TOPICS.forEach(function (t) {
-      if (!DATA.lessons.some(function (l) { return l.topic === t[0]; })) return;
-      var c = el("button", "chip", t[1]); c.type = "button";
-      c.setAttribute("aria-pressed", String(state.lesson === "topic:" + t[0]));
-      c.addEventListener("click", function () { state.lesson = "topic:" + t[0]; chipsOpen = false; renderChips(); render(); });
+    if (single && !chipsOpen) { var cur = DATA.lessons.find(function (l) { return String(l.n) === state.lesson; }); chipsOpen = (cur && cur.topic) || "all"; }
+    /* Main row: «Все уроки», one button per topic, «Проверить себя». Each opens a panel of its single lessons. */
+    var groups = [["all", "Все уроки"]].concat(TOPICS.filter(function (t) { return DATA.lessons.some(function (l) { return l.topic === t[0]; }); }));
+    groups.forEach(function (t) {
+      var id = t[0], filter = id === "all" ? "all" : "topic:" + id, open = chipsOpen === id;
+      var c = el("button", "chip", t[1] + " " + (open ? "▴" : "▾")); c.type = "button";
+      c.setAttribute("aria-pressed", String(state.lesson === filter || (single && open)));
+      c.setAttribute("aria-expanded", String(open));
+      c.addEventListener("click", function () {
+        chipsOpen = (open && state.lesson === filter) ? null : id;
+        state.lesson = filter; renderChips(); render();
+      });
       box.append(c);
     });
     box.append(quizBtn);
-    if (!open) return;
+    if (!chipsOpen) return;
     var sub = el("div", "chips sub");
     DATA.lessons.slice().sort(function (a, b) { return a.n - b.n; }).forEach(function (l) {
+      if (chipsOpen !== "all" && l.topic !== chipsOpen) return;
       var c = el("button", "chip", lessonName(l) + (l.short ? " · " + l.short : "")); c.type = "button";
       c.setAttribute("aria-pressed", String(state.lesson === String(l.n)));
       c.addEventListener("click", function () { state.lesson = String(l.n); renderChips(); render(); });

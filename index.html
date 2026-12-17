@@ -64,6 +64,9 @@ h1 em { color: var(--garden); }
 .stats { margin: 14px 0 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .hw { display: inline-flex; align-items: center; margin-top: 16px; min-height: 44px; padding: 10px 18px; border-radius: 999px; background: var(--garden); color: var(--on-garden); font-weight: 600; font-size: 15px; text-decoration: none; }
 .hw:hover { filter: brightness(1.08); }
+.hw-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.hw-row .hw { margin-top: 0; }
+.hw-soft { background: var(--garden-soft); color: var(--garden); }
 
 /* Tools */
 .bar-in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-block: 4px 14px; }
@@ -220,7 +223,10 @@ h1 em { color: var(--garden); }
     <h1>Elena's <em>Word Bank</em></h1>
     <p class="lede">Все слова и фразы с наших уроков. Нажмите на слово, и оно прозвучит. Флажок справа отправляет слово в список «На повторение». Искать можно по-английски и по-русски.</p>
     <p class="stats" id="stats"></p>
-    <a class="hw" href="https://dashaamrd.github.io/elena-words/airport.html">Домашка к уроку 3: игра «Your way to Dubai» →</a>
+    <div class="hw-row">
+      <a class="hw" href="https://dashaamrd.github.io/elena-words/expressions.html">Финал темы «Аэропорт»: все выражения →</a>
+      <a class="hw hw-soft" href="https://dashaamrd.github.io/elena-words/airport.html">Домашка к уроку 3: игра «Your way to Dubai» →</a>
+    </div>
   </div>
 </header>
 
@@ -269,6 +275,117 @@ h1 em { color: var(--garden); }
 {
   "lessons": [
     {
+      "n": 5,
+      "date": "2026-12-17",
+      "title": "Аэропорт: повторение и история Мары",
+      "short": "Повторение",
+      "titleEn": "Airport review: Mara's story",
+      "blocks": [
+        {
+          "id": "words",
+          "en": "Word bank",
+          "ru": "Главный словарь: новые слова про аэропорт и семьи слов",
+          "unit": "words",
+          "sort": "alpha",
+          "groups": [
+            { "items": [
+              { "en": "empty seat", "ipa": "/ˌempti ˈsiːt/", "ru": "свободное место", "ex": "There is an empty seat beside me.", "exRu": "Рядом со мной свободное место." },
+              { "en": "extra legroom", "ipa": "/ˌekstrə ˈleɡruːm/", "ru": "больше места для ног", "ex": "I would choose extra legroom because it is comfortable.", "exRu": "Я бы выбрала место, где больше места для ног, потому что так удобно." },
+              { "en": "charger", "ipa": "/ˈtʃɑːdʒə/", "ru": "зарядка, зарядное устройство", "ex": "My phone is at 5%. I need a charger.", "exRu": "У меня 5% заряда. Мне нужна зарядка." },
+              { "en": "printed boarding pass", "ipa": "/ˌprɪntɪd ˈbɔːdɪŋ pɑːs/", "ru": "распечатанный посадочный талон", "note": "То же самое — paper copy, бумажная копия." },
+              { "en": "paper copy", "ipa": "/ˌpeɪpə ˈkɒpi/", "ru": "бумажная копия", "ex": "I always keep a paper copy.", "exRu": "Я всегда беру с собой бумажную копию." },
+              { "en": "digital pass", "ipa": "/ˌdɪdʒɪtl ˈpɑːs/", "ru": "электронный посадочный (в телефоне)", "ex": "I prefer a digital pass because it is always on my phone.", "exRu": "Я предпочитаю электронный посадочный, потому что он всегда в телефоне." },
+              { "en": "queue", "ipa": "/kjuː/", "ru": "очередь", "note": "Читается «кью»: ueue не звучит.", "ex": "There is a long queue at security.", "exRu": "На досмотре длинная очередь." },
+              { "en": "announcement", "ipa": "/əˈnaʊnsmənt/", "ru": "объявление", "ex": "I find an unclear announcement stressful.", "exRu": "Меня напрягает нечёткое объявление." },
+              { "en": "staff", "ipa": "/stɑːf/", "ru": "персонал, сотрудники", "ex": "Before I decide, I would check with staff.", "exRu": "Прежде чем решать, я бы уточнила у сотрудников." },
+              { "en": "name tag", "ipa": "/ˈneɪm tæɡ/", "ru": "бирка с именем (на сумке)", "ex": "I would check the name tag first.", "exRu": "Сначала я бы проверила бирку." },
+              { "en": "cabin bag", "ipa": "/ˈkæbɪn bæɡ/", "ru": "сумка в салон", "note": "Почти то же, что hand luggage.", "ex": "Put your cabin bag in the overhead locker.", "exRu": "Положите сумку на багажную полку." },
+              { "en": "storm", "ipa": "/stɔːm/", "ru": "гроза, шторм", "ex": "The storm caused a two-hour delay.", "exRu": "Из-за грозы рейс задержали на два часа." },
+              { "en": "conference", "ipa": "/ˈkɒnfərəns/", "ru": "конференция", "ex": "Mara flew to Lisbon for a conference.", "exRu": "Мара полетела в Лиссабон на конференцию." }
+            ] },
+            { "label": "Одна семья: слово → родственное слово", "tip": "Одна основа, разные роли: **board** — садиться на борт, **boarding** — посадка.", "items": [
+              { "en": "board / boarding", "ipa": "/bɔːd/ · /ˈbɔːdɪŋ/", "ru": "садиться на борт / посадка", "note": "board ещё значит «табло»: departures board.", "ex": "We board at gate 5.", "exRu": "Посадка у нас на выходе 5.", "ex2": "Boarding starts at ten.", "ex2Ru": "Посадка начинается в десять." },
+              { "en": "arrive / arrival", "ipa": "/əˈraɪv/ · /əˈraɪvl/", "ru": "прилетать, прибывать / прилёт", "note": "arrivals — зона прилёта.", "ex": "We arrive in Dubai at six.", "exRu": "Мы прилетаем в Дубай в шесть.", "ex2": "What is your arrival time?", "ex2Ru": "Во сколько вы прилетаете?" },
+              { "en": "depart / departure", "ipa": "/dɪˈpɑːt/ · /dɪˈpɑːtʃə/", "ru": "вылетать / вылет", "note": "depart звучит официально, в разговоре чаще leave.", "ex": "The flight departs at 10:15.", "exRu": "Рейс вылетает в 10:15.", "ex2": "Check the departure time.", "ex2Ru": "Проверьте время вылета." },
+              { "en": "delay / delayed", "ipa": "/dɪˈleɪ/ · /dɪˈleɪd/", "ru": "задержка / задерживается", "ex": "There is a two-hour delay.", "exRu": "Задержка два часа.", "ex2": "The flight is delayed by an hour.", "ex2Ru": "Рейс задерживается на час." },
+              { "en": "paint / painting", "ipa": "/peɪnt/ · /ˈpeɪntɪŋ/", "ru": "писать красками / картина", "ex": "Vermeer painted The Milkmaid.", "exRu": "Вермеер написал «Молочницу».", "ex2": "This is my favourite painting.", "ex2Ru": "Это моя любимая картина." }
+            ] }
+          ]
+        },
+        {
+          "id": "everyday",
+          "en": "Everyday English",
+          "ru": "Слова на каждый день, по алфавиту",
+          "unit": "words",
+          "sort": "alpha",
+          "groups": [
+            { "items": [
+              { "en": "as planned", "ipa": "/əz ˈplænd/", "ru": "по плану", "ex": "Boarding starts as planned.", "exRu": "Посадка начинается по плану." },
+              { "en": "beside", "ipa": "/bɪˈsaɪd/", "ru": "рядом с", "ex": "an empty seat beside you", "exRu": "свободное место рядом с вами" },
+              { "en": "cheap", "ipa": "/tʃiːp/", "ru": "дешёвый", "ex": "Coffee at the airport isn't cheap.", "exRu": "Кофе в аэропорту недешёвый." },
+              { "en": "choose", "ipa": "/tʃuːz/", "ru": "выбирать", "note": "choose → chose → chosen", "ex": "I choose an aisle seat.", "exRu": "Я выбираю место у прохода." },
+              { "en": "collect", "ipa": "/kəˈlekt/", "ru": "забирать (багаж)", "ex": "Collect your suitcase from baggage claim.", "exRu": "Заберите чемодан на выдаче багажа." },
+              { "en": "comfortable", "ipa": "/ˈkʌmftəbl/", "ru": "удобный", "note": "Пишется через o: comfortable. Читается «камфтэбл».", "ex": "Extra legroom is comfortable.", "exRu": "С местом для ног удобно." },
+              { "en": "crowded", "ipa": "/ˈkraʊdɪd/", "ru": "переполненный, где много людей", "note": "crowd — толпа, crowded — многолюдный.", "ex": "The airport is crowded today.", "exRu": "Сегодня в аэропорту много людей." },
+              { "en": "easily", "ipa": "/ˈiːzɪli/", "ru": "легко", "note": "easy — лёгкий, easily — легко.", "ex": "She wanted to stand up easily.", "exRu": "Она хотела легко вставать с места." },
+              { "en": "expensive", "ipa": "/ɪkˈspensɪv/", "ru": "дорогой", "ex": "Duty free can be expensive.", "exRu": "В дьюти-фри бывает дорого." },
+              { "en": "explore", "ipa": "/ɪkˈsplɔː/", "ru": "осматривать, исследовать", "ex": "While I wait, I explore the shops.", "exRu": "Пока жду, я хожу по магазинам." },
+              { "en": "find", "ipa": "/faɪnd/", "ru": "находить", "note": "find → found", "ex": "I can't find my gate.", "exRu": "Не могу найти свой выход." },
+              { "en": "information", "ipa": "/ˌɪnfəˈmeɪʃn/", "ru": "информация", "note": "Без -s и без a: some information.", "ex": "I would check the information with staff.", "exRu": "Я бы уточнила информацию у сотрудников." },
+              { "en": "just in case", "ipa": "/ˌdʒʌst ɪn ˈkeɪs/", "ru": "на всякий случай", "ex": "I would check the name tag first, just in case.", "exRu": "Сначала я бы проверила бирку, на всякий случай." },
+              { "en": "light", "ipa": "/laɪt/", "ru": "1) лёгкий; 2) свет", "ex": "My bag is light.", "exRu": "Моя сумка лёгкая.", "ex2": "The room is full of light.", "ex2Ru": "Комната полна света." },
+              { "en": "miss", "ipa": "/mɪs/", "ru": "опоздать на, пропустить; скучать", "ex": "I don't want to miss my flight.", "exRu": "Я не хочу опоздать на рейс." },
+              { "en": "mood", "ipa": "/muːd/", "ru": "настроение", "ex": "I'm in a good mood today.", "exRu": "У меня сегодня хорошее настроение." },
+              { "en": "offer", "ipa": "/ˈɒfə/", "ru": "предлагать", "ex": "The flight attendant offered her a pillow.", "exRu": "Бортпроводница предложила ей подушку." },
+              { "en": "appear / disappear", "ipa": "/əˈpɪə/ · /ˌdɪsəˈpɪə/", "ru": "появляться / исчезать", "ex": "A delay appeared on the board.", "exRu": "На табло появилась задержка.", "ex2": "She disappeared into the crowd.", "ex2Ru": "Она исчезла в толпе." },
+              { "en": "report", "ipa": "/rɪˈpɔːt/", "ru": "сообщать, заявлять (о проблеме)", "ex": "Report your lost luggage.", "exRu": "Заявите о потерянном багаже." },
+              { "en": "save", "ipa": "/seɪv/", "ru": "беречь, экономить; сохранять", "ex": "Save your battery for the boarding pass.", "exRu": "Поберегите заряд для посадочного." },
+              { "en": "sign", "ipa": "/saɪn/", "ru": "1) знак, указатель; 2) подписывать", "note": "g не читается.", "ex": "Follow the signs to the gate.", "exRu": "Идите по указателям к выходу.", "ex2": "Sign here, please.", "ex2Ru": "Распишитесь здесь, пожалуйста." },
+              { "en": "similar", "ipa": "/ˈsɪmələ/", "ru": "похожий", "note": "similar to — похожий на", "ex": "This bag is similar to my bag.", "exRu": "Эта сумка похожа на мою." },
+              { "en": "stressful", "ipa": "/ˈstresfl/", "ru": "напряжённый, вызывающий стресс", "ex": "Airports are stressful for me.", "exRu": "Аэропорты для меня — стресс." },
+              { "en": "Thursday", "ipa": "/ˈθɜːzdeɪ/", "ru": "четверг", "note": "th — кончик языка между зубами.", "ex": "on a rainy Thursday", "exRu": "в дождливый четверг" },
+              { "en": "trust", "ipa": "/trʌst/", "ru": "доверять", "ex": "I don't trust strangers at the airport.", "exRu": "Я не доверяю незнакомцам в аэропорту." },
+              { "en": "unclear", "ipa": "/ʌnˈklɪə/", "ru": "неясный, нечёткий", "ex": "an unclear announcement", "exRu": "нечёткое объявление" }
+            ] }
+          ]
+        },
+        {
+          "id": "phrases",
+          "en": "Phrases",
+          "ru": "Как выбрать и объяснить, фразы из истории, at или in",
+          "unit": "phrases",
+          "groups": [
+            { "label": "Выбери и объясни почему", "tip": "Схема ответа: выбор → причина → одна деталь → **What about you?**", "phrase": true, "items": [
+              { "en": "I would choose … because …", "ipa": "/aɪ wʊd ˈtʃuːz … bɪˈkɒz …/", "ru": "Я бы выбрала… потому что…", "a": "I would choose extra legroom because it is comfortable.", "aRu": "Я бы выбрала больше места для ног, потому что так удобно." },
+              { "en": "I would rather … because …", "ipa": "/aɪ wʊd ˈrɑːðə … bɪˈkɒz …/", "ru": "Я бы лучше… потому что…", "note": "После would rather сразу глагол, без prefer: I would rather take…", "a": "I would rather take hand luggage only because it is light.", "aRu": "Я бы лучше взяла только ручную кладь, потому что она лёгкая." },
+              { "en": "First, I would …", "ipa": "/ˈfɜːst aɪ wʊd …/", "ru": "Сначала я бы…", "a": "First, I would save it for my boarding pass.", "aRu": "Сначала я бы поберегла заряд для посадочного." },
+              { "en": "While I wait, I would …", "ipa": "/waɪl aɪ ˈweɪt aɪ wʊd …/", "ru": "Пока жду, я бы…", "a": "While I wait, I would find a quiet place.", "aRu": "Пока жду, я бы нашла тихое место." },
+              { "en": "I find … more stressful because …", "ipa": "/aɪ ˈfaɪnd … mɔː ˈstresfl bɪˈkɒz …/", "ru": "Меня больше напрягает… потому что…", "a": "I find an unclear announcement more stressful because I can miss my flight.", "aRu": "Меня больше напрягает нечёткое объявление, потому что я могу опоздать на рейс." },
+              { "en": "I prefer … because …", "ipa": "/aɪ prɪˈfɜː … bɪˈkɒz …/", "ru": "Я предпочитаю… потому что…", "a": "I prefer a digital pass because it is always on my phone.", "aRu": "Я предпочитаю электронный посадочный, потому что он всегда в телефоне." },
+              { "en": "Before I decide, I would …", "ipa": "/bɪˈfɔːr aɪ dɪˈsaɪd aɪ wʊd …/", "ru": "Прежде чем решать, я бы…", "a": "Before I decide, I would check the information with staff.", "aRu": "Прежде чем решать, я бы уточнила информацию у сотрудников." },
+              { "en": "I would … before …", "ipa": "/aɪ wʊd … bɪˈfɔː …/", "ru": "Я бы… прежде чем…", "a": "I would check the name tag before I take the bag.", "aRu": "Я бы проверила бирку, прежде чем брать сумку." },
+              { "en": "What about you?", "ipa": "/ˌwɒt əˈbaʊt ˈjuː/", "ru": "А вы? А ты?" }
+            ] },
+            { "label": "Фразы из истории про Мару", "phrase": true, "items": [
+              { "en": "She flew to Lisbon for a conference.", "ipa": "/ʃi ˈfluː tə ˈlɪzbən fər ə ˈkɒnfərəns/", "ru": "Она полетела в Лиссабон на конференцию.", "note": "fly → flew" },
+              { "en": "She is in her late thirties.", "ipa": "/ʃi ɪz ɪn hə ˌleɪt ˈθɜːtiz/", "ru": "Ей под сорок (37–39 лет).", "note": "in her early thirties — чуть за тридцать" },
+              { "en": "A quiet flight sounded perfect.", "ipa": "/ə ˈkwaɪət ˈflaɪt ˈsaʊndɪd ˈpɜːfɪkt/", "ru": "Спокойный полёт — звучало идеально." },
+              { "en": "She checked the board again.", "ipa": "/ʃi ˈtʃekt ðə ˈbɔːd əˈɡen/", "ru": "Она снова посмотрела на табло." },
+              { "en": "The flight was delayed by an hour.", "ipa": "/ðə ˈflaɪt wəz dɪˈleɪd baɪ ən ˈaʊə/", "ru": "Рейс задержали на час.", "note": "by — на сколько: by an hour, by two hours" },
+              { "en": "You are on the wrong flight!", "ipa": "/juː ər ɒn ðə ˈrɒŋ ˈflaɪt/", "ru": "Это не ваш рейс!", "note": "wrong читается «ронг»: w не звучит" },
+              { "en": "She disappeared into the crowd.", "ipa": "/ʃi ˌdɪsəˈpɪəd ˈɪntə ðə ˈkraʊd/", "ru": "Она исчезла в толпе." },
+              { "en": "Keep your boarding pass somewhere easy to find.", "ipa": "/ˈkiːp jɔː ˈbɔːdɪŋ pɑːs ˈsʌmweər ˈiːzi tə ˈfaɪnd/", "ru": "Держите посадочный там, где его легко найти." },
+              { "en": "Fasten your seat belt before take-off.", "ipa": "/ˈfɑːsn jɔː ˈsiːt belt bɪˈfɔː ˈteɪk ɒf/", "ru": "Пристегните ремень перед взлётом.", "note": "fasten читается «фасн»: t не звучит" }
+            ] },
+            { "label": "Дьюти-фри: at или in?", "tip": "Можно и так, и так. **at duty free** — как точка на маршруте, как at the gate. **in** — когда вы внутри магазина.", "phrase": true, "items": [
+              { "en": "I bought perfume at duty free.", "ipa": "/aɪ ˈbɔːt ˈpɜːfjuːm ət ˌdjuːti ˈfriː/", "ru": "Я купила духи в дьюти-фри.", "note": "так говорят чаще всего" },
+              { "en": "I spent an hour in the duty-free shop.", "ipa": "/aɪ ˈspent ən ˈaʊər ɪn ðə ˌdjuːti ˈfriː ʃɒp/", "ru": "Я провела час в магазине дьюти-фри." }
+            ] }
+          ]
+        }
+      ]
+    },
+    {
       "n": 4,
       "date": "2026-12-09",
       "title": "Аэропорт: в самолёте и после прилёта",
@@ -293,7 +410,7 @@ h1 em { color: var(--garden); }
               { "en": "customs", "ipa": "/ˈkʌstəmz/", "ru": "таможня", "ex": "I go through customs.", "exRu": "Я прохожу таможню." },
               { "en": "trolley", "ipa": "/ˈtrɒli/", "ru": "тележка для багажа", "note": "Не путать с tray — лоток на досмотре.", "ex": "I put my suitcase on a trolley.", "exRu": "Я ставлю чемодан на тележку." },
               { "en": "lost luggage", "ipa": "/ˌlɒst ˈlʌɡɪdʒ/", "ru": "потерянный багаж", "ex": "Where is the lost luggage office?", "exRu": "Где бюро потерянного багажа?" },
-              { "en": "duty free", "ipa": "/ˌdjuːti ˈfriː/", "ru": "магазин дьюти-фри", "ex": "I buy perfume at duty free.", "exRu": "Я покупаю духи в дьюти-фри." },
+              { "en": "duty free", "ipa": "/ˌdjuːti ˈfriː/", "ru": "магазин дьюти-фри", "note": "at duty free — в дьюти-фри; in the duty-free shop — внутри магазина.", "ex": "I buy perfume at duty free.", "exRu": "Я покупаю духи в дьюти-фри." },
               { "en": "taxi rank", "ipa": "/ˈtæksi ræŋk/", "ru": "стоянка такси", "ex": "The taxi rank is outside arrivals.", "exRu": "Стоянка такси у выхода из зоны прилёта." }
             ] }
           ]

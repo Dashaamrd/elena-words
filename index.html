@@ -77,6 +77,9 @@ h1 em { color: var(--garden); }
 .chips, .toggles { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip, .toggle { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-size: 14px; font-weight: 500; white-space: nowrap; }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chips.sub { flex-basis: 100%; padding: 10px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+.chips.sub .chip { height: 34px; font-size: 13px; }
+#lessons .toggle { height: 36px; }
 .toggle[aria-pressed="true"] { background: var(--garden); border-color: var(--garden); color: var(--on-garden); }
 .nospeech { margin: 0; padding-bottom: 12px; font-size: 14px; color: var(--cherry); }
 
@@ -857,6 +860,7 @@ h1 em { color: var(--garden); }
     },
     {
       "n": 2,
+      "topic": "intro",
       "title": "Картины: «Молочница» и коты Эрмитажа",
       "titleEn": "The Milkmaid and the Hermitage cats",
       "short": "Молочница и коты",
@@ -929,6 +933,7 @@ h1 em { color: var(--garden); }
     },
     {
       "n": 1,
+      "topic": "intro",
       "title": "Картины: два Лувра",
       "titleEn": "Stories behind paintings",
       "short": "Картины",
@@ -1369,16 +1374,39 @@ h1 em { color: var(--garden); }
     document.querySelectorAll("#list .block[data-sec]").forEach(function (s) { observer.observe(s); });
   }
 
+  var TOPICS = [["intro", "Картины · уроки 1–2"], ["airport", "Аэропорт · уроки 3–5 и финал"]];
+  var chipsOpen = false;
+  var quizBtn = document.getElementById("quiz");
   function renderChips() {
     var box = $("#lessons"); box.replaceChildren();
-    var opts = [["all", "Все уроки"]].concat(DATA.lessons.slice().sort(function (a, b) { return a.n - b.n; }).map(function (l) { return [String(l.n), lessonName(l) + (l.short ? " · " + l.short : "")]; }));
-    if (DATA.lessons.some(function (l) { return l.topic === "airport"; })) opts.push(["topic:airport", "Вся тема «Аэропорт»"]);
-    opts.forEach(function (o) {
-      var c = el("button", "chip", o[1]); c.type = "button";
-      c.setAttribute("aria-pressed", String(state.lesson === o[0]));
-      c.addEventListener("click", function () { state.lesson = o[0]; renderChips(); render(); });
+    var single = state.lesson !== "all" && state.lesson.indexOf("topic:") !== 0;
+    var open = chipsOpen || single;
+    /* Main row: «Все уроки» (opens the list of single lessons), one button per topic, «Проверить себя». */
+    var all = el("button", "chip", "Все уроки " + (open ? "▴" : "▾")); all.type = "button";
+    all.setAttribute("aria-pressed", String(state.lesson === "all"));
+    all.setAttribute("aria-expanded", String(open));
+    all.addEventListener("click", function () {
+      if (state.lesson === "all" || single) chipsOpen = !open; else chipsOpen = true;
+      state.lesson = "all"; renderChips(); render();
+    });
+    box.append(all);
+    TOPICS.forEach(function (t) {
+      if (!DATA.lessons.some(function (l) { return l.topic === t[0]; })) return;
+      var c = el("button", "chip", t[1]); c.type = "button";
+      c.setAttribute("aria-pressed", String(state.lesson === "topic:" + t[0]));
+      c.addEventListener("click", function () { state.lesson = "topic:" + t[0]; chipsOpen = false; renderChips(); render(); });
       box.append(c);
     });
+    box.append(quizBtn);
+    if (!open) return;
+    var sub = el("div", "chips sub");
+    DATA.lessons.slice().sort(function (a, b) { return a.n - b.n; }).forEach(function (l) {
+      var c = el("button", "chip", lessonName(l) + (l.short ? " · " + l.short : "")); c.type = "button";
+      c.setAttribute("aria-pressed", String(state.lesson === String(l.n)));
+      c.addEventListener("click", function () { state.lesson = String(l.n); renderChips(); render(); });
+      sub.append(c);
+    });
+    box.append(sub);
   }
 
   function renderStats() {

@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Souvenirs from around the world · Elena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --paper: #FBFAF7; --card: #FFFFFF; --sand: #EDE3D3; --ink: #161616; --muted: #5F625B; --line: #E4DED3;
+  --garden: #2D5A44; --garden-soft: #E1EBE4; --on-garden: #FBFAF7; --cherry: #A3303B; --sky: #DFE9F3; --rose: #F3E1E1;
+  --gold: #E2B23B;
+  --f-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-body: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.5; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 26px 18px 90px; }
+a { color: var(--garden); }
+.back { font-size: 14px; text-decoration: none; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(42px, 7vw, 68px); line-height: .98; margin: 0 0 14px; }
+h1 em { color: var(--garden); }
+.lede { max-width: 660px; color: var(--muted); margin: 0 0 18px; }
+.topbar { position: sticky; top: 0; z-index: 6; background: rgba(251,250,247,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); margin: 0 -18px 8px; padding: 10px 18px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.topbar a { display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; text-decoration: none; color: var(--ink); font-size: 14px; white-space: nowrap; }
+.topbar a b { color: var(--garden); }
+.topbar a small { color: var(--muted); }
+.topbar .slow { margin-left: auto; }
+.topbar .btn { padding: 6px 12px; font-size: 14px; }
+section.part { margin: 34px 0 0; scroll-margin-top: 64px; }
+.part-head { display: flex; align-items: center; gap: 16px; background: var(--garden); color: var(--on-garden); border-radius: 18px; padding: 14px 20px; margin-bottom: 14px; }
+.part-n { font-family: var(--f-display); font-size: 46px; line-height: 1; }
+.part-t { font-weight: 600; font-size: 20px; line-height: 1.25; }
+.part-t small { display: block; font-weight: 400; opacity: .82; font-size: 14px; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin: 0 0 14px; scroll-margin-top: 64px; }
+.box h3 { margin: 0 0 4px; font-size: 19px; }
+.box h3 .t { font-weight: 500; color: var(--garden); font-size: 13px; margin-left: 8px; background: var(--garden-soft); border-radius: 999px; padding: 2px 9px; vertical-align: 2px; }
+.how { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+.rule { background: var(--sky); border-radius: 14px; padding: 12px 16px; margin: 0 0 12px; font-size: 16px; }
+.rule p { margin: 0 0 6px; } .rule p:last-child { margin: 0; }
+.rule table { border-collapse: collapse; margin: 6px 0; }
+.rule td { padding: 3px 14px 3px 0; vertical-align: top; }
+.rule .new { background: var(--cherry); color: #fff; font-size: 12px; border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: 2px; }
+.btn { font: inherit; font-size: 15px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 15px; cursor: pointer; color: var(--ink); }
+.btn:hover { border-color: var(--garden); }
+.btn.green { background: var(--garden); color: #fff; border-color: var(--garden); }
+.btn.red { background: var(--rose); color: var(--cherry); border-color: #E6BCBC; }
+.btn:disabled { opacity: .45; cursor: default; }
+.say { border: 0; background: var(--garden-soft); color: var(--garden); border-radius: 50%; width: 32px; height: 32px; cursor: pointer; flex: none; font-size: 15px; line-height: 32px; padding: 0; }
+.say:hover { background: var(--garden); color: #fff; }
+.q { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.list > .q:first-child { border-top: 0; }
+.list.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+.list.two > .q:nth-child(2) { border-top: 0; }
+.list.two .ans { margin-left: 30px; }
+.card .story { display: flex; flex-direction: column; gap: 8px; }
+.card .story p { margin: 0; font-size: 16px; line-height: 1.55; }
+.card .story b { color: var(--garden); }
+.card .talk { background: var(--sand); border-radius: 12px; padding: 8px 12px; font-size: 15px; }
+.card .talk b { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.why p { margin: 0 0 10px; font-size: 18px; line-height: 1.6; }
+.why b { color: var(--garden); }
+.q .num { color: var(--muted); font-size: 14px; min-width: 20px; }
+.q .text { flex: 1 1 280px; }
+.gap { display: inline-block; min-width: 56px; border-bottom: 2px solid var(--garden); text-align: center; font-weight: 600; color: var(--garden); padding: 0 4px; }
+.opts { display: flex; gap: 6px; flex-wrap: wrap; }
+.opt { font: inherit; font-size: 15px; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+.opt:hover { border-color: var(--garden); }
+.opt.ok { background: var(--garden); border-color: var(--garden); color: #fff; }
+.opt.no { background: var(--rose); border-color: #E6BCBC; color: var(--cherry); text-decoration: line-through; }
+.opt:disabled { cursor: default; }
+.ans { flex-basis: 100%; margin: 2px 0 0 30px; color: var(--garden); font-weight: 600; }
+.ans .note { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+.bad { color: var(--cherry); }
+.score { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.hidden { display: none !important; }
+
+/* say it right */
+.pron { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.pron div { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.pron b { display: block; font-size: 17px; }
+.pron small { color: var(--muted); font-size: 13px; line-height: 1.3; display: block; }
+
+/* fast translation + taboo */
+.stage { background: var(--garden-soft); border-radius: 18px; padding: 22px; text-align: center; }
+.big { font-family: var(--f-display); font-size: clamp(36px, 7vw, 56px); line-height: 1.05; margin: 4px 0; }
+.sub { color: var(--muted); font-size: 15px; }
+.timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 22px; color: var(--garden); }
+.timer.low { color: var(--cherry); }
+.stage .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.ban { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 10px 0 4px; }
+.ban span { background: #fff; border: 1px dashed var(--cherry); color: var(--cherry); border-radius: 999px; padding: 3px 12px; font-size: 15px; text-decoration: line-through; }
+.helpers { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 0; }
+.helpers span { background: var(--sky); border-radius: 999px; padding: 4px 11px; font-size: 14px; }
+
+/* words */
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.words div { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.words b { display: block; }
+.words small { color: var(--muted); font-size: 14px; }
+
+/* gallery */
+.tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; align-items: start; }
+.card { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.card .pic { background: var(--sky); padding: 8px 20px 4px; }
+.card .pic svg { display: block; width: 100%; max-width: 170px; height: auto; margin: 0 auto; }
+.card .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card .name { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 18px; line-height: 1.2; }
+.card .name small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+.card .ask { font-size: 14px; color: var(--muted); margin: 0; }
+.card .from { font-weight: 600; color: var(--garden); margin: 0; }
+.card .story { margin: 0; font-size: 16px; }
+.card .story b { color: var(--garden); }
+.card .ru { margin: 0; font-size: 14px; color: var(--muted); }
+.link { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: var(--garden); text-decoration: underline; cursor: pointer; align-self: flex-start; }
+
+/* riddles */
+.riddle { border-top: 1px solid var(--line); padding: 14px 0; }
+.riddle:first-child { border-top: 0; padding-top: 0; }
+.riddle .rt { display: flex; gap: 10px; align-items: center; font-size: 18px; margin: 0 0 10px; }
+.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 560px; }
+.thumb { border: 2px solid var(--line); background: var(--sky); border-radius: 14px; padding: 6px; cursor: pointer; font: inherit; font-size: 13px; color: var(--ink); }
+.thumb svg { display: block; width: 100%; height: auto; }
+.thumb.ok { border-color: var(--garden); background: var(--garden-soft); }
+.thumb.no { border-color: var(--cherry); opacity: .45; }
+
+/* reading */
+.reading { background: #FFFDF8; border: 1px solid var(--line); border-radius: 18px; padding: 8px 20px; }
+.reading h4 { font-family: var(--f-display); font-weight: 400; font-size: 34px; margin: 8px 0 4px; }
+.par { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; font-size: 18px; line-height: 1.6; }
+.par p { margin: 0; }
+.gl { border-bottom: 2px dotted var(--garden); cursor: pointer; }
+.gl.on::after { content: " (" attr(data-ru) ")"; color: var(--garden); font-size: 15px; }
+.par b { color: var(--garden); }
+
+/* dialogue */
+.dlg { display: grid; gap: 8px; margin: 0 0 12px; }
+.line { display: flex; gap: 10px; align-items: center; }
+.line .who { font-size: 13px; font-weight: 600; width: 92px; flex: none; color: var(--muted); }
+.line .bubble { background: var(--sky); border-radius: 14px; padding: 8px 12px; }
+.line.b .bubble { background: var(--garden-soft); }
+.line .bubble small { display: block; color: var(--muted); font-size: 13px; }
+.phr { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+.phr div { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.phr small { display: block; color: var(--muted); font-size: 14px; }
+ol.talk { margin: 0; padding-left: 22px; }
+ol.talk li { padding: 5px 0; font-size: 18px; }
+ol.talk li small { display: block; color: var(--muted); font-size: 14px; }
+.frame { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.frame span { background: var(--sand); border-radius: 10px; padding: 5px 10px; font-size: 15px; }
+footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .box { padding: 14px; }
+  .part-head { padding: 12px 14px; gap: 12px; }
+  .part-n { font-size: 36px; }
+  .thumbs { grid-template-columns: repeat(2, 1fr); }
+  .line .who { width: 64px; }
+  .topbar a small { display: none; }
+  .topbar { position: static; }
+  .list.two { grid-template-columns: 1fr; }
+  .list.two > .q:nth-child(2) { border-top: 1px solid var(--line); }
+  .gallery { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Word Bank</a>
+  <p class="eyebrow">Урок · English for travel · Elena</p>
+  <h1>Souvenirs <em>from around the world</em></h1>
+  <p class="lede">Сувениры из разных стран. Сначала повторяем трудные слова из нашего словаря, потом освежаем грамматику (to be, have / has, Present Simple) и переводим. Дальше — истории 25 необычных сувениров: откуда они, как появились и что значат, текст про дьюти-фри в Дубае и разговор в сувенирном магазине. Всё только в настоящем времени. Около 1 ч 55 мин.</p>
+
+  <nav class="topbar" aria-label="План урока">
+    <a href="#p0"><b>0</b> Warm-up <small>5′</small></a>
+    <a href="#p1"><b>1</b> Revision <small>25′</small></a>
+    <a href="#p2"><b>2</b> Grammar <small>20′</small></a>
+    <a href="#p3"><b>3</b> Souvenirs <small>45′</small></a>
+    <a href="#p4"><b>4</b> Speaking <small>15′</small></a>
+    <a href="#p5"><b>5</b> Wrap-up <small>5′</small></a>
+    <button class="btn slow" id="slow" type="button">Медленнее</button>
+    <button class="btn" id="reset" type="button" title="Очистить все ответы и начать урок сначала">Сбросить</button>
+  </nav>
+
+  <!-- 0 -->
+  <section class="part" id="p0">
+    <div class="part-head"><span class="part-n">0</span><span class="part-t">Warm-up <small>Разминка · 5 минут</small></span></div>
+    <div class="box">
+      <h3>Let's talk <span class="t">5′</span></h3>
+      <p class="how">Просто разговор. Отвечайте полным предложением: «Yes, I do. I usually buy magnets».</p>
+      <ol class="talk" id="warm"></ol>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="part" id="p1">
+    <div class="part-head"><span class="part-n">1</span><span class="part-t">Revision: трудные слова из словаря <small>Повторение уроков 3–5 · 25 минут</small></span></div>
+
+    <div class="box" id="b-pron">
+      <h3>Say it right · Произнеси правильно <span class="t">4′</span></h3>
+      <p class="how">В этих словах часто ошибаются. Нажмите ▶, послушайте и повторите 2 раза. Под словом — транскрипция.</p>
+      <div class="pron" id="pron"></div>
+    </div>
+
+    <div class="box" id="b-odd">
+      <h3>Odd one out · Найди лишнее <span class="t">5′</span></h3>
+      <p class="how">Какое слово лишнее? Нажмите на него и объясните почему.</p>
+      <div class="list" id="odd"></div>
+    </div>
+
+    <div class="box" id="b-fix">
+      <h3>Fix the mistake · Исправь ошибку <span class="t">6′</span></h3>
+      <p class="how">В каждом предложении одна ошибка. Найдите её, скажите правильно, потом проверьте.</p>
+      <div class="list two" id="fix"></div>
+    </div>
+
+    <div class="box" id="b-fast">
+      <h3>Fast translation · Переведи быстро <span class="t">5′</span></h3>
+      <p class="how">Слово по-русски — скажите по-английски, потом проверьте. Без таймера, в своём темпе. «Знаю» или «Повторить» — и следующее слово. В конце видно, какие слова стоит повторить.</p>
+      <div class="stage" id="fast"></div>
+    </div>
+
+    <div class="box" id="b-taboo">
+      <h3>Explain the word · Объясни слово, не называя его <span class="t">5′</span></h3>
+      <p class="how">Елена видит слово и объясняет его по-английски. Само слово и зачёркнутые слова говорить нельзя. Преподаватель угадывает. Потом меняемся.</p>
+      <div class="stage" id="taboo"></div>
+      <div class="helpers" id="helpers"></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="part" id="p2">
+    <div class="part-head"><span class="part-n">2</span><span class="part-t">Grammar: освежаем <small>to be · have / has · Present Simple · перевод · 20 минут</small></span></div>
+
+    <div class="box" id="b-be">
+      <h3>To be: am / is / are <span class="t">5′</span></h3>
+      <div class="rule">
+        <table>
+          <tr><td><b>I am</b> (I'm)</td><td><b>he / she / it is</b> (she's, it's)</td><td><b>you / we / they are</b> (we're)</td></tr>
+          <tr><td>I'm not</td><td>it isn't</td><td>they aren't</td></tr>
+          <tr><td>Am I…?</td><td>Is it…?</td><td>Are you…?</td></tr>
+        </table>
+        <p>To be — это «быть, находиться, являться». По-русски его часто не говорят: «Я в аэропорту» = <b>I am</b> at the airport.</p>
+        <p>Вопрос с «не» — когда ждём «да»: <b>Isn't it</b> beautiful? (Правда, красиво?) <b>Aren't you</b> tired? (Разве ты не устала?)</p>
+      </div>
+      <div class="list" id="be"></div>
+    </div>
+
+    <div class="box" id="b-have">
+      <h3>Have / has <span class="t">4′</span></h3>
+      <div class="rule">
+        <p><b>I, you, we, they have</b> · <b>he, she, it has</b></p>
+        <p>«У меня есть чемодан» = I <b>have</b> a suitcase. «У дочери есть квартира» = My daughter <b>has</b> a flat.</p>
+        <p>Вопрос и «нет»: <b>Do</b> you have…? <b>Does</b> she have…? She <b>doesn't have</b>… (после does / doesn't — снова have).</p>
+      </div>
+      <div class="list" id="have"></div>
+    </div>
+
+    <div class="box" id="b-ps">
+      <h3>Present Simple <span class="t">5′</span></h3>
+      <div class="rule">
+        <p>Привычки, факты, расписание: I <b>live</b> in Moscow. The shop <b>opens</b> at 9.</p>
+        <p><b>he / she / it + s</b>: she live<b>s</b>, it open<b>s</b>, he go<b>es</b>.</p>
+        <p>Вопрос: <b>Do</b> you…? <b>Does</b> she…? · Отрицание: I <b>don't</b>… · She <b>doesn't</b>… (и тогда глагол без -s: she doesn't <b>like</b>).</p>
+      </div>
+      <div class="list" id="ps"></div>
+    </div>
+
+    <div class="box" id="b-tr">
+      <h3>Translate · Переведите на английский <span class="t">6′</span></h3>
+      <p class="how">Все три темы вместе и новые слова урока. Елена переводит устно, потом открываем ответ.</p>
+      <div class="list two" id="tr"></div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="part" id="p3">
+    <div class="part-head"><span class="part-n">3</span><span class="part-t">Souvenirs from around the world <small>Сувениры из разных стран · 45 минут</small></span></div>
+
+    <div class="box" id="b-new">
+      <h3>New words · Новые слова <span class="t">5′</span></h3>
+      <p class="how">Эти слова встретятся в историях сувениров. Послушайте и повторите.</p>
+      <div class="words" id="newwords"></div>
+    </div>
+
+    <div class="box" id="b-why">
+      <h3>Why do we buy souvenirs? · Зачем мы покупаем сувениры? <span class="t">4′</span></h3>
+      <p class="how">Короткий текст-вступление. Читаем вслух и отвечаем на вопрос в конце.</p>
+      <div class="reading why" id="why"></div>
+    </div>
+
+    <div class="box" id="b-gallery">
+      <h3>Souvenir stories · Истории сувениров <span class="t">18′</span></h3>
+      <p class="how">У каждого сувенира — своя история: откуда он, как появился и что значит. Сначала Елена угадывает страну, потом читаем историю вслух и обсуждаем два вопроса. Зелёным выделены слова из нашего словаря, подчёркнутые новые слова можно нажать — появится перевод. За урок хватит 4–6 историй, остальные — для дома.</p>
+      <div class="tools"><button class="btn" id="all-answers" type="button">Открыть все истории</button><button class="btn" id="shuffle" type="button">Перемешать</button></div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+
+    <div class="box" id="b-list">
+      <h3>My souvenir list · Мой список подарков <span class="t">4′</span></h3>
+      <p class="how">Выберите из историй три сувенира для близких людей и объясните выбор. Говорим в Present Simple, с he / she — не забываем -s.</p>
+      <div class="frame" id="listframe"></div>
+    </div>
+
+    <div class="box" id="b-read">
+      <h3>Reading · Presents from Dubai <span class="t">8′</span></h3>
+      <p class="how">Читаем по абзацу вслух. Подчёркнутые слова можно нажать — появится перевод. Потом — верно или неверно.</p>
+      <div class="reading" id="reading"></div>
+      <p class="how" style="margin-top:16px"><b>True or false?</b> Если неверно — скажите, как правильно.</p>
+      <div class="list" id="tf"></div>
+      <p class="how" style="margin-top:14px"><b>Ответьте на вопросы:</b></p>
+      <ol class="talk" id="readq"></ol>
+    </div>
+
+    <div class="box" id="b-ctx">
+      <h3>Grammar in context · Грамматика на сувенирах <span class="t">6′</span></h3>
+      <p class="how">Всё, что повторили в части 2, — теперь на фактах из историй сувениров.</p>
+      <div class="list" id="ctx"></div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="part" id="p4">
+    <div class="part-head"><span class="part-n">4</span><span class="part-t">Speaking <small>В сувенирном магазине · о своих сувенирах · 15 минут</small></span></div>
+
+    <div class="box" id="b-shop">
+      <h3>At the souvenir shop · В сувенирном магазине <span class="t">10′</span></h3>
+      <p class="how">Сначала читаем диалог по ролям. Потом меняемся: Елена — продавец. Потом свободная сценка: выберите любой сувенир из галереи и купите его. На рынках (souks) в Дубае можно торговаться!</p>
+      <div class="tools"><button class="btn green" id="play-dlg" type="button">▶ Послушать весь диалог</button></div>
+      <div class="dlg" id="dlg"></div>
+      <p class="how"><b>Полезные фразы в магазине:</b></p>
+      <div class="phr" id="shopphr"></div>
+    </div>
+
+    <div class="box" id="b-home">
+      <h3>A souvenir from my home · Сувенир у меня дома <span class="t">5′</span></h3>
+      <p class="how">Елена рассказывает про один сувенир или подарок у себя дома (можно показать его в камеру). 5–6 предложений по опорам:</p>
+      <div class="frame" id="frame"></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="part" id="p5">
+    <div class="part-head"><span class="part-n">5</span><span class="part-t">Wrap-up <small>Итог урока · 5 минут</small></span></div>
+    <div class="box">
+      <h3>Finish the sentences · Закончите предложения <span class="t">5′</span></h3>
+      <ol class="talk" id="wrap"></ol>
+      <p class="how" style="margin-top:12px"><b>Домашка:</b> написать 5–6 предложений про свой сувенир (there is / there are, has, Present Simple) и поиграть в <a href="training.html">игры по теме</a>.</p>
+    </div>
+  </section>
+
+  <footer>Картинки нарисованы для этого урока. Факты о сувенирах — упрощённые, для учебных целей.</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function md(s) { return s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[\[(.+?)\|(.+?)\]\]/g, '<span class="gl" data-ru="$2">$1</span>'); }
+  function plain(s) { return s.replace(/\*\*/g, "").replace(/\[\[(.+?)\|.+?\]\]/g, "$1"); }
+
+  /* ---------- speech ---------- */
+  var slow = false, voice = null;
+  function pickVoice() { if (!window.speechSynthesis) return; var v = speechSynthesis.getVoices(); voice = v.find(function (x) { return /en-GB/i.test(x.lang); }) || v.find(function (x) { return /^en/i.test(x.lang); }) || null; }
+  if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function utter(t) { var u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; if (voice) u.voice = voice; u.rate = slow ? 0.68 : 0.92; return u; }
+  function speak(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); speechSynthesis.speak(utter(t)); }
+  function sayBtn(t) { var b = el("button", "say", "▶"); b.type = "button"; b.setAttribute("aria-label", "Послушать: " + t); b.onclick = function (e) { e.stopPropagation(); speak(t); }; return b; }
+  $("#reset").onclick = function () { if (confirm("Очистить все ответы и начать урок сначала?")) { location.hash = ""; location.reload(); } };
+  $("#slow").onclick = function () { slow = !slow; this.textContent = slow ? "Медленно ✓" : "Медленнее"; this.classList.toggle("green", slow); };
+
+  /* ---------- pictures (drawn for this lesson) ---------- */
+  var ink = "#1E2A24", K = 'stroke="' + ink + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"', K2 = 'stroke="' + ink + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+  var red = "#C8423B", gold = "#E2B23B", green = "#2D5A44", sky = "#BFD6EC", blue = "#2F5F9E", navy = "#1F3A66", brown = "#8A5A3B", wood = "#C9935A", skin = "#F6E3CF", rose = "#F2B8BE", orange = "#E9883A", amber = "#C98A2B", grey = "#9AA3A8";
+  function doll() {
+    return '<ellipse cx="0" cy="34" rx="26" ry="30" fill="' + red + '" ' + K + '/><circle cx="0" cy="0" r="20" fill="' + red + '" ' + K + '/>' +
+      '<circle cx="0" cy="2" r="12" fill="' + skin + '" ' + K + '/><circle cx="-4" cy="1" r="1.8" fill="' + ink + '"/><circle cx="4" cy="1" r="1.8" fill="' + ink + '"/>' +
+      '<circle cx="-6.5" cy="6" r="2.2" fill="' + rose + '"/><circle cx="6.5" cy="6" r="2.2" fill="' + rose + '"/><path d="M-3 8 q3 2.5 6 0" fill="none" ' + K2 + '/>' +
+      '<ellipse cx="0" cy="40" rx="14" ry="16" fill="' + gold + '" ' + K + '/><circle cx="0" cy="40" r="5" fill="' + red + '" ' + K2 + '/>';
+  }
+  var PIC = {
+    matryoshka: '<g transform="translate(96 76) scale(.5)">' + doll() + '</g><g transform="translate(50 42)">' + doll() + '</g>',
+    luckycat: '<ellipse cx="56" cy="98" rx="16" ry="9" fill="' + gold + '" ' + K + '/>' +
+      '<rect x="30" y="58" width="52" height="40" rx="14" fill="#fff" ' + K + '/><rect x="80" y="26" width="15" height="34" rx="7.5" fill="#fff" ' + K + '/>' +
+      '<path d="M38 36 L40 16 L52 28 Z" fill="#fff" ' + K + '/><path d="M74 36 L72 16 L60 28 Z" fill="#fff" ' + K + '/>' +
+      '<ellipse cx="56" cy="44" rx="26" ry="20" fill="#fff" ' + K + '/><path d="M44 42 q4 -4 8 0 M60 42 q4 -4 8 0 M52 51 q4 3 8 0" fill="none" ' + K2 + '/>' +
+      '<circle cx="42" cy="50" r="3" fill="' + rose + '"/><circle cx="70" cy="50" r="3" fill="' + rose + '"/><circle cx="56" cy="47" r="2" fill="' + rose + '"/>' +
+      '<rect x="36" y="62" width="40" height="7" rx="3.5" fill="' + red + '" ' + K2 + '/><circle cx="56" cy="74" r="5" fill="' + gold + '" ' + K2 + '/>' +
+      '<path d="M83 34 H92" ' + K2 + '/><ellipse cx="56" cy="96" rx="10" ry="5" fill="none" ' + K2 + '/>',
+    nazar: '<path d="M60 24 V12" ' + K + '/><circle cx="60" cy="8" r="4" fill="none" ' + K + '/>' +
+      '<circle cx="60" cy="64" r="40" fill="' + navy + '" ' + K + '/><circle cx="60" cy="64" r="29" fill="#fff" ' + K + '/><circle cx="60" cy="64" r="18" fill="#7FB3D5" ' + K + '/><circle cx="60" cy="64" r="8" fill="' + ink + '"/><circle cx="56" cy="60" r="3" fill="#fff"/>',
+    clogs: '<path d="M14 88 Q12 68 34 64 L70 54 Q100 48 108 72 Q110 88 92 90 L26 94 Q14 94 14 88 Z" fill="' + gold + '" ' + K + '/>' +
+      '<ellipse cx="40" cy="66" rx="16" ry="6" fill="#7A5A1E" ' + K + ' transform="rotate(-10 40 66)"/>' +
+      '<path d="M82 80 V68" stroke="' + green + '" stroke-width="3" fill="none"/><path d="M76 66 Q75 57 82 60 Q89 57 88 66 Q82 71 76 66 Z" fill="' + red + '" ' + K2 + '/>' +
+      '<path d="M82 74 q-6 -2 -8 2" stroke="' + green + '" stroke-width="3" fill="none"/><path d="M22 90 L96 86" fill="none" ' + K2 + '/>',
+    camelchoc: '<rect x="14" y="38" width="90" height="52" rx="6" fill="#6B3E26" ' + K + '/><path d="M32 38 V90 M14 55 H56 M14 72 H56" stroke="#4A2A18" stroke-width="2.5"/>' +
+      '<rect x="52" y="32" width="58" height="64" rx="5" fill="' + gold + '" ' + K + '/>' +
+      '<g fill="#6B3E26"><ellipse cx="78" cy="68" rx="13" ry="6.5"/><circle cx="73" cy="61" r="5"/><circle cx="84" cy="61" r="5"/></g>' +
+      '<path d="M90 66 L97 56 L102 57" stroke="#6B3E26" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M70 72 V84 M75 72 V84 M82 72 V84 M87 72 V84" stroke="#6B3E26" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M60 44 H102" stroke="#6B3E26" stroke-width="2" stroke-dasharray="3 4"/>',
+    sandbottle: '<path d="M54 38 Q36 40 36 50 V96 Q36 104 44 104 H76 Q84 104 84 96 V50 Q84 40 66 38 Z" fill="' + sky + '"/><circle cx="72" cy="50" r="5" fill="' + gold + '"/>' +
+      '<path d="M36 60 Q48 54 60 60 T84 60 V96 Q84 104 76 104 H44 Q36 104 36 96 Z" fill="' + orange + '"/>' +
+      '<path d="M36 72 Q48 66 60 72 T84 72 V96 Q84 104 76 104 H44 Q36 104 36 96 Z" fill="' + gold + '"/>' +
+      '<path d="M36 84 Q48 78 60 84 T84 84 V96 Q84 104 76 104 H44 Q36 104 36 96 Z" fill="' + red + '"/>' +
+      '<g fill="#6B3E26"><ellipse cx="52" cy="64" rx="6" ry="3"/><circle cx="50" cy="61" r="2.5"/><circle cx="54.5" cy="61" r="2.5"/></g><path d="M57 63 L60 59" stroke="#6B3E26" stroke-width="2"/>' +
+      '<path d="M54 36 V20 H66 V36 Q86 38 86 50 V96 Q86 106 76 106 H44 Q34 106 34 96 V50 Q34 38 54 36 Z" fill="none" ' + K + '/><rect x="51" y="10" width="18" height="11" rx="2" fill="' + wood + '" ' + K + '/>',
+    dallah: '<path d="M78 62 Q102 66 86 98" fill="none" stroke="' + ink + '" stroke-width="8" stroke-linecap="round"/><path d="M78 62 Q102 66 86 98" fill="none" stroke="' + gold + '" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M46 74 Q26 64 20 38 L29 36 Q34 56 52 64 Z" fill="' + gold + '" ' + K + '/>' +
+      '<path d="M38 106 Q32 80 48 66 L72 66 Q88 80 82 106 Z" fill="' + gold + '" ' + K + '/><rect x="45" y="58" width="30" height="9" rx="3" fill="' + gold + '" ' + K + '/>' +
+      '<path d="M50 58 L54 38 L66 38 L70 58 Z" fill="' + gold + '" ' + K + '/><path d="M49 38 Q60 20 71 38 Z" fill="' + gold + '" ' + K + '/><circle cx="60" cy="20" r="4.5" fill="' + gold + '" ' + K + '/>' +
+      '<path d="M42 88 H78 M44 96 H76" stroke="#9A7420" stroke-width="2"/>',
+    boomerang: '<path d="M14 48 Q60 22 106 90 Q108 102 96 102 Q60 52 22 62 Q10 60 14 48 Z" fill="' + wood + '" ' + K + '/>' +
+      '<g fill="#fff"><circle cx="26" cy="52" r="2.6"/><circle cx="50" cy="45" r="2.6"/><circle cx="72" cy="58" r="2.6"/><circle cx="92" cy="80" r="2.6"/></g>' +
+      '<g fill="' + red + '"><circle cx="38" cy="48" r="2.6"/><circle cx="62" cy="50" r="2.6"/><circle cx="82" cy="68" r="2.6"/><circle cx="99" cy="92" r="2.6"/></g>',
+    maple: '<rect x="50" y="12" width="20" height="11" rx="2" fill="' + red + '" ' + K + '/><rect x="54" y="23" width="12" height="12" fill="' + amber + '" ' + K + '/>' +
+      '<path d="M54 35 Q30 40 30 62 V98 Q30 106 38 106 H82 Q90 106 90 98 V62 Q90 40 66 35 Z" fill="' + amber + '" ' + K + '/>' +
+      '<rect x="39" y="60" width="42" height="34" rx="4" fill="#fff" ' + K2 + '/>' +
+      '<path d="M60 64 L63 71 L69 68 L67 75 L73 76 L66 81 L68 85 L61 83 V90 H59 V83 L52 85 L54 81 L47 76 L53 75 L51 68 L57 71 Z" fill="' + red + '"/>' +
+      '<path d="M38 44 Q34 52 34 62" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>',
+    worry: '<path d="M18 70 L28 46 H102 L106 70 Z" fill="#E6B980" ' + K + '/>' +
+      [[28, red], [44, gold], [60, blue], [76, green], [92, "#D9668E"]].map(function (d) {
+        return '<rect x="' + (d[0] - 5) + '" y="50" width="10" height="24" rx="3" fill="' + d[1] + '" ' + K2 + '/><circle cx="' + d[0] + '" cy="45" r="5.5" fill="#7A4A2A" ' + K2 + '/>';
+      }).join("") +
+      '<rect x="14" y="70" width="92" height="34" rx="4" fill="' + wood + '" ' + K + '/><path d="M24 82 H96 M24 92 H96" stroke="#A06E3A" stroke-width="2" stroke-dasharray="6 5"/>',
+    alebrije: '<path d="M26 72 Q6 62 14 44 Q20 34 28 42" fill="none" stroke="' + ink + '" stroke-width="9" stroke-linecap="round"/><path d="M26 72 Q6 62 14 44 Q20 34 28 42" fill="none" stroke="' + orange + '" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<rect x="32" y="80" width="9" height="22" rx="4" fill="' + gold + '" ' + K + '/><rect x="46" y="82" width="9" height="20" rx="4" fill="' + gold + '" ' + K + '/><rect x="62" y="82" width="9" height="20" rx="4" fill="' + gold + '" ' + K + '/><rect x="76" y="80" width="9" height="22" rx="4" fill="' + gold + '" ' + K + '/>' +
+      '<ellipse cx="56" cy="72" rx="32" ry="18" fill="#E35D8F" ' + K + '/>' +
+      '<g fill="' + blue + '"><circle cx="40" cy="70" r="4"/><circle cx="58" cy="80" r="4"/><circle cx="70" cy="66" r="3.5"/></g><g fill="' + gold + '"><circle cx="50" cy="66" r="3"/><circle cx="44" cy="80" r="3"/><circle cx="76" cy="78" r="3"/></g>' +
+      '<path d="M50 60 Q44 24 76 20 Q70 34 82 40 Q66 44 66 60 Z" fill="' + green + '" ' + K + '/><path d="M58 52 Q58 36 70 30" fill="none" stroke="#8FC4A2" stroke-width="2.5"/>' +
+      '<path d="M82 50 L80 36 L90 46 Z M96 48 L102 36 L104 50 Z" fill="' + orange + '" ' + K2 + '/>' +
+      '<circle cx="92" cy="58" r="14" fill="#4FA3D9" ' + K + '/><circle cx="96" cy="55" r="4.5" fill="#fff" ' + K2 + '/><circle cx="97" cy="56" r="2" fill="' + ink + '"/><path d="M98 64 q3 2 6 -1" fill="none" ' + K2 + '/>',
+    dala: '<path d="M26 62 Q12 66 16 84" fill="none" stroke="' + ink + '" stroke-width="7" stroke-linecap="round"/><path d="M26 62 Q12 66 16 84" fill="none" stroke="' + red + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M28 58 H80 L84 40 Q86 32 94 32 L106 42 L103 48 L95 47 L92 60 L90 98 H82 L80 76 H42 L40 98 H32 L30 76 Q22 72 24 62 Z" fill="' + red + '" ' + K + '/>' +
+      '<path d="M40 60 Q54 78 68 60" fill="none" stroke="#fff" stroke-width="3"/><path d="M45 61 Q54 72 63 61" fill="none" stroke="' + gold + '" stroke-width="2.5"/><circle cx="54" cy="67" r="3" fill="' + green + '"/>' +
+      '<path d="M86 40 Q82 48 84 58" fill="none" stroke="' + gold + '" stroke-width="3" stroke-dasharray="3 3"/><circle cx="96" cy="38" r="1.9" fill="' + ink + '"/><path d="M90 42 L103 45" stroke="' + gold + '" stroke-width="2"/>',
+    cuckoo: '<path d="M44 96 V106 M76 96 V106" stroke="' + ink + '" stroke-width="2" stroke-dasharray="2 2"/><ellipse cx="44" cy="110" rx="4.5" ry="7" fill="' + brown + '" ' + K2 + '/><ellipse cx="76" cy="110" rx="4.5" ry="7" fill="' + brown + '" ' + K2 + '/>' +
+      '<rect x="28" y="40" width="64" height="56" fill="' + wood + '" ' + K + '/><path d="M16 44 L60 12 L104 44 Z" fill="#7A4A2A" ' + K + '/>' +
+      '<rect x="50" y="44" width="20" height="15" fill="#3A2A20" ' + K2 + '/><circle cx="60" cy="52" r="5.5" fill="' + gold + '" ' + K2 + '/><path d="M65 50 L72 52 L65 54 Z" fill="' + orange + '"/><circle cx="61" cy="50.5" r="1.2" fill="' + ink + '"/>' +
+      '<circle cx="60" cy="77" r="14" fill="#fff" ' + K + '/><path d="M60 77 V67 M60 77 L67 80" ' + K + '/><circle cx="60" cy="77" r="1.8" fill="' + ink + '"/>' +
+      '<path d="M22 44 q4 -6 8 0 M90 44 q4 -6 8 0" fill="none" stroke="' + green + '" stroke-width="3"/>',
+    snowglobe: '<circle cx="60" cy="56" r="38" fill="#E5F1FA" ' + K + '/><ellipse cx="60" cy="84" rx="27" ry="6" fill="#fff"/>' +
+      '<rect x="46" y="68" width="18" height="16" fill="' + red + '" ' + K2 + '/><path d="M43 69 L55 58 L67 69 Z" fill="#fff" ' + K2 + '/><rect x="53" y="75" width="5" height="9" fill="' + gold + '"/>' +
+      '<path d="M74 84 L86 84 L80 62 Z" fill="' + green + '" ' + K2 + '/>' +
+      '<g fill="#fff" stroke="#9DB3C6" stroke-width="1"><circle cx="40" cy="44" r="2.4"/><circle cx="56" cy="34" r="2"/><circle cx="74" cy="42" r="2.4"/><circle cx="82" cy="54" r="2"/><circle cx="44" cy="60" r="2"/><circle cx="66" cy="50" r="1.8"/><circle cx="36" cy="72" r="2"/></g>' +
+      '<path d="M32 46 Q36 30 50 24" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      '<path d="M28 92 H92 L100 110 H20 Z" fill="' + brown + '" ' + K + '/><rect x="42" y="97" width="36" height="8" rx="2" fill="' + gold + '" ' + K2 + '/>',
+    panama: '<ellipse cx="60" cy="80" rx="50" ry="15" fill="#EADBB8" ' + K + '/>' +
+      '<path d="M33 80 Q30 42 60 40 Q90 42 87 80 Q60 88 33 80 Z" fill="#EADBB8" ' + K + '/>' +
+      '<path d="M33 72 Q60 80 87 72 L87 62 Q60 70 33 62 Z" fill="' + ink + '"/><path d="M46 49 Q60 57 74 49" fill="none" ' + K2 + '/>' +
+      '<path d="M40 52 L42 60 M52 46 L53 56 M68 46 L67 56 M80 52 L78 60 M24 82 L30 86 M96 82 L90 86" stroke="#C9B48A" stroke-width="2" stroke-linecap="round"/>',
+    haggis: '<ellipse cx="44" cy="102" rx="7" ry="5" fill="' + ink + '"/><ellipse cx="76" cy="102" rx="7" ry="5" fill="' + ink + '"/>' +
+      '<ellipse cx="60" cy="74" rx="40" ry="28" fill="' + brown + '" ' + K + '/>' +
+      '<path d="M30 76 l-4 4 M36 90 l-3 5 M84 90 l3 5 M92 76 l4 4 M60 98 v5" stroke="#B07A50" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="48" cy="68" r="9" fill="#fff" ' + K + '/><circle cx="72" cy="68" r="9" fill="#fff" ' + K + '/><circle cx="50" cy="70" r="4" fill="' + ink + '"/><circle cx="74" cy="70" r="4" fill="' + ink + '"/>' +
+      '<path d="M52 84 q8 6 16 0" fill="none" ' + K + '/>' +
+      '<ellipse cx="60" cy="46" rx="30" ry="9" fill="' + red + '" ' + K + '/><path d="M42 40 V52 M54 38 V54 M66 38 V54 M78 40 V52 M32 46 H88" stroke="' + green + '" stroke-width="2.5"/>' +
+      '<circle cx="60" cy="34" r="6.5" fill="' + red + '" ' + K + '/>',
+    phonebox: '<ellipse cx="60" cy="10" rx="7" ry="7" fill="' + gold + '" ' + K2 + '/>' +
+      '<path d="M32 32 Q60 14 88 32 V36 H32 Z" fill="' + red + '" ' + K + '/><rect x="52" y="24" width="16" height="3" rx="1.5" fill="' + ink + '"/>' +
+      '<rect x="32" y="36" width="56" height="72" fill="' + red + '" ' + K + '/><rect x="38" y="40" width="44" height="9" fill="#2A2A2A"/>' +
+      '<text x="60" y="47" text-anchor="middle" font-family="Arial, sans-serif" font-size="6.5" font-weight="700" fill="#fff" letter-spacing=".5">TELEPHONE</text>' +
+      '<rect x="40" y="54" width="40" height="46" fill="#F3F6F8" ' + K2 + '/><path d="M53.3 54 V100 M66.6 54 V100 M40 65.5 H80 M40 77 H80 M40 88.5 H80" stroke="' + red + '" stroke-width="3"/>' +
+      '<rect x="28" y="106" width="64" height="7" fill="' + red + '" ' + K + '/>',
+    murano: '<path d="M48 16 H72 L70 30 Q96 50 90 82 Q86 106 60 108 Q34 106 30 82 Q24 50 50 30 Z" fill="#7FC8C4" ' + K + '/>' +
+      '<path d="M33 62 Q48 50 60 64 T88 62" fill="none" stroke="' + orange + '" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M31 80 Q46 70 60 82 T89 80" fill="none" stroke="' + red + '" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M38 96 Q50 88 60 98 T83 96" fill="none" stroke="' + gold + '" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M42 42 Q37 52 37 62" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="16" rx="12" ry="3" fill="#5FAAA6" ' + K2 + '/>',
+    azulejo: '<rect x="14" y="14" width="92" height="92" rx="4" fill="#fff" ' + K + '/><rect x="21" y="21" width="78" height="78" fill="none" stroke="' + blue + '" stroke-width="3"/>' +
+      '<g fill="' + blue + '"><path d="M21 21 H37 A16 16 0 0 1 21 37 Z"/><path d="M99 21 V37 A16 16 0 0 1 83 21 Z"/><path d="M99 99 H83 A16 16 0 0 1 99 83 Z"/><path d="M21 99 V83 A16 16 0 0 1 37 99 Z"/></g>' +
+      [0, 45, 90, 135, 180, 225, 270, 315].map(function (a, i) { return '<ellipse cx="60" cy="42" rx="6" ry="13" fill="' + (i % 2 ? "#8DB0DA" : blue) + '" transform="rotate(' + a + ' 60 60)"/>'; }).join("") +
+      '<circle cx="60" cy="60" r="7" fill="' + gold + '" ' + K2 + '/>',
+    lantern: '<path d="M60 6 V22" ' + K + '/><ellipse cx="60" cy="60" rx="38" ry="32" fill="' + red + '" ' + K + '/>' +
+      '<ellipse cx="60" cy="60" rx="23" ry="32" fill="none" stroke="#8E2420" stroke-width="2"/><ellipse cx="60" cy="60" rx="8" ry="32" fill="none" stroke="#8E2420" stroke-width="2"/>' +
+      '<rect x="45" y="22" width="30" height="9" rx="2" fill="' + gold + '" ' + K + '/><rect x="45" y="89" width="30" height="9" rx="2" fill="' + gold + '" ' + K + '/>' +
+      '<path d="M60 98 V108 M55 104 V116 M60 104 V117 M65 104 V116" stroke="' + gold + '" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<text x="60" y="66" text-anchor="middle" font-family="serif" font-size="16" fill="' + gold + '">福</text>',
+    cowbell: '<path d="M42 36 Q28 12 60 12 Q92 12 78 36" fill="none" stroke="' + ink + '" stroke-width="15" stroke-linecap="round"/><path d="M42 36 Q28 12 60 12 Q92 12 78 36" fill="none" stroke="' + red + '" stroke-width="10.5" stroke-linecap="round"/>' +
+      '<path d="M42 36 Q28 12 60 12 Q92 12 78 36" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>' +
+      '<circle cx="60" cy="100" r="5.5" fill="' + ink + '"/>' +
+      '<path d="M40 36 H80 Q82 62 98 92 Q60 102 22 92 Q38 62 40 36 Z" fill="' + gold + '" ' + K + '/><ellipse cx="60" cy="92" rx="38" ry="7" fill="#B8862A" ' + K + '/>' +
+      '<rect x="47" y="30" width="26" height="9" rx="2" fill="#B8862A" ' + K + '/>' +
+      '<rect x="51" y="54" width="18" height="18" rx="3" fill="' + red + '"/><rect x="58" y="57" width="4" height="12" fill="#fff"/><rect x="54" y="61" width="12" height="4" fill="#fff"/>',
+    babouches: '<g transform="translate(2 -24)"><path d="M14 86 Q14 70 36 68 L74 64 Q98 62 112 76 Q100 90 72 92 L24 94 Q14 94 14 86 Z" fill="' + red + '" ' + K + '/><ellipse cx="40" cy="73" rx="20" ry="5.5" fill="#7E2420" ' + K2 + '/></g>' +
+      '<path d="M8 96 Q8 80 30 78 L68 74 Q92 72 106 86 Q94 100 66 102 L18 104 Q8 104 8 96 Z" fill="' + gold + '" ' + K + '/><ellipse cx="34" cy="83" rx="20" ry="5.5" fill="#9A7420" ' + K2 + '/>' +
+      '<path d="M58 80 Q78 78 96 86" fill="none" stroke="' + red + '" stroke-width="2" stroke-dasharray="3 3"/>',
+    kiwi: '<path d="M44 88 L42 104 M42 104 L35 108 M42 104 L47 109 M64 88 L66 104 M66 104 L59 109 M66 104 L72 108" stroke="' + ink + '" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      '<ellipse cx="54" cy="66" rx="34" ry="27" fill="' + brown + '" ' + K + '/><circle cx="84" cy="50" r="13" fill="' + brown + '" ' + K + '/>' +
+      '<path d="M94 54 Q107 62 116 78" fill="none" stroke="' + ink + '" stroke-width="7" stroke-linecap="round"/><path d="M94 54 Q107 62 116 78" fill="none" stroke="#E2D2A6" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<circle cx="88" cy="47" r="2.2" fill="' + ink + '"/><path d="M32 62 q6 4 12 0 M44 76 q6 4 12 0 M60 60 q6 4 12 0 M28 78 q5 3 10 0" stroke="#B07A50" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+    tea: '<rect x="24" y="32" width="72" height="78" rx="6" fill="' + green + '" ' + K + '/><rect x="20" y="22" width="80" height="13" rx="3" fill="' + gold + '" ' + K + '/>' +
+      '<rect x="32" y="44" width="56" height="48" rx="4" fill="#F6EBD3" ' + K2 + '/>' +
+      '<path d="M76 70 Q84 80 79 87" fill="none" stroke="' + grey + '" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<g fill="' + grey + '"><ellipse cx="57" cy="72" rx="15" ry="10"/><circle cx="72" cy="66" r="8"/><rect x="45" y="76" width="5" height="10"/><rect x="53" y="77" width="5" height="10"/><rect x="61" y="77" width="5" height="10"/></g>' +
+      '<ellipse cx="69" cy="66" rx="5" ry="7" fill="#B8C0C4"/><rect x="50" y="62" width="13" height="8" rx="2" fill="' + red + '"/><circle cx="75" cy="64" r="1.3" fill="' + ink + '"/>' +
+      '<text x="60" y="104" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" font-weight="700" fill="#F6EBD3" letter-spacing="1">CEYLON TEA</text>',
+    puffin: '<path d="M48 100 L42 110 H56 Z M66 100 L60 110 H74 Z" fill="' + orange + '" ' + K2 + '/>' +
+      '<ellipse cx="58" cy="72" rx="27" ry="32" fill="' + ink + '" ' + K + '/><ellipse cx="66" cy="80" rx="16" ry="22" fill="#fff"/>' +
+      '<path d="M36 62 Q30 84 44 96" fill="none" stroke="#3E4E48" stroke-width="3"/>' +
+      '<circle cx="64" cy="40" r="19" fill="' + ink + '"/><ellipse cx="69" cy="42" rx="11" ry="12" fill="#fff"/>' +
+      '<path d="M77 35 Q101 40 84 55 Q77 50 77 35 Z" fill="' + orange + '" ' + K + '/><path d="M83 39 Q85 45 81 50" fill="none" stroke="' + gold + '" stroke-width="2.5"/>' +
+      '<circle cx="71" cy="40" r="2.3" fill="' + ink + '"/><path d="M68 36 L72 36" stroke="#C04A3A" stroke-width="1.5"/>'
+  };
+  function svg(id) { return '<svg viewBox="0 0 120 120" role="img" aria-hidden="true">' + PIC[id] + "</svg>"; }
+
+  /* ---------- data ---------- */
+  var WARM = [
+    ["Do you buy souvenirs when you travel?", "Вы покупаете сувениры в поездках?"],
+    ["What souvenirs do you have at home? Where are they from?", "Какие сувениры есть у вас дома? Откуда они?"],
+    ["Do you prefer magnets or useful things?", "Вам больше нравятся магниты или полезные вещи?"],
+    ["Who do you usually buy presents for?", "Кому вы обычно покупаете подарки?"],
+    ["What do you want to buy in Dubai?", "Что вы хотите купить в Дубае?"]
+  ];
+  var PRON = [
+    ["aisle seat", "/aɪl siːt/"], ["queue", "/kjuː/"], ["comfortable", "/ˈkʌmftəbl/"], ["clothes", "/kləʊðz/"],
+    ["suitcase", "/ˈsuːtkeɪs/"], ["Thursday", "/ˈθɜːzdeɪ/"], ["delayed", "/dɪˈleɪd/"], ["announcement", "/əˈnaʊnsmənt/"],
+    ["overhead locker", "/ˌəʊvəhed ˈlɒkə/"], ["crowded", "/ˈkraʊdɪd/"], ["departures board", "/dɪˈpɑːtʃəz bɔːd/"], ["souvenir", "/ˌsuːvəˈnɪə/"]
+  ];
+  var ODD = [
+    { w: ["passport", "boarding pass", "ticket", "pillow"], a: "pillow", why: "Остальное — документы для полёта." },
+    { w: ["arrive", "depart", "board", "suitcase"], a: "suitcase", why: "Это не глагол. Остальные — действия." },
+    { w: ["gate", "terminal", "check-in desk", "mood"], a: "mood", why: "Настроение — не место в аэропорту." },
+    { w: ["cheap", "expensive", "crowded", "trolley"], a: "trolley", why: "Тележка — вещь. Остальные — прилагательные (какой?)." },
+    { w: ["seat belt", "tray table", "overhead locker", "taxi rank"], a: "taxi rank", why: "Стоянки такси нет в самолёте." },
+    { w: ["arrival", "departure", "delay", "choose"], a: "choose", why: "Choose — глагол. Остальные — существительные." },
+    { w: ["am", "is", "are", "has"], a: "has", why: "Has — это have. Остальные — формы to be." },
+    { w: ["lives", "works", "goes", "buy"], a: "buy", why: "Без -s: I buy, she buys. Остальные — для he / she / it." }
+  ];
+  var FIX = [
+    { q: "I arrive to Dubai on Thursday.", a: "I arrive in Dubai on Thursday.", n: "arrive in + город / страна, arrive at + аэропорт. Никогда не arrive to." },
+    { q: "My suitcase are very heavy.", a: "My suitcase is very heavy.", n: "Чемодан один → is." },
+    { q: "She have a window seat.", a: "She has a window seat.", n: "she → has." },
+    { q: "There is two gates here.", a: "There are two gates here.", n: "Два выхода → there are." },
+    { q: "My daughter live in Dubai.", a: "My daughter lives in Dubai.", n: "she (my daughter) → глагол + s." },
+    { q: "Do she like souvenirs?", a: "Does she like souvenirs?", n: "Вопрос с she / he / it → does." },
+    { q: "The flight don't depart on time.", a: "The flight doesn't depart on time.", n: "it (the flight) → doesn't." },
+    { q: "I am agree with you.", a: "I agree with you.", n: "Agree — уже глагол, am не нужен." },
+    { q: "My dog have three years.", a: "My dog is three (years old).", n: "Возраст — через to be: I am…, he is…" },
+    { q: "In the shop is many magnets.", a: "There are many magnets in the shop.", n: "«В магазине есть…» → there are… + место в конце." }
+  ];
+  var FAST = [
+    ["задержка", "delay"], ["посадка (на борт)", "boarding"], ["прилёт", "arrival"], ["вылет", "departure"], ["дешёвый", "cheap"],
+    ["дорогой", "expensive"], ["находить", "find"], ["указатель, знак", "sign"], ["картина", "painting"], ["настроение", "mood"],
+    ["ручная кладь", "hand luggage"], ["таможня", "customs"], ["очередь", "queue"], ["ремень безопасности", "seat belt"],
+    ["место у прохода", "aisle seat"], ["тележка для багажа", "trolley"], ["удобный", "comfortable"], ["выход на посадку", "gate"],
+    ["тяжёлый", "heavy"], ["на всякий случай", "just in case"], ["зарядка", "charger"], ["подушка", "pillow"], ["одежда", "clothes"],
+    ["выбирать", "choose"], ["переполненный (людьми)", "crowded"], ["похожий", "similar"]
+  ];
+  var TABOO = [
+    ["suitcase", ["bag", "clothes", "travel"], "чемодан"], ["passport", ["document", "photo", "country"], "паспорт"],
+    ["gate", ["door", "plane", "number"], "выход на посадку"], ["delay", ["late", "time", "wait"], "задержка"],
+    ["duty free", ["shop", "buy", "cheap"], "дьюти-фри"], ["pillow", ["sleep", "head", "bed"], "подушка"],
+    ["customs", ["officer", "declare", "bags"], "таможня"], ["flight attendant", ["plane", "woman", "help"], "бортпроводник"],
+    ["queue", ["people", "wait", "line"], "очередь"], ["trolley", ["bags", "push", "wheels"], "тележка"],
+    ["window seat", ["sit", "look", "plane"], "место у окна"], ["charger", ["phone", "battery", "cable"], "зарядка"],
+    ["souvenir", ["present", "buy", "trip"], "сувенир"], ["boarding pass", ["ticket", "seat", "gate"], "посадочный талон"]
+  ];
+  var HELPERS = ["It's a thing…", "It's a place where…", "It's a person who…", "You use it when…", "You can find it at…", "It's similar to…", "It's the opposite of…", "It has…", "There is / are…"];
+
+  var BE = [
+    { q: "I ___ a bit nervous before the flight — it's my first trip to Dubai.", o: ["am", "is", "are"], a: "am" },
+    { q: "The duty free ___ very crowded in the evening, so I prefer the morning.", o: ["am", "is", "are"], a: "is" },
+    { q: "___ the souvenirs in this shop handmade?", o: ["Is", "Are", "Do"], a: "Are" },
+    { q: "Sorry, this seat ___ free. It's my husband's.", o: ["isn't", "aren't", "don't"], a: "isn't" },
+    { q: "These leather slippers ___ cheap, but they're very comfortable.", o: ["isn't", "aren't", "not"], a: "aren't" },
+    { q: "I ___ sure where gate 12 is. Can you help me?", o: ["'m not", "isn't", "aren't"], a: "'m not" },
+    { q: "Why ___ you so tired? — Because our flight is delayed.", o: ["is", "are", "am"], a: "are" },
+    { q: "___ this bag too heavy for hand luggage? — Yes, it is.", o: ["Is", "Are", "Does"], a: "Is" },
+    { q: "My grandchildren ___ interested in museums, but they love the beach.", o: ["isn't", "aren't", "don't"], a: "aren't" },
+    { q: "___ it beautiful? I love this tile!", o: ["Isn't", "Aren't", "Doesn't"], a: "Isn't" },
+    { q: "___ you hungry? There's a nice café next to our gate.", o: ["Aren't", "Isn't", "Don't"], a: "Aren't" }
+  ];
+  var HAVE = [
+    { q: "My daughter ___ a flat in Dubai.", o: ["have", "has"], a: "has" },
+    { q: "I ___ two suitcases.", o: ["have", "has"], a: "have" },
+    { q: "The lucky cat ___ a little bell.", o: ["have", "has"], a: "has" },
+    { q: "We ___ our boarding passes.", o: ["have", "has"], a: "have" },
+    { q: "___ you have a charger?", o: ["Do", "Does", "Are"], a: "Do" },
+    { q: "My dog Altai ___ a red collar.", o: ["have", "has"], a: "has" }
+  ];
+  var PS = [
+    { q: "My daughter ___ in Dubai.", o: ["live", "lives"], a: "lives" },
+    { q: "The shop ___ at 9 in the morning.", o: ["open", "opens"], a: "opens" },
+    { q: "I usually ___ magnets.", o: ["buy", "buys"], a: "buy" },
+    { q: "She ___ like flying.", o: ["don't", "doesn't"], a: "doesn't" },
+    { q: "___ the bus go to the airport?", o: ["Do", "Does"], a: "Does" },
+    { q: "We ___ have much time.", o: ["don't", "doesn't"], a: "don't" },
+    { q: "He doesn't ___ coffee.", o: ["drink", "drinks"], a: "drink" },
+    { q: "___ you pay by card?", o: ["Do", "Does"], a: "Do" }
+  ];
+  var TR = [
+    { q: "Этот сувенир — ручной работы.", a: "This souvenir is handmade." },
+    { q: "Эти тапочки не кожаные.", a: "These slippers aren't leather." },
+    { q: "Монета старая?", a: "Is the coin old?" },
+    { q: "Я не уверена, что это хороший подарок.", a: "I'm not sure it's a good present." },
+    { q: "У моей дочери есть деревянная матрёшка.", a: "My daughter has a wooden matryoshka." },
+    { q: "У вас есть скидка для туристов?", a: "Do you have a discount for tourists?" },
+    { q: "У меня нет наличных, только карта.", a: "I don't have any cash, only a card." },
+    { q: "У этой кошки есть маленький колокольчик.", a: "This cat has a little bell." },
+    { q: "Продавец упаковывает подарки бесплатно.", a: "The shop assistant wraps presents for free." },
+    { q: "Люди верят, что этот глаз приносит удачу.", a: "People believe this eye brings good luck." },
+    { q: "Откуда этот чай?", a: "Where does this tea come from?" },
+    { q: "Моя подруга не покупает магниты — она предпочитает полезные вещи.", a: "My friend doesn't buy magnets — she prefers useful things." }
+  ];
+
+  var NEW = [
+    ["souvenir", "сувенир"], ["present", "подарок"], ["handmade", "ручной работы"], ["wooden", "деревянный"], ["glass", "стекло, стеклянный"],
+    ["leather", "кожа, кожаный"], ["luck / lucky", "удача / счастливый"], ["believe", "верить"], ["symbol", "символ"], ["coin", "монета"],
+    ["magnet", "магнит"], ["wrap", "упаковать (подарок)"], ["discount", "скидка"], ["shop assistant", "продавец"], ["come from", "быть родом из, происходить из"], ["tradition", "традиция"], ["legend", "легенда"], ["by hand", "вручную"], ["protect", "защищать"], ["famous", "знаменитый"]
+  ];
+
+  var S = [
+    {"id": "matryoshka", "en": "a matryoshka", "ru": "матрёшка", "c": "Russia", "cr": "Россия", "p": ["The story of the matryoshka starts in the 1890s near Moscow. Someone brings a Japanese wooden doll to Russia, and inside it there is a smaller doll. Russian artists **like** the idea. Vasily Zvyozdochkin makes the wooden dolls, and the artist Sergey Malyutin **paints** them.", "The first matryoshka has eight dolls inside. Its name comes from Matryona, a very popular woman's name in old Russia. The big doll is the mother, and the small dolls are her children. So the matryoshka is a [[symbol|символ]] of a big, happy family."], "talk": ["Do you have a matryoshka at home? Who is it from?", "Why do tourists love matryoshkas, in your opinion?"]},
+    {"id": "luckycat", "en": "a lucky cat", "ru": "кошка удачи, манэки-нэко", "c": "Japan", "cr": "Япония", "p": ["There is an old Japanese [[legend|легенда]] about this cat. A rich man is on the road, and a **storm** starts. He sees a cat at the door of a small temple. The cat lifts its paw, so the man goes inside. A second later, [[lightning|молния]] hits a tree near the road.", "The man is very thankful, and he helps the poor temple. Today the cat **often** sits at the door of shops and restaurants. Look at the paw: in Japan, this is how people say “come here!”. A right paw up invites money, and a left paw up invites [[customers|покупатели]]."], "talk": ["Do you believe in lucky things?", "Money or customers: which paw do you choose?"]},
+    {"id": "nazar", "en": "a nazar", "ru": "назар, «глаз» от сглаза", "c": "Turkey", "cr": "Турция", "p": ["In Turkey you **find** the nazar everywhere: on doors, in cars, on bracelets and on baby **clothes**. The word nazar means “a look” in Arabic. Many people believe that a look of [[envy|зависть]] brings bad luck. The blue eye “looks back” and [[protects|защищает]] you.", "Craftsmen make nazars from hot glass in small villages near the city of Izmir. Why blue? People say it's the colour of water and the sky. And if your nazar breaks? Don't worry! People believe it [[catches|ловит]] the bad luck for you."], "talk": ["Do you have a nazar or a **similar** thing? Where is it?", "Do you **trust** such things? Why or why not?"]},
+    {"id": "clogs", "en": "clogs", "ru": "деревянные башмаки", "c": "the Netherlands", "cr": "Нидерланды", "p": ["The Netherlands is a very wet country: about a quarter of the land is below the sea. For farmers, the ground is **often** wet and cold. Leather shoes get wet quickly, but wooden clogs keep feet dry and warm. They are also very strong.", "People make clogs from [[poplar|тополь]] or [[willow|ива]] wood. There is a sweet old [[tradition|традиция]]: a young man carves beautiful clogs for the girl he loves. Today some farmers and gardeners still wear them, and tourists buy small clogs for the wall."], "talk": ["Which **shoes** are the most **comfortable** for you?", "Is it a good souvenir? Where can you put it?"]},
+    {"id": "camelchoc", "en": "camel milk chocolate", "ru": "шоколад на верблюжьем молоке", "c": "the UAE", "cr": "ОАЭ", "p": ["For hundreds of years, Bedouins in the desert drink camel milk. A camel can go without water for many days and still give milk. Camel milk has less fat than cow's milk and about three times more vitamin C.", "In 2008 a Dubai company, Al Nassma, starts making chocolate from camel milk — the first in the world. Today it's one of the most popular souvenirs from the UAE. It isn't **cheap**, but it's **light** in your **suitcase**, and you can **easily** **find** it in the **duty free**."], "talk": ["Do you want to try camel milk chocolate?", "Who can you buy it for?"]},
+    {"id": "sandbottle", "en": "a sand bottle", "ru": "бутылочка с цветным песком", "c": "the UAE", "cr": "ОАЭ", "p": ["In the souks of Dubai you **often** see an artist with a small glass bottle, a thin metal stick and boxes of coloured sand. Desert sand is not only yellow: it can be red, orange, white or gold.", "The artist **puts** the sand in, layer by layer, and makes a picture: the desert, a camel, the sun, a palm tree. He doesn't use glue! When the bottle is full, the sand is so tight that the picture doesn't move. The artist can write your name on it — it **takes** about ten minutes."], "talk": ["Which picture do you want in your bottle?", "Is it a good present for a child? Why?"]},
+    {"id": "dallah", "en": "a dallah", "ru": "даллах, арабский кофейник", "c": "the UAE", "cr": "ОАЭ", "p": ["In the UAE, coffee is not just a drink — it's [[hospitality|гостеприимство]]. When guests **come** to a home, the host makes Arabic coffee with [[cardamom|кардамон]] and pours it from a dallah into very small cups without handles.", "There are rules: the host pours with the right hand, and the cup is never full. When you don't want more, you gently shake your cup. In 2015 UNESCO adds Arabic coffee to its list of world [[heritage|наследие]]. And the dallah is on the one dirham coin!"], "talk": ["What are the rules for guests in Russia?", "Do you **prefer** coffee or tea?"]},
+    {"id": "boomerang", "en": "a boomerang", "ru": "бумеранг", "c": "Australia", "cr": "Австралия", "p": ["Aboriginal people are the first Australians. Their culture is more than 50,000 years old, and the boomerang is one of their oldest tools. But here is a surprise: most boomerangs for [[hunting|охота]] don't come back! They fly far and straight. Only **light**, curved boomerangs return, and people use them for sport and fun.", "Another surprise: the oldest boomerang in the world doesn't come from Australia. It comes from a cave in Poland, and it is more than 20,000 years old! Tourists usually buy boomerangs with dot **paintings** — a traditional style of Aboriginal art."], "talk": ["Can you throw a boomerang?", "What surprises you in this story?"]},
+    {"id": "maple", "en": "maple syrup", "ru": "кленовый сироп", "c": "Canada", "cr": "Канада", "p": ["Spring is maple syrup time in Canada. When nights are cold and days are warm, the [[sap|сок дерева]] moves inside maple trees. Farmers make a small hole in a tree and **collect** the sap. It looks like water, and it isn't sweet yet.", "Then they boil it for many hours. You need about 40 litres of sap for one litre of syrup! This is an old tradition of the Indigenous people of Canada. Today Canada makes about 70% of the world's maple syrup, and the maple leaf is on the national flag."], "talk": ["What do you eat pancakes with?", "Is it a good present for your neighbours?"]},
+    {"id": "worry", "en": "worry dolls", "ru": "куколки от тревог", "c": "Guatemala", "cr": "Гватемала", "p": ["Worry dolls are tiny — about two centimetres. People in Guatemala make them **by hand** from wire, wood and colourful thread. They usually **live** in a little box or bag, six dolls together.", "There is an old Maya [[legend|легенда]] about a princess, Ixmucane, who can solve any problem. So at night a child tells one worry to each doll and puts the dolls under the **pillow**. In the morning the worries **disappear** — the dolls take them away. Some adults use them too!"], "talk": ["What do you do when you can't sleep?", "Is it a good idea for children? Why?"]},
+    {"id": "alebrije", "en": "an alebrije", "ru": "алебрихе, сказочный зверь", "c": "Mexico", "cr": "Мексика", "p": ["Alebrijes are very young souvenirs. Their story starts in Mexico City in 1936. An artist, Pedro Linares, is very ill with a high [[fever|жар]]. In his dream he is in a strange forest. There are animals with wings, horns and many colours, and they all shout one word: “Alebrijes!”", "When Pedro gets better, he makes these animals from paper. People love them. Today artists in Oaxaca carve alebrijes from wood and **paint** them with bright colours and tiny patterns. Every alebrije is different — you can't **find** two **similar** ones."], "talk": ["Describe your own alebrije: it has…, it is…", "Do you remember your dreams?"]},
+    {"id": "dala", "en": "a Dala horse", "ru": "далекарлийская лошадка", "c": "Sweden", "cr": "Швеция", "p": ["In Dalarna, in the middle of Sweden, winter evenings are long and dark. In the old days, men work in the forest, and in the evenings they sit by the fire and carve little wooden horses for their children. Why a horse? Because the horse is the family's best friend: it works in the forest and on the farm.", "Later people **paint** the horses red, with a colourful saddle. In 1939 a giant Dala horse stands at the World's Fair in New York, and it becomes [[famous|знаменитый]]. Today it's a [[symbol|символ]] of Sweden, and craftsmen still carve and paint every horse **by hand**."], "talk": ["What toys do children play with in Russia?", "What is a symbol of your city?"]},
+    {"id": "cuckoo", "en": "a cuckoo clock", "ru": "часы с кукушкой", "c": "Germany", "cr": "Германия", "p": ["The Black Forest in Germany has long, snowy winters. In the 1700s farmers can't work in the fields in winter, so they make clocks at home. Soon some clocks have a little wooden bird. Every hour a door opens, the bird comes out and says “cuckoo!”", "How does it sing? Inside the clock there are two tiny pipes with [[bellows|мехи]], like a small accordion. They make two notes. A classic cuckoo clock looks like a little house with leaves and animals. Good clocks are **expensive**, because masters make them **by hand**."], "talk": ["Do you like clocks that sing every hour?", "What do you **prefer**: a **cheap** souvenir or an **expensive** one?"]},
+    {"id": "snowglobe", "en": "a snow globe", "ru": "снежный шар", "c": "Austria", "cr": "Австрия", "p": ["The snow globe has a funny story. In 1900, in Vienna, Erwin Perzy repairs medical tools. Doctors want brighter **light** for operations. Erwin puts a glass ball with water in front of a lamp and adds tiny white pieces to make the light stronger.", "It doesn't help the doctors. But the white pieces fall slowly in the water — just like snow! Erwin likes it and makes a little glass ball with a church inside. Today his family still makes snow globes in Vienna, and the recipe of their “snow” is a [[secret|секрет]]."], "talk": ["Do you have a snow globe? What is inside?", "Snow or sun: what do you **prefer**?"]},
+    {"id": "panama", "en": "a Panama hat", "ru": "шляпа-панама", "c": "Ecuador", "cr": "Эквадор", "p": ["The Panama hat has the wrong name! It comes from Ecuador. People there [[weave|плести]] it **by hand** from the leaves of a special palm. A very good hat **takes** months of work, and it's so fine and **light** that you can roll it up and **put** it in your **suitcase**.", "So why “Panama”? In the 1800s traders sell the hats through Panama, and workers who build the Panama Canal wear them in the hot sun. In 1906 the American President, Theodore Roosevelt, visits the canal in this hat, and his photos make it [[famous|знаменитый]]."], "talk": ["Do you wear a hat in summer?", "Do you know other things with a “wrong” name?"], "opts": ["Panama", "Ecuador", "Mexico"]},
+    {"id": "haggis", "en": "a haggis toy", "ru": "игрушка «хаггис»", "c": "Scotland", "cr": "Шотландия", "p": ["Haggis is a traditional Scottish dish with meat, oats, onion and spices. Scots eat it on 25 January — Burns Night. It's the birthday of Robert Burns, Scotland's favourite poet. There is a famous poem by Burns about haggis, and people read it aloud at dinner.", "Scottish people love a good joke. They tell tourists that the haggis is a small wild animal and it lives in the hills. Its legs on one side are shorter than on the other side, so it can only run around the hill in one direction! That's why shops sell fluffy haggis toys."], "talk": ["Do you know a joke for tourists in Russia?", "Which traditional dish do you cook for guests?"]},
+    {"id": "phonebox", "en": "a phone box money box", "ru": "копилка — телефонная будка", "c": "the UK", "cr": "Великобритания", "p": ["The red telephone box is one of the [[symbols|символы]] of the UK. The architect Giles Gilbert Scott designs it in the 1920s. Why red? Because people can **find** it **easily** in grey streets and in fog.", "Today everyone has a mobile phone, so many boxes are empty. But people don't throw them away! Now some of them are tiny libraries, coffee shops or boxes with medical help inside. Tourists love taking photos in them — and a red phone box money box is a fun souvenir."], "talk": ["Do you remember public phones in Russia?", "What do you **save** money for?"]},
+    {"id": "murano", "en": "Murano glass", "ru": "муранское стекло", "c": "Italy", "cr": "Италия", "p": ["Venice is a city of glass. In 1291 the city has a problem: glass makers work with fire, and many houses are wooden. So all the glass makers move to Murano, a small island near Venice.", "The glass makers are very important people, but there is one strict rule: they can't leave Venice, because they know the secrets of the glass. Today on Murano you can watch a master make a horse or a vase from hot glass in a few minutes. Be careful: some “Murano glass” in shops comes from other countries."], "talk": ["Do you **prefer** glass, wooden or leather souvenirs?", "How do you know that a souvenir is real?"]},
+    {"id": "azulejo", "en": "an azulejo tile", "ru": "азулежу, расписная плитка", "c": "Portugal", "cr": "Португалия", "p": ["The word azulejo comes from Arabic and means “small polished stone”. In Portugal this [[tradition|традиция]] is more than 500 years old. You see tiles on houses, churches, train stations and even in the metro.", "Tiles are not only beautiful — they are useful. They keep houses cool in the hot summer and **save** the walls from rain. Many azulejos are blue and white: this style comes from Chinese porcelain. In Lisbon there is a whole museum of tiles, and old tiles on the walls tell stories about the sea and ships."], "talk": ["Do you have tiles in your kitchen? What colour are they?", "Useful or beautiful: what souvenirs do you **choose**?"]},
+    {"id": "lantern", "en": "a paper lantern", "ru": "бумажный фонарик", "c": "China", "cr": "Китай", "p": ["China is the home of paper, so paper lanterns are very old there. Red is the colour of luck and happiness. On the 15th day of the Chinese New Year there is the Lantern Festival — the last day of the holiday.", "That night streets and parks are full of **light**. Families **explore** the city, look at the lanterns and eat sweet rice balls. There is a fun tradition: people write riddles on lanterns, and visitors try to [[guess|угадать]] the answers. A red lantern is a nice present and a wish for good luck."], "talk": ["How do you celebrate the New Year?", "What brings luck in Russia, in your opinion?"]},
+    {"id": "cowbell", "en": "a cowbell", "ru": "коровий колокольчик", "c": "Switzerland", "cr": "Швейцария", "p": ["In Switzerland cows spend the summer high in the mountains. In spring there is a big festival: farmers take their cows up the mountains, and the cows wear flowers and big bells. The best cow of the farm wears the biggest bell.", "In the mountains there is **often** fog, so farmers can't always see their cows — but they can hear them. Every bell has its own sound, and a good farmer knows each cow by its bell. Big bells with a wide, colourful **belt** are **expensive**, and people hang them at home like a picture."], "talk": ["Where can you put this souvenir at home?", "Do you **prefer** the mountains or the sea?"]},
+    {"id": "babouches", "en": "babouches", "ru": "бабуши, марокканские тапочки", "c": "Morocco", "cr": "Марокко", "p": ["Babouches are leather slippers from Morocco. They have no back, so you can **put** them on and **take** them **off** very quickly. This is important: in Moroccan homes people take off their **shoes** at the door.", "In the old city of Fez there is a famous leather [[workshop|мастерская]], and it's hundreds of years old. Workers colour the leather by hand in big stone pools. Traditional colours are yellow, red and white. Babouches are soft, **light** and very **comfortable** — a great present."], "talk": ["Do you take off your shoes at the door at home?", "Which colour do you **choose**?"]},
+    {"id": "kiwi", "en": "a kiwi toy", "ru": "игрушка-киви", "c": "New Zealand", "cr": "Новая Зеландия", "p": ["The kiwi is the national bird of New Zealand. It can't fly, and it's active at night. It's the only bird with its nose at the end of its long beak, so it can **find** worms in the ground by smell.", "A kiwi mother lays a giant egg — about 20% of her weight! And here is a fun fact: the kiwi fruit gets its name from this bird, because it's small, brown and furry too. People from New Zealand call themselves “Kiwis” with love."], "talk": ["Which animal is a symbol of Russia?", "Do you like kiwi fruit?"]},
+    {"id": "tea", "en": "Ceylon tea", "ru": "цейлонский чай", "c": "Sri Lanka", "cr": "Шри-Ланка", "p": ["Ceylon is the old name of Sri Lanka. At first the island grows coffee. But in the 1860s a [[disease|болезнь]] attacks the coffee plants, and farmers lose everything. A Scottish man, James Taylor, plants tea instead — and the island changes forever.", "Today Sri Lanka is one of the biggest tea [[exporters|экспортёры]] in the world. Women pick the leaves **by hand**: only two leaves and a bud from the top of the plant. The elephant is a symbol of the country — at a big festival in Kandy, elephants walk in the streets in beautiful **clothes**."], "talk": ["How do you drink tea: with milk, lemon or sugar?", "Who in your family loves tea?"]},
+    {"id": "puffin", "en": "a puffin toy", "ru": "игрушка-тупик (птица)", "c": "Iceland", "cr": "Исландия", "p": ["More than half of the world's Atlantic puffins **live** in Iceland in summer. A puffin spends most of its life at sea and comes to land only to have chicks. It's a great swimmer, and it can carry ten or more small fish in its beak at one time!", "Its orange beak is bright only in summer. There is a lovely tradition on the Westman Islands: in August, young puffins fly to the town lights by mistake. Children **collect** them in boxes and help them fly to the sea. That's why the puffin is a favourite souvenir from Iceland."], "talk": ["Do you help animals?", "Which story in the lesson is your favourite?"]}
+  ];
+  var byId = {}; S.forEach(function (s) { byId[s.id] = s; });
+  var COUNTRIES = S.map(function (s) { return s.c; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
+
+  var WHY = [
+    "The word **souvenir** comes from French. It means “to remember”. So a souvenir is not just a thing — it's a memory you can hold in your hand.",
+    "[[Psychologists|психологи]] say that objects help our brain remember places, smells and feelings. You look at a magnet from Turkey, and you remember the sea, the sun and your **mood** on that day.",
+    "People buy souvenirs for three main reasons: to remember a trip, to give a present, and for good luck. Some souvenirs are useful, some are only beautiful, and some are just funny. Which do you **prefer**?"
+  ];
+  var LISTFRAME = ["I want to buy … for my …", "because she loves… / he likes…", "She has… / He doesn't have…", "It's (light / useful / beautiful / funny).", "It comes from…"];
+
+  var READ = [
+    "It's Elena's last day in Dubai. Her flight is at ten in the evening, but it is <span class=\"gl\" data-ru=\"задерживается\">delayed</span>. So she has two hours before <span class=\"gl\" data-ru=\"посадка\">boarding</span>. She has a good idea: the <b>duty free</b>!",
+    "The duty free at Dubai airport is very big and <span class=\"gl\" data-ru=\"переполненный людьми\">crowded</span>. There are shops with perfume, chocolate, gold and souvenirs. There is camel milk chocolate, there are bottles with coloured sand, and there is a small gold coffee pot — a dallah.",
+    "“How much is this dallah?” Elena asks. “It's ninety dirhams,” says the <span class=\"gl\" data-ru=\"продавец\">shop assistant</span>. It isn't <b>cheap</b>, but it is beautiful. Elena's friend Olga loves coffee, so it's a perfect <span class=\"gl\" data-ru=\"подарок\">present</span>. “Can you <span class=\"gl\" data-ru=\"упаковать\">wrap</span> it, please? It's a present.”",
+    "Elena also buys chocolate for her neighbours and a magnet for her fridge. She pays by card. Her <b>hand luggage</b> is <b>heavy</b> now, but her <b>mood</b> is great. She has presents for everyone!"
+  ];
+  var TF = [
+    { q: "Elena's flight is on time.", a: false, n: "It's delayed." },
+    { q: "Elena has two hours before boarding.", a: true },
+    { q: "There aren't any souvenirs in the duty free.", a: false, n: "There are a lot of souvenirs." },
+    { q: "The dallah is ninety dirhams.", a: true },
+    { q: "The dallah is very cheap.", a: false, n: "It isn't cheap." },
+    { q: "Olga loves tea.", a: false, n: "Olga loves coffee." },
+    { q: "Elena pays in cash.", a: false, n: "She pays by card." },
+    { q: "Elena's mood is great.", a: true }
+  ];
+  var READQ = [
+    ["Why does Elena have two hours?", "Почему у Елены есть два часа?"],
+    ["What is there in the duty free?", "Что есть в дьюти-фри? (There is… / There are…)"],
+    ["What does Elena buy? Who are the presents for?", "Что покупает Елена? Для кого подарки?"],
+    ["What do you want to buy for your friends in Dubai?", "А что вы хотите купить друзьям в Дубае?"]
+  ];
+  var CTX = [
+    { q: "The matryoshka ___ from Russia.", o: ["is", "are", "has"], a: "is" },
+    { q: "The first matryoshka ___ eight dolls inside.", o: ["have", "has", "is"], a: "has" },
+    { q: "The lucky cat ___ one paw up.", o: ["have", "has", "is"], a: "has" },
+    { q: "Clogs ___ wooden shoes.", o: ["is", "are"], a: "are" },
+    { q: "Canada ___ about 70% of the world's maple syrup.", o: ["make", "makes"], a: "makes" },
+    { q: "The Panama hat ___ come from Panama!", o: ["don't", "doesn't", "isn't"], a: "doesn't" },
+    { q: "___ worry dolls very small?", o: ["Is", "Are", "Do"], a: "Are" },
+    { q: "In Switzerland cows ___ bells.", o: ["wear", "wears"], a: "wear" },
+    { q: "Every hour a small bird ___ out and says “cuckoo!”", o: ["come", "comes"], a: "comes" },
+    { q: "Most boomerangs for hunting ___ come back.", o: ["don't", "doesn't", "aren't"], a: "don't" },
+    { q: "___ camel milk chocolate cheap? — No, it isn't.", o: ["Is", "Are", "Does"], a: "Is" },
+    { q: "Canadians ___ maple syrup with pancakes.", o: ["eat", "eats"], a: "eat" },
+    { q: "A kiwi ___ a very long beak.", o: ["have", "has"], a: "has" }
+  ];
+  var DLG = [
+    ["a", "Shop assistant", "Hello! Can I help you?", "Здравствуйте! Чем могу помочь?"],
+    ["b", "Elena", "Hi! I'm just looking, thank you.", "Здравствуйте! Я просто смотрю, спасибо."],
+    ["b", "Elena", "Oh, it's beautiful! How much is this sand bottle?", "Ой, как красиво! Сколько стоит эта бутылочка с песком?"],
+    ["a", "Shop assistant", "It's sixty dirhams. I can write your name on it.", "Шестьдесят дирхамов. Могу написать на ней ваше имя."],
+    ["b", "Elena", "That's a little expensive. Can you give me a discount?", "Немного дорого. Можете сделать скидку?"],
+    ["a", "Shop assistant", "OK, fifty dirhams for you.", "Хорошо, для вас пятьдесят."],
+    ["b", "Elena", "Great, I'll take it. It's a present. Can you wrap it, please?", "Отлично, беру. Это подарок. Упакуете, пожалуйста?"],
+    ["a", "Shop assistant", "Of course. Anything else?", "Конечно. Что-нибудь ещё?"],
+    ["b", "Elena", "Do you have camel milk chocolate?", "У вас есть шоколад на верблюжьем молоке?"],
+    ["a", "Shop assistant", "Yes, there is some over there, next to the dates.", "Да, вон там, рядом с финиками."],
+    ["b", "Elena", "Can I pay by card?", "Можно оплатить картой?"],
+    ["a", "Shop assistant", "Yes, of course. Here you are!", "Да, конечно. Вот, пожалуйста!"]
+  ];
+  var SHOP = [
+    ["How much is it?", "Сколько это стоит?"], ["I'm just looking, thank you.", "Я просто смотрю, спасибо."], ["Is it handmade?", "Это ручная работа?"],
+    ["Do you have a smaller one?", "У вас есть поменьше?"], ["It's too expensive.", "Это слишком дорого."], ["Can you give me a discount?", "Можете сделать скидку?"],
+    ["I'll take it.", "Я это беру."], ["It's a present. Can you wrap it, please?", "Это подарок. Упакуете, пожалуйста?"],
+    ["Can I pay by card / in cash?", "Можно картой / наличными?"], ["Can I have a bag, please?", "Можно пакет?"]
+  ];
+  var FRAME = ["This is my…", "It's from…", "It's (small / big / wooden / glass)…", "It has…", "There is / There are … on it.", "It's a present from… / I buy it in…", "I like it because…"];
+  var WRAP = [
+    ["My favourite souvenir today is … because …", "Мой любимый сувенир сегодня — … потому что …"],
+    ["In Dubai I want to buy … for …", "В Дубае я хочу купить … для …"],
+    ["In my home there is … and there are …", "У меня дома есть … и …"],
+    ["A new word for me today is …", "Новое для меня слово сегодня — …"]
+  ];
+
+  /* ---------- components ---------- */
+  function talkList(id, items) { var ol = $(id); items.forEach(function (x) { var li = el("li"); li.append(x[0]); li.append(el("small", null, x[1])); ol.append(li); }); }
+
+  function choiceList(id, items) {
+    var box = $(id), first = 0, done = 0, score = el("p", "score");
+    items.forEach(function (it, i) {
+      var row = el("div", "q"), parts = it.q.split("___"), text = el("span", "text"), gap = el("span", "gap", "…"), opts = el("div", "opts"), missed = false;
+      text.append(parts[0], gap, parts[1] || "");
+      it.o.forEach(function (o) {
+        var b = el("button", "opt", o); b.type = "button";
+        b.onclick = function () {
+          if (o === it.a) {
+            b.classList.add("ok"); gap.textContent = o;
+            opts.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+            if (!missed) first++; done++;
+            speak(it.q.replace("___", o));
+            if (done === items.length) score.textContent = "Готово! С первого раза: " + first + " из " + items.length + ".";
+          } else { b.classList.add("no"); missed = true; }
+        };
+        opts.append(b);
+      });
+      row.append(el("span", "num", (i + 1) + "."), text, opts); box.append(row);
+    });
+    box.after(score);
+  }
+
+  function revealList(id, items, wrong) {
+    var box = $(id);
+    items.forEach(function (it, i) {
+      var row = el("div", "q"), text = el("span", "text" + (wrong ? " bad" : ""), it.q), b = el("button", "btn", "Ответ"), ans = el("div", "ans hidden");
+      b.type = "button"; ans.append(it.a); if (it.n) ans.append(el("span", "note", it.n));
+      b.onclick = function () { ans.classList.remove("hidden"); b.replaceWith(sayBtn(it.a)); if (wrong) text.style.textDecoration = "line-through"; speak(it.a); };
+      row.append(el("span", "num", (i + 1) + "."), text, b, ans); box.append(row);
+    });
+  }
+
+  function oddList() {
+    var box = $("#odd");
+    ODD.forEach(function (it, i) {
+      var row = el("div", "q"), opts = el("div", "opts"), ans = el("div", "ans hidden");
+      ans.append(el("span", "note", it.why));
+      shuffle(it.w).forEach(function (w) {
+        var b = el("button", "opt", w); b.type = "button";
+        b.onclick = function () {
+          if (w === it.a) { b.classList.add("ok"); ans.classList.remove("hidden"); opts.querySelectorAll("button").forEach(function (x) { x.disabled = true; }); }
+          else b.classList.add("no");
+        };
+        opts.append(b);
+      });
+      row.append(el("span", "num", (i + 1) + "."), opts, ans); box.append(row);
+    });
+  }
+
+  function pronGrid() {
+    var box = $("#pron");
+    PRON.forEach(function (p) { var d = el("div"), t = el("span"); t.append(el("b", null, p[0]), el("small", null, p[1])); d.append(sayBtn(p[0]), t); box.append(d); });
+  }
+
+  function fast() {
+    var box = $("#fast"), deck, i, known, missed;
+    function intro() {
+      box.replaceChildren();
+      box.append(el("p", "big", "Ready?"), el("p", "sub", FAST.length + " слов · без таймера"));
+      var row = el("div", "row"), go = el("button", "btn green", "Начать"); go.type = "button"; go.onclick = start; row.append(go); box.append(row);
+    }
+    function start() { deck = shuffle(FAST); i = 0; known = 0; missed = []; show(); }
+    function show() {
+      if (i >= deck.length) return end();
+      box.replaceChildren();
+      var w = deck[i], en = el("p", "big", "…"), row = el("div", "row");
+      var open = el("button", "btn", "Показать ответ"), yes = el("button", "btn green", "Знаю ✓"), no = el("button", "btn red", "Повторить");
+      [open, yes, no].forEach(function (b) { b.type = "button"; });
+      open.onclick = function () { en.textContent = w[1]; speak(w[1]); };
+      yes.onclick = function () { known++; i++; show(); };
+      no.onclick = function () { missed.push(w); i++; show(); };
+      row.append(open, yes, no);
+      en.style.color = "var(--garden)"; en.style.fontSize = "34px";
+      box.append(el("p", "sub", (i + 1) + " из " + deck.length), el("p", "big", w[0]), en, row);
+    }
+    function end() {
+      box.replaceChildren();
+      box.append(el("p", "big", known + " из " + deck.length), el("p", "sub", known === deck.length ? "Superstar! Все слова знакомы." : "Great job! Эти слова стоит повторить:"));
+      if (missed.length) { var ban = el("div", "ban"); missed.forEach(function (w) { var x = el("span", null, w[1] + " — " + w[0]); x.style.textDecoration = "none"; ban.append(x); }); box.append(ban); }
+      var row = el("div", "row"), again = el("button", "btn green", "Ещё раз"); again.type = "button"; again.onclick = start; row.append(again); box.append(row);
+    }
+    intro();
+  }
+
+  function taboo() {
+    var box = $("#taboo"), deck = shuffle(TABOO), i = 0;
+    function show() {
+      var w = deck[i % deck.length]; box.replaceChildren();
+      var ban = el("div", "ban"); w[1].forEach(function (b) { ban.append(el("span", null, b)); });
+      var ru = el("p", "sub hidden", w[2]), row = el("div", "row");
+      var tr = el("button", "btn", "Перевод"), next = el("button", "btn green", "Следующее слово →"); tr.type = next.type = "button";
+      tr.onclick = function () { ru.classList.remove("hidden"); speak(w[0]); }; next.onclick = function () { i++; show(); };
+      row.append(tr, next);
+      box.append(el("p", "sub", "Карточка " + ((i % deck.length) + 1) + " из " + deck.length), el("p", "big", w[0]), el("p", "sub", "Нельзя говорить:"), ban, ru, row);
+    }
+    show();
+    HELPERS.forEach(function (h) { $("#helpers").append(el("span", null, h)); });
+  }
+
+  function words() {
+    var box = $("#newwords");
+    NEW.forEach(function (w) { var d = el("div"), t = el("span"); t.append(el("b", null, w[0]), el("small", null, w[1])); d.append(sayBtn(w[0]), t); box.append(d); });
+  }
+
+  function gallery(order) {
+    var box = $("#gallery"); box.replaceChildren();
+    order.forEach(function (s) {
+      var card = el("article", "card"), pic = el("div", "pic"), body = el("div", "body");
+      pic.innerHTML = svg(s.id);
+      var name = el("div", "name"), nm = el("span"); nm.append(s.en, el("small", null, s.ru)); name.append(sayBtn(s.en), nm);
+      var ask = el("p", "ask", "Where is it from?"), opts = el("div", "opts"), from = el("p", "from hidden");
+      from.textContent = "It's from " + s.c + " · " + s.cr;
+      var story = el("div", "story hidden");
+      s.p.forEach(function (t) { var row = el("div"), pp = el("p"); row.style.cssText = "display:flex;gap:10px;align-items:flex-start"; pp.innerHTML = md(t); row.append(sayBtn(plain(t)), pp); story.append(row); });
+      var talk = el("div", "talk"); talk.append(el("b", null, "Talk about it"));
+      s.talk.forEach(function (q) { var x = el("div"); x.innerHTML = "• " + md(q); talk.append(x); });
+      story.append(talk);
+      var choices = s.opts ? s.opts.slice() : shuffle([s.c].concat(shuffle(COUNTRIES.filter(function (c) { return c !== s.c; })).slice(0, 2)));
+      choices.forEach(function (c) {
+        var b = el("button", "opt", c); b.type = "button";
+        b.onclick = function () { if (c === s.c) { open(); speak("It's from " + s.c + "."); } else b.classList.add("no"); };
+        opts.append(b);
+      });
+      function open() { opts.querySelectorAll("button").forEach(function (x) { x.disabled = true; if (x.textContent === s.c) x.classList.add("ok"); }); from.classList.remove("hidden"); story.classList.remove("hidden"); }
+      card.openAll = open;
+      body.append(name, ask, opts, from, story); card.append(pic, body); box.append(card);
+    });
+  }
+  document.addEventListener("click", function (e) { if (e.target.classList && e.target.classList.contains("gl")) e.target.classList.toggle("on"); });
+  $("#all-answers").onclick = function () { document.querySelectorAll("#gallery .card").forEach(function (c) { c.openAll(); }); };
+  $("#shuffle").onclick = function () { gallery(shuffle(S)); };
+
+  function why() {
+    var box = $("#why");
+    WHY.forEach(function (t) { var d = el("div", "par"), pp = el("p"); pp.innerHTML = md(t); d.append(sayBtn(plain(t)), pp); box.append(d); });
+    LISTFRAME.forEach(function (f) { $("#listframe").append(el("span", null, f)); });
+  }
+
+  function reading() {
+    var box = $("#reading"); box.append(el("h4", null, "Presents from Dubai"));
+    READ.forEach(function (p) { var d = el("div", "par"), t = el("p"); t.innerHTML = p; d.append(sayBtn(t.textContent), t); box.append(d); });
+    var tf = $("#tf");
+    TF.forEach(function (it, i) {
+      var row = el("div", "q"), opts = el("div", "opts"), ans = el("div", "ans hidden");
+      if (it.n) ans.append(it.n);
+      [["True", true], ["False", false]].forEach(function (o) {
+        var b = el("button", "opt", o[0]); b.type = "button";
+        b.onclick = function () { if (o[1] === it.a) { b.classList.add("ok"); opts.querySelectorAll("button").forEach(function (x) { x.disabled = true; }); if (it.n) { ans.classList.remove("hidden"); speak(it.n); } } else b.classList.add("no"); };
+        opts.append(b);
+      });
+      row.append(el("span", "num", (i + 1) + "."), el("span", "text", it.q), opts, ans); tf.append(row);
+    });
+  }
+
+  function dialogue() {
+    var box = $("#dlg");
+    DLG.forEach(function (l) {
+      var d = el("div", "line " + l[0]), bub = el("div", "bubble"); bub.append(l[2], el("small", null, l[3]));
+      d.append(el("span", "who", l[1]), sayBtn(l[2]), bub); box.append(d);
+    });
+    $("#play-dlg").onclick = function () {
+      if (!window.speechSynthesis) return; speechSynthesis.cancel();
+      var voices = speechSynthesis.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
+      DLG.forEach(function (l) { var u = utter(l[2]); if (voices.length > 1 && l[0] === "a") u.voice = voices.find(function (v) { return v !== voice; }) || voice; speechSynthesis.speak(u); });
+    };
+    var ph = $("#shopphr");
+    SHOP.forEach(function (p) { var d = el("div"), t = el("span"); t.append(p[0], el("small", null, p[1])); d.append(sayBtn(p[0]), t); ph.append(d); });
+    FRAME.forEach(function (f) { $("#frame").append(el("span", null, f)); });
+  }
+
+  /* ---------- go ---------- */
+  talkList("#warm", WARM); pronGrid(); oddList(); revealList("#fix", FIX, true); fast(); taboo();
+  choiceList("#be", BE); choiceList("#have", HAVE); choiceList("#ps", PS); revealList("#tr", TR);
+  words(); why(); gallery(S); reading(); choiceList("#ctx", CTX); dialogue(); talkList("#wrap", WRAP);
+})();
+</script>
+</body>
+</html>

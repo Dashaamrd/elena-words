@@ -28,7 +28,7 @@ h1 em { color: var(--garden); }
 .topbar { position: sticky; top: 0; z-index: 6; background: rgba(251,250,247,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); margin: 0 -18px 8px; padding: 10px 18px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .topbar a { display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; text-decoration: none; color: var(--ink); font-size: 14px; white-space: nowrap; }
 .topbar a b { color: var(--garden); }
-.topbar a small { color: var(--muted); }
+.topbar a small { display: none; }
 .topbar .slow { margin-left: auto; }
 .topbar .btn { padding: 6px 12px; font-size: 14px; }
 section.part { margin: 34px 0 0; scroll-margin-top: 64px; }
@@ -56,7 +56,9 @@ section.part { margin: 34px 0 0; scroll-margin-top: 64px; }
 .list > .q:first-child { border-top: 0; }
 .list.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
 .list.two > .q:nth-child(2) { border-top: 0; }
+.list.two > .q { align-content: flex-start; }
 .list.two .ans { margin-left: 30px; }
+.nt-open .box, .nt-open section.part { scroll-margin-top: 112px; }
 .card .story { display: flex; flex-direction: column; gap: 8px; }
 .card .story p { margin: 0; font-size: 16px; line-height: 1.55; }
 .card .story b { color: var(--garden); }
@@ -184,7 +186,8 @@ footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
     <a href="#p3"><b>3</b> Souvenirs <small>45′</small></a>
     <a href="#p4"><b>4</b> Speaking <small>15′</small></a>
     <a href="#p5"><b>5</b> Wrap-up <small>5′</small></a>
-    <button class="btn slow" id="slow" type="button">Медленнее</button>
+    <button class="btn green slow" id="notes-btn" type="button">✎ Заметки</button>
+    <button class="btn" id="slow" type="button">Медленнее</button>
     <button class="btn" id="reset" type="button" title="Очистить все ответы и начать урок сначала">Сбросить</button>
   </nav>
 
@@ -358,6 +361,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
   <footer>Картинки нарисованы для этого урока. Факты о сувенирах — упрощённые, для учебных целей.</footer>
 </div>
 
+<script src="notes.js"></script>
 <script>
 (function () {
   "use strict";
@@ -374,7 +378,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
   function utter(t) { var u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; if (voice) u.voice = voice; u.rate = slow ? 0.68 : 0.92; return u; }
   function speak(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); speechSynthesis.speak(utter(t)); }
   function sayBtn(t) { var b = el("button", "say", "▶"); b.type = "button"; b.setAttribute("aria-label", "Послушать: " + t); b.onclick = function (e) { e.stopPropagation(); speak(t); }; return b; }
-  $("#reset").onclick = function () { if (confirm("Очистить все ответы и начать урок сначала?")) { location.hash = ""; location.reload(); } };
+  $("#reset").onclick = function () { if (confirm("Очистить нажатые ответы и начать урок сначала? Ваши записи и заметки останутся.")) { location.hash = ""; location.reload(); } };
   $("#slow").onclick = function () { slow = !slow; this.textContent = slow ? "Медленно ✓" : "Медленнее"; this.classList.toggle("green", slow); };
 
   /* ---------- pictures (drawn for this lesson) ---------- */
@@ -721,7 +725,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
   ];
 
   /* ---------- components ---------- */
-  function talkList(id, items) { var ol = $(id); items.forEach(function (x) { var li = el("li"); li.append(x[0]); li.append(el("small", null, x[1])); ol.append(li); }); }
+  function talkList(id, items) { var ol = $(id); items.forEach(function (x, i) { var li = el("li"); li.append(x[0]); li.append(el("small", null, x[1]), Notes.field(id + i, x[0])); ol.append(li); }); }
 
   function choiceList(id, items) {
     var box = $(id), first = 0, done = 0, score = el("p", "score");
@@ -752,7 +756,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
       var row = el("div", "q"), text = el("span", "text" + (wrong ? " bad" : ""), it.q), b = el("button", "btn", "Ответ"), ans = el("div", "ans hidden");
       b.type = "button"; ans.append(it.a); if (it.n) ans.append(el("span", "note", it.n));
       b.onclick = function () { ans.classList.remove("hidden"); b.replaceWith(sayBtn(it.a)); if (wrong) text.style.textDecoration = "line-through"; speak(it.a); };
-      row.append(el("span", "num", (i + 1) + "."), text, b, ans); box.append(row);
+      row.append(el("span", "num", (i + 1) + "."), text, b, Notes.field(id + i, it.q, wrong ? "Записать правильно…" : "Записать перевод…"), ans); box.append(row);
     });
   }
 
@@ -840,7 +844,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
       s.p.forEach(function (t) { var row = el("div"), pp = el("p"); row.style.cssText = "display:flex;gap:10px;align-items:flex-start"; pp.innerHTML = md(t); row.append(sayBtn(plain(t)), pp); story.append(row); });
       var talk = el("div", "talk"); talk.append(el("b", null, "Talk about it"));
       s.talk.forEach(function (q) { var x = el("div"); x.innerHTML = "• " + md(q); talk.append(x); });
-      story.append(talk);
+      story.append(talk, Notes.field("story-" + s.id, "Story: " + s.en, "Ответы и новые слова из истории…"));
       var choices = s.opts ? s.opts.slice() : shuffle([s.c].concat(shuffle(COUNTRIES.filter(function (c) { return c !== s.c; })).slice(0, 2)));
       choices.forEach(function (c) {
         var b = el("button", "opt", c); b.type = "button";
@@ -894,10 +898,14 @@ footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
     FRAME.forEach(function (f) { $("#frame").append(el("span", null, f)); });
   }
 
+  $("#b-list").append(Notes.field("list", "My souvenir list", "Записать список подарков…"));
+  $("#b-home").append(Notes.field("home", "A souvenir from my home", "Записать рассказ…"));
+  $("#b-shop").append(Notes.field("shop", "At the souvenir shop", "Записать свои фразы для сценки…"));
+
   /* ---------- go ---------- */
   talkList("#warm", WARM); pronGrid(); oddList(); revealList("#fix", FIX, true); fast(); taboo();
   choiceList("#be", BE); choiceList("#have", HAVE); choiceList("#ps", PS); revealList("#tr", TR);
-  words(); why(); gallery(S); reading(); choiceList("#ctx", CTX); dialogue(); talkList("#wrap", WRAP);
+  words(); why(); gallery(S); reading(); choiceList("#ctx", CTX); dialogue(); talkList("#readq", READQ); talkList("#wrap", WRAP);
 })();
 </script>
 </body>

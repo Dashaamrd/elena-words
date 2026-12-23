@@ -268,6 +268,7 @@ h1 em { color: var(--garden); }
     <div class="chips" id="lessons" aria-label="Уроки"></div>
     <div class="toggles">
       <button type="button" class="toggle" id="slow" aria-pressed="false">Медленнее</button>
+      <button type="button" class="toggle" id="sound-btn"></button>
       <button type="button" class="toggle" id="quiz" aria-pressed="false">Проверить себя</button>
     </div>
   </div>
@@ -302,6 +303,7 @@ h1 em { color: var(--garden); }
      Item fields: en, ipa, ru, note, ex/exRu, ex2/ex2Ru (examples), a/aIpa/aRu (model answer under a question), more: [{en, ru}] (extra examples).
      In "en", [square brackets] mark the verb to remember (shown underlined, not spoken).
      The lesson with "final": true is the end of a topic (n 5.5 keeps it after lesson 5); its blocks use "tint" instead of "id", and a block with "drill": true shows the verb drill from "drill". -->
+<script src="sound.js"></script>
 <script type="application/json" id="word-data">
 {
   "lessons": [

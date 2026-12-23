@@ -170,7 +170,13 @@ footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
 .stage .q .opts { justify-content: center; margin: 18px 0 14px; }
 .stage .q .fb { display: inline-block; }
 .stage .q .fb.hidden { display: none; }
-@media (max-width: 760px) { .rules { grid-template-columns: 1fr; } }
+section.part, .nt-open section.part { scroll-margin-top: 124px; }
+.three { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; } .three h4 { margin: 12px 0 0; font-family: var(--f-display); font-weight: 400; font-size: 27px; color: var(--garden); }
+.three .q:nth-child(2) { border-top: 0; } .q .ru { color: var(--ink); } .q .opts.long { flex: 1 1 100%; margin-left: 30px; }
+.fb.good { background: var(--garden-soft); color: var(--ink); } .marks { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 0 30px; flex-basis: 100%; } .marks .btn { font-size: 14px; padding: 5px 12px; }
+.marks .btn.on { background: var(--garden); color: #fff; border-color: var(--garden); } .marks .btn.red.on { background: var(--cherry); border-color: var(--cherry); }
+.foot { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 14px; } .foot .score { margin: 0; font-size: 16px; color: var(--ink); }
+@media (max-width: 760px) { .rules, .three { grid-template-columns: 1fr; } .fb, .marks, .ans, .q .opts.long { margin-left: 0; } }
 </style>
 </head>
 <body>
@@ -178,15 +184,16 @@ footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
   <a class="back" href="./">← Word Bank</a>
   <p class="eyebrow">Грамматика · Elena</p>
   <h1>Be, have <em>or do?</em></h1>
-  <p class="lede">По отдельности всё знакомо, а вместе путается. Поэтому здесь темы сразу перемешаны. Сначала быстрая проверка, потом одна схема и правила, потом тест.</p>
+  <p class="lede">По отдельности всё знакомо, а вместе путается. Поэтому здесь темы сразу перемешаны. Проверка, одна схема, правила, потом упражнения, перевод и тест. Все задания сразу на экране.</p>
   <nav class="topbar" aria-label="Разделы">
-    <a href="#s1"><b>1</b> Проверка</a><a href="#s2"><b>2</b> Одна схема</a><a href="#s3"><b>3</b> Правила</a><a href="#s4"><b>4</b> Тест</a>
-    <button class="btn green slow" id="notes-btn" type="button">✎ Заметки</button>
+    <a href="#s1"><b>1</b> Проверка</a><a href="#s2"><b>2</b> Одна схема</a><a href="#s3"><b>3</b> Правила</a><a href="#s4"><b>4</b> Упражнения</a><a href="#s5"><b>5</b> Перевод</a><a href="#s6"><b>6</b> Тест</a>
+    <button class="btn slow" id="sound-btn" data-default="off" type="button"></button>
+    <button class="btn green" id="notes-btn" type="button">✎ Заметки</button>
   </nav>
 
   <section class="part" id="s1">
     <div class="part-head"><span class="part-n">1</span><span class="part-t">Быстрая проверка <small>9 предложений. Елена переводит вслух, потом открываем ответ</small></span></div>
-    <div class="stage" id="check"></div>
+    <div class="box"><div class="list" id="check"></div><div class="foot" id="check-foot"></div></div>
     <p class="how" style="margin-top:12px"><b>Как отмечать.</b> «Ошибка в выборе» — взяла не то: I am have, I am like. «Ошибка в форме» — взяла то, но не так: she live, he have.</p>
   </section>
 
@@ -223,16 +230,31 @@ footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
   </section>
 
   <section class="part" id="s4">
-    <div class="part-head"><span class="part-n">4</span><span class="part-t">Тест: всё вперемешку <small>15 вопросов. В каждом новом тесте вопросы другие, всего четыре разных теста</small></span></div>
-    <div class="stage" id="test"></div>
+    <div class="part-head"><span class="part-n">4</span><span class="part-t">Упражнения <small>Учимся выбирать. Темы сразу перемешаны</small></span></div>
+    <div class="box"><h3>Что хочу сказать?</h3><p class="how">Прочитайте предложение и выберите вопрос. Потом появится перевод.</p><div class="list two" id="sort"></div></div>
+    <div class="box"><h3>Одно слово, три предложения</h3><p class="how">Тема одна, а глагол каждый раз другой.</p><div class="three" id="three"></div></div>
+    <div class="box"><h3>Исправьте ошибку</h3><p class="how">В каждом предложении одна ошибка. Скажите или запишите правильно, потом откройте ответ.</p><div class="list" id="fix"></div></div>
+  </section>
+
+  <section class="part" id="s5">
+    <div class="part-head"><span class="part-n">5</span><span class="part-t">Перевод с русского на английский <small>Сначала выбираем перевод, потом пишем сами</small></span></div>
+    <div class="box"><h3>Выберите правильный перевод</h3><div class="list" id="pick"></div></div>
+    <div class="box"><h3>Переведите сами</h3><p class="how">Перед каждым предложением: какой? что есть? что делает?</p><div class="list" id="write"></div></div>
+  </section>
+
+  <section class="part" id="s6">
+    <div class="part-head"><span class="part-n">6</span><span class="part-t">Тест: всё вперемешку <small>15 вопросов сразу на экране. Всего четыре теста, вопросы в них не повторяются</small></span></div>
+    <div class="box"><h3 id="test-n"></h3><div class="list" id="test"></div><div class="foot" id="test-foot"></div></div>
   </section>
 </div>
+<script src="sound.js"></script>
 <script src="notes.js"></script>
 <script>
 (function () {
   "use strict";
   var BANK = {"be": [["My phone ___ very old.", "is|has|does", "is", "Какой телефон? Old."], ["We ___ at the station.", "are|have|go", "are", "Где мы? At the station."], ["My parents ___ doctors.", "are|have|work", "are", "Кто они? Doctors."], ["I ___ late. Sorry!", "am|have|do", "am", "Какая я? Late."], ["The soup ___ cold.", "is|has|does", "is", "Какой суп? Cold."], ["___ your mother at home?", "Is|Has|Does", "Is", "Где мама? At home. Глагола действия нет, поэтому Is."], ["It ___ sunny today.", "is|has|does", "is", "Какая погода? Sunny."], ["The children ___ not at school today.", "are|have|do", "are", "Где дети? Not at school."], ["Where ___ my glasses?", "are|have|do", "are", "Где? Glasses во множественном числе, поэтому are."], ["My birthday ___ in May.", "is|has|does", "is", "Когда день рождения? Говорим «день рождения есть в мае»."], ["I ___ afraid of dogs.", "am|have|do", "am", "Afraid не глагол, а «какая»: испуганная. Поэтому am."], ["This film ___ very long.", "is|has|does", "is", "Какой фильм? Long."], ["___ these shoes new?", "Are|Have|Do", "Are", "Какие туфли? New."], ["Her husband ___ 60 years old.", "is|has|does", "is", "Возраст в английском отвечает на вопрос «какой?», а не «что есть?»."], ["You ___ right.", "are|have|do", "are", "Right здесь «правый». Какой ты? Right."], ["We ___ not hungry.", "are|have|do", "are", "Какие мы? Hungry — это «голодный», а не «голод»."], ["The bank ___ next to the school.", "is|has|does", "is", "Где банк? Next to the school."], ["How much ___ this dress?", "is|has|does", "is", "Глагола «стоить» в вопросе нет, поэтому is."], ["My neighbours ___ very friendly.", "are|have|do", "are", "Какие соседи? Friendly."], ["___ I late?", "Am|Have|Do", "Am", "Какая я? Late. В вопросе am выходит вперёд."]], "have": [["My aunt ___ a garden.", "is|has|does", "has", "Что есть у тёти? A garden."], ["We ___ a small kitchen.", "are|have|do", "have", "Что у нас есть? A small kitchen."], ["Does your son ___ a bike?", "is|has|have", "have", "Что у него есть? Does уже забрал -s, поэтому have."], ["I don't ___ a map.", "am|has|have", "have", "Чего у меня нет? После don't всегда have."], ["This phone ___ a good camera.", "is|has|does", "has", "Что есть у телефона? A good camera."], ["They ___ three children.", "are|have|do", "have", "Кто у них есть? Three children."], ["My coat ___ two pockets.", "is|has|does", "has", "Что есть у пальто? Two pockets."], ["Do you ___ any brothers?", "are|has|have", "have", "Кто у тебя есть? После do всегда have."], ["She doesn't ___ a passport.", "is|has|have", "have", "Doesn't уже забрал -s, поэтому have."], ["I ___ a headache.", "am|have|do", "have", "Что у меня? Headache — это «головная боль», она у меня есть."], ["The house ___ a blue door.", "is|has|does", "has", "Что есть у дома? A blue door."], ["We ___ a meeting at ten.", "are|have|do", "have", "Что у нас в десять? A meeting."], ["Does the hotel ___ a gym?", "is|has|have", "have", "Что есть в отеле? После does всегда have."], ["My cat ___ green eyes.", "is|has|does", "has", "Что есть у кошки? Green eyes."], ["Olga ___ a new job.", "is|has|does", "has", "Что есть у Ольги? A new job."], ["You ___ a beautiful voice.", "are|have|do", "have", "Что у тебя есть? A beautiful voice."], ["They don't ___ a car.", "are|has|have", "have", "Чего у них нет? После don't всегда have."], ["A week ___ seven days.", "is|has|does", "has", "Что есть в неделе? Seven days."], ["I ___ an idea!", "am|have|do", "have", "Что у меня есть? An idea."], ["Do we ___ time for coffee?", "are|has|have", "have", "Что у нас есть? После do всегда have."]], "do": [["My sister ___ in an office.", "is work|work|works", "works", "Что делает? Sister = she, поэтому works. Is лишний."], ["I ___ up at seven.", "am get|get|gets", "get", "Что делаю? Get. Am рядом с глаголом не нужен."], ["We ___ TV in the evening.", "are watch|watch|watches", "watch", "Что делаем? We, поэтому без -s."], ["He ___ football on Sundays.", "is play|play|plays", "plays", "Что делает? He, поэтому plays."], ["___ you play the piano?", "Are|Do|Does", "Do", "Есть глагол play, поэтому помогает Do."], ["My father ___ drink coffee.", "isn't|don't|doesn't", "doesn't", "Есть глагол drink, father = he, поэтому doesn't."], ["They ___ in a big city.", "are live|live|lives", "live", "Что делают? They, поэтому без -s и без are."], ["___ she speak Spanish?", "Is|Do|Does", "Does", "Есть глагол speak, she, поэтому Does."], ["I ___ know this word.", "'m not|don't|doesn't", "don't", "Есть глагол know, I, поэтому don't."], ["The train ___ at six.", "is arrive|arrive|arrives", "arrives", "Что делает? Train = it, поэтому arrives."], ["Cats ___ a lot.", "are sleep|sleep|sleeps", "sleep", "Что делают? Cats = they, поэтому без -s."], ["My husband ___ very good soup.", "is make|make|makes", "makes", "Что делает? Husband = he, поэтому makes."], ["Where ___ your brother work?", "is|do|does", "does", "Есть глагол work, brother = he, поэтому does."], ["We ___ eat meat.", "aren't|don't|doesn't", "don't", "Есть глагол eat, we, поэтому don't."], ["She ___ her friends every Friday.", "is meet|meet|meets", "meets", "Что делает? She, поэтому meets."], ["What time ___ the film start?", "is|do|does", "does", "Есть глагол start, film = it, поэтому does."], ["I ___ English on Mondays.", "am study|study|studies", "study", "Что делаю? I, поэтому без -s и без am."], ["It ___ a lot in autumn.", "is rain|rain|rains", "rains", "Rain здесь глагол, it, поэтому rains."], ["My friends ___ me on Sundays.", "are visit|visit|visits", "visit", "Что делают? Friends = they, поэтому без -s."], ["___ your parents travel a lot?", "Are|Do|Does", "Do", "Есть глагол travel, parents = they, поэтому Do."]]};
   var CHECK = [["Я устала.", "I'm tired.", "be"], ["У меня есть сестра.", "I have a sister.", "have"], ["Она живёт в Москве.", "She lives in Moscow.", "do"], ["Мой брат — инженер.", "My brother is an engineer.", "be"], ["Мы любим музыку.", "We love music.", "do"], ["У него нет собаки.", "He doesn't have a dog.", "have"], ["Ты замёрзла?", "Are you cold?", "be"], ["Он не курит.", "He doesn't smoke.", "do"], ["У вас есть вопросы?", "Do you have any questions?", "have"], ["Мы готовы.", "We're ready.", "be"], ["Я работаю дома.", "I work from home.", "do"], ["У моей подруги есть попугай.", "My friend has a parrot.", "have"], ["Этот стул неудобный.", "This chair isn't comfortable.", "be"], ["У нас нет молока.", "We don't have any milk.", "have"], ["Магазин закрывается в восемь.", "The shop closes at eight.", "do"], ["У неё есть билет?", "Does she have a ticket?", "have"], ["Где твой зонт?", "Where is your umbrella?", "be"], ["Ты читаешь по вечерам?", "Do you read in the evening?", "do"], ["У них большая семья.", "They have a big family.", "have"], ["Вода тёплая.", "The water is warm.", "be"], ["Мой внук ходит в школу.", "My grandson goes to school.", "do"], ["У меня нет ключа.", "I don't have a key.", "have"], ["Она не ест рыбу.", "She doesn't eat fish.", "do"], ["Я не дома, я на работе.", "I'm not at home, I'm at work.", "be"], ["Вы играете в шахматы?", "Do you play chess?", "do"], ["Они из Италии?", "Are they from Italy?", "be"], ["У твоего друга есть лодка?", "Does your friend have a boat?", "have"]];
+  var SORT = [["Мой сын высокий.", "be", "My son is tall."], ["У сына голубые глаза.", "have", "My son has blue eyes."], ["Сын играет на гитаре.", "do", "My son plays the guitar."], ["Мы в отпуске.", "be", "We're on holiday."], ["Мы каждое лето ездим на море.", "do", "We go to the sea every summer."], ["У нас билеты на поезд.", "have", "We have train tickets."], ["Мне скучно.", "be", "I'm bored."], ["Мне нравится этот город.", "do", "I like this city."], ["У меня температура.", "have", "I have a temperature."], ["Ему сорок лет.", "be", "He is forty."], ["Этот фен не работает.", "do", "This hairdryer doesn't work."], ["В номере есть балкон.", "have", "The room has a balcony."]], THREE = [["coffee", [["This coffee ___ too hot.", "is|has|does", "is", "Какой кофе? Hot."], ["It ___ milk in it.", "is|have|has", "has", "Что в нём есть? Milk."], ["I ___ it every morning.", "am drink|drink|drinks", "drink", "Что делаю? Drink. Am рядом с глаголом не нужен."]]], ["my friend", [["My best friend ___ very kind.", "is|has|does", "is", "Какая подруга? Kind."], ["She ___ two cats.", "is|have|has", "has", "Кто у неё есть? Two cats."], ["She ___ in a bank.", "is work|work|works", "works", "Что делает? She, поэтому works."]]], ["Dubai", [["Dubai ___ in the UAE.", "is|has|does", "is", "Где Дубай? In the UAE."], ["It ___ a very big airport.", "is|have|has", "has", "Что там есть? A big airport."], ["Many tourists ___ there in winter.", "are go|go|goes", "go", "Что делают? Tourists = they, поэтому без -s."]]], ["my flat", [["My flat ___ small but warm.", "is|has|does", "is", "Какая квартира? Small but warm."], ["It ___ two rooms.", "is|have|has", "has", "Что в ней есть? Two rooms."], ["My cat ___ on the balcony.", "is sleep|sleep|sleeps", "sleeps", "Что делает кошка? Cat = it, поэтому sleeps."]]], ["our plane", [["Our plane ___ very modern.", "is|has|does", "is", "Какой самолёт? Modern."], ["It ___ 300 seats.", "is|have|has", "has", "Что в нём есть? 300 seats."], ["It ___ at nine.", "is leave|leave|leaves", "leaves", "Что делает? It, поэтому leaves."]]], ["my neighbour", [["My neighbour ___ a pilot.", "is|has|does", "is", "Кто он? A pilot."], ["He ___ a noisy dog.", "is|have|has", "has", "Кто у него есть? A dog."], ["He ___ with it in the park.", "is walk|walk|walks", "walks", "Что делает? He, поэтому walks."]]]], FIX = [["I am want some water.", "I want some water.", "Want уже глагол, am не нужен."], ["She have a red car.", "She has a red car.", "She, поэтому has."], ["My bag heavy.", "My bag is heavy.", "Глагола нет, поэтому добавляем is."], ["He don't like tea.", "He doesn't like tea.", "He, поэтому doesn't."], ["Do you hungry?", "Are you hungry?", "Hungry не глагол, а «какая»."], ["Does he works here?", "Does he work here?", "Does уже забрал -s."], ["I have 45 years old.", "I am 45 years old.", "Возраст — это «какой», поэтому to be."], ["We are have a problem.", "We have a problem.", "Have уже глагол, are не нужен."], ["Is she like music?", "Does she like music?", "Like — глагол, поэтому помогает does."], ["They isn't ready.", "They aren't ready.", "They, поэтому aren't."]], PICK = [["Мой муж на работе.", "My husband at work.|My husband is at work.|My husband has at work.", "My husband is at work.", "Где муж? Глагола нет, поэтому is."], ["У него борода.", "He has a beard.|He is a beard.|He have a beard.", "He has a beard.", "Что у него есть? He, поэтому has."], ["Она водит машину.", "She is drive a car.|She drive a car.|She drives a car.", "She drives a car.", "Что делает? She, поэтому drives."], ["Вы из Казани?", "Do you from Kazan?|Are you from Kazan?|Have you from Kazan?", "Are you from Kazan?", "Откуда — это to be. Глагола действия нет."], ["У тебя есть зонт?", "Do you have an umbrella?|Are you have an umbrella?|Does you have an umbrella?", "Do you have an umbrella?", "Have — обычный глагол, вопрос с do."], ["Он говорит по-английски?", "Is he speak English?|Does he speaks English?|Does he speak English?", "Does he speak English?", "Есть глагол speak. Does забрал -s."], ["Мы не устали.", "We don't tired.|We aren't tired.|We haven't tired.", "We aren't tired.", "Какие мы? Tired — не глагол, поэтому aren't."], ["У меня нет времени.", "I don't have time.|I'm not have time.|I doesn't have time.", "I don't have time.", "Чего нет? Have — обычный глагол, поэтому don't."], ["Они здесь не живут.", "They aren't live here.|They doesn't live here.|They don't live here.", "They don't live here.", "Есть глагол live, they, поэтому don't."], ["Сколько стоит билет?", "How much the ticket?|How much is the ticket?|How much does the ticket?", "How much is the ticket?", "Глагола нет, поэтому is. Можно и How much does the ticket cost?"], ["В городе есть метро.", "The city has a metro.|The city is a metro.|The city have a metro.", "The city has a metro.", "Что есть в городе? City = it, поэтому has."], ["Моя дочь учится в университете.", "My daughter is study at university.|My daughter study at university.|My daughter studies at university.", "My daughter studies at university.", "Что делает? She, поэтому studies."]], WRITE = [["Я бухгалтер.", "I'm an accountant.", "Кто я? To be. Не забудьте an."], ["У моего брата мотоцикл.", "My brother has a motorbike.", "Что есть? Brother = he, поэтому has."], ["Я пью кофе без сахара.", "I drink coffee without sugar.", "Что делаю? Drink, без am."], ["Твой чай горячий?", "Is your tea hot?", "Какой чай? Is выходит вперёд."], ["Он не смотрит новости.", "He doesn't watch the news.", "Есть глагол watch, he, поэтому doesn't."], ["У нас нет кофе.", "We don't have any coffee.", "Have — обычный глагол, поэтому don't."], ["Мы сейчас в аэропорту.", "We're at the airport now.", "Где мы? To be."], ["Ты готовишь каждый день?", "Do you cook every day?", "Есть глагол cook, поэтому Do."], ["У неё есть опыт?", "Does she have experience?", "Does забрал -s, поэтому have."], ["Мой сосед работает ночью.", "My neighbour works at night.", "Что делает? He, поэтому works."], ["У вас есть сорок первый размер?", "Do you have size 41?", "Что есть? Вопрос с do."], ["Мои очки не здесь.", "My glasses aren't here.", "Где очки? Glasses во множественном числе, поэтому aren't."]];
   var NAME = { be: "am / is / are", have: "have / has", do: "обычный глагол" };
   var $ = function (s) { return document.querySelector(s); };
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
@@ -243,34 +265,65 @@ footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
   function load(k, d) { if (mem[k] === undefined) { try { mem[k] = JSON.parse(localStorage.getItem("elena-grammar:" + k)); } catch (e) {} if (mem[k] == null) mem[k] = d; } return mem[k]; }
   function keep(k, v) { mem[k] = v; try { localStorage.setItem("elena-grammar:" + k, JSON.stringify(v)); } catch (e) {} }
 
-  /* ---- quick check: three sets of nine, one after another ---- */
+  function sayBtn(t) { var b = btn("say", "▶", function () { speak(t); }); b.setAttribute("aria-label", "Послушать: " + t); return b; }
+  function row(i) { var r = el("div", "q"); r.append(el("span", "num", (i + 1) + ".")); return r; }
+
+  /* one choice question. once = test mode (one attempt); otherwise a wrong answer can be tried again */
+  function choice(i, text, opts, right, good, bad, say, once, done, long) {
+    var r = row(i), o = el("div", "opts" + (long ? " long" : "")), fb = el("div", "fb hidden"), missed = false; fb.setAttribute("role", "status");
+    opts.forEach(function (x) {
+      o.append(btn("opt", x, function () {
+        var ok = x === right, b = this; if (!ok) { b.classList.add("no"); missed = true; b.disabled = true; }
+        if (ok || once) {
+          o.querySelectorAll("button").forEach(function (y) { y.disabled = true; if (y.textContent === right) y.classList.add("ok"); });
+          if (text.gap) text.gap.textContent = right;
+          fb.className = "fb " + (ok ? "good" : "bad"); fb.textContent = (ok ? "" : "Правильно: " + right + (/[.?!]$/.test(right) ? " " : ". ")) + good;
+          o.append(sayBtn(say)); speak(say); done(!missed);
+        } else { fb.className = "fb bad"; fb.textContent = bad; }
+      }));
+    });
+    r.append(text.node, o, fb); return r;
+  }
+  function gapText(q) { var p = q.split("___"), t = el("span", "text"), g = el("span", "gap", "…"); t.append(p[0], g, p[1]); return { node: t, gap: g }; }
+  function plain(t) { return { node: el("span", "text", t) }; }
+  function counter(box, total) { var n = 0, ok = 0, s = el("p", "score"); box.after(s); return function (first) { n++; if (first) ok++; if (n === total) s.textContent = "Готово! С первого раза: " + ok + " из " + total + "."; }; }
+  var ASK = "Спросите себя: какой, что есть или что делает?";
+  var KIND = { be: "какой? где?", have: "что есть?", do: "что делает?" };
+
+  function exercises() {
+    var c = counter($("#sort"), SORT.length);
+    SORT.forEach(function (x, i) { $("#sort").append(choice(i, plain(x[0]), [KIND.be, KIND.have, KIND.do], KIND[x[1]], x[2], "Подумайте, о чём предложение: описание, «есть» или действие?", x[2], false, c, true)); });
+    var c3 = counter($("#three"), THREE.length * 3);
+    THREE.forEach(function (g) { var d = el("div"); d.append(el("h4", null, g[0])); g[1].forEach(function (x, i) { d.append(choice(i, gapText(x[0]), shuffle(x[1].split("|")), x[2], x[3], ASK, whole(x), false, c3)); }); $("#three").append(d); });
+    reveal("#fix", FIX, true); reveal("#write", WRITE, false);
+    var cp = counter($("#pick"), PICK.length);
+    PICK.forEach(function (x, i) { $("#pick").append(choice(i, plain(x[0]), shuffle(x[1].split("|")), x[2], x[3], ASK, x[2], false, cp, true)); });
+  }
+  function reveal(id, items, wrong) {
+    items.forEach(function (x, i) {
+      var r = row(i), t = el("span", "text" + (wrong ? " bad" : ""), x[0]), a = el("div", "ans hidden"); a.append(x[1], el("span", "note", x[2]));
+      r.append(t, btn("btn", "Ответ", function () { a.classList.remove("hidden"); if (wrong) t.style.textDecoration = "line-through"; this.replaceWith(sayBtn(x[1])); speak(x[1]); }), Notes.field(id + i, x[0], wrong ? "Записать правильно…" : "Записать перевод…"), a);
+      $(id).append(r);
+    });
+  }
+
+  /* ---- quick check: three sets of nine ---- */
   function check() {
-    var box = $("#check");
-    function intro() { var s = load("set", 0) % 3; box.replaceChildren(el("p", "big", "Набор " + (s + 1) + " из 3"), el("p", "sub", "Без подготовки: русское предложение, перевод вслух, ответ.")); var r = el("div", "row"); r.append(btn("btn green", "Начать", function () { run(s); })); box.append(r); }
-    function run(s) {
-      var deck = CHECK.slice(s * 9, s * 9 + 9), i = 0, choice = [], form = [];
-      function show() {
-        if (i === 9) return end();
-        var x = deck[i], row = el("div", "row"); box.replaceChildren(el("p", "sub", (i + 1) + " из 9"), el("p", "big", x[0]), row);
-        var open = btn("btn", "Показать ответ", function () {
-          var en = el("p", "en", x[1]); row.before(en); speak(x[1]);
-          function go(list) { return function () { if (list) list.push(x); i++; show(); }; }
-          row.replaceChildren(btn("btn green", "Верно", go()), btn("btn red", "Ошибка в выборе", go(choice)), btn("btn", "Ошибка в форме", go(form))); row.firstChild.focus();
-        });
-        row.append(open); open.focus();
-      }
-      function end() {
-        keep("set", s + 1); var ok = 9 - choice.length - form.length, f = form.map(function (x) { return NAME[x[2]]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
-        box.replaceChildren(el("p", "big", ok + " из 9"));
-        if (choice.length) box.append(el("p", null, "Ошибок в выборе: " + choice.length + ". Помогут схема и тест вперемешку."));
-        if (form.length) box.append(el("p", null, "Ошибок в форме: " + form.length + ". Повторите в правилах: " + f.join(", ") + "."));
-        if (ok === 9) box.append(el("p", null, "Всё верно! Можно сразу переходить к тесту."));
-        choice.concat(form).forEach(function (x) { box.append(el("p", "sub", x[0] + " → " + x[1])); });
-        var r = el("div", "row"); r.append(btn("btn green", "Следующий набор", function () { run((s + 1) % 3); })); box.append(r);
-      }
-      show();
+    var s = load("set", 0) % 3, box = $("#check"), foot = $("#check-foot"), score = el("p", "score"), res = {};
+    function sum() {
+      var v = Object.keys(res).map(function (k) { return res[k]; }), f = v.filter(function (x) { return x[0] === 2; }).map(function (x) { return NAME[x[1]]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+      function n(k) { return v.filter(function (x) { return x[0] === k; }).length; }
+      score.textContent = v.length ? "Верно: " + n(0) + " · в выборе: " + n(1) + " · в форме: " + n(2) + (f.length ? " (повторить: " + f.join(", ") + ")" : "") : "Набор " + (s + 1) + " из 3";
     }
-    intro();
+    box.replaceChildren();
+    CHECK.slice(s * 9, s * 9 + 9).forEach(function (x, i) {
+      var r = row(i);
+      r.append(el("span", "text", x[0]), btn("btn", "Ответ", function () {
+        var m = el("div", "marks"); this.replaceWith(sayBtn(x[1])); r.append(el("div", "ans", x[1]), m); speak(x[1]);
+        [["btn", "Верно"], ["btn red", "Ошибка в выборе"], ["btn red", "Ошибка в форме"]].forEach(function (k, j) { m.append(btn(k[0], k[1], function () { res[i] = [j, x[2]]; m.querySelectorAll("button").forEach(function (b) { b.classList.remove("on"); }); this.classList.add("on"); sum(); })); });
+      })); box.append(r);
+    });
+    foot.replaceChildren(score, btn("btn green", "Другой набор", function () { keep("set", s + 1); check(); $("#s1").scrollIntoView(); })); sum();
   }
 
   /* ---- test: 5 of each kind, unseen questions only, never three of a kind in a row ---- */
@@ -284,39 +337,24 @@ footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
     return out;
   }
   function whole(x) { return x[0].replace(/ ?___/, function (m) { return (x[2][0] !== "'" && m[0] === " " ? " " : "") + x[2]; }); }
-  function round() { return Math.floor(load("seen", []).length / 15) % 4 + 1; }
-  function test() {
-    var box = $("#test");
-    function start() {
-      var deck = deal(), i = 0, s = { be: 0, have: 0, do: 0 }, wrong = [];
-      function show() {
-        if (i === deck.length) return end();
-        var x = deck[i], p = x[0].split("___"), q = el("div", "q"), text = el("span", "text"), gap = el("span", "gap", "…"), opts = el("div", "opts"), fb = el("div", "fb hidden");
-        fb.setAttribute("role", "status"); text.append(p[0], gap, p[1]);
-        x[1].split("|").forEach(function (o) {
-          opts.append(btn("opt", o, function () {
-            var ok = o === x[2]; opts.querySelectorAll("button").forEach(function (b) { b.disabled = true; if (b.textContent === x[2]) b.classList.add("ok"); else if (b.textContent === o) b.classList.add("no"); });
-            gap.textContent = x[2]; speak(whole(x)); if (ok) s[x[4]]++; else wrong.push(x);
-            fb.className = "fb k-" + x[4]; fb.textContent = (ok ? "Верно. " : "Правильно: " + x[2] + ". ") + x[3];
-            i++;
-            var r = el("div", "row"); r.append(btn("btn green", i === deck.length ? "Результат" : "Дальше →", show)); box.append(r); r.firstChild.focus();
-          }));
-        });
-        q.append(text, opts, fb); box.replaceChildren(el("p", "sub", (i + 1) + " из " + deck.length), q);
-      }
-      function end() {
-        var sum = s.be + s.have + s.do, res = el("div", "res");
-        Object.keys(s).forEach(function (k) { var d = el("div", "k-" + k); d.append(el("b", null, s[k] + " из 5"), NAME[k]); res.append(d); });
-        box.replaceChildren(el("p", "big", sum + " из 15"), res);
-        if (wrong.length) { box.append(el("p", "sub", "Прочитайте вслух, как правильно:")); wrong.forEach(function (x) { box.append(el("p", null, whole(x))); }); }
-        var r = el("div", "row"), n = load("seen", []).length; r.append(btn("btn green", n >= 60 ? "Начать сначала" : "Новый тест, другие вопросы", start)); box.append(r);
-        if (n >= 60) box.append(el("p", "sub", "Все 60 вопросов пройдены. Дальше они пойдут по второму кругу."));
-      }
-      show();
-    }
-    var r = el("div", "row"); r.append(btn("btn green", "Начать тест", start)); box.append(el("p", "big", "Тест " + round() + " из 4"), el("p", "sub", "Перед ответом спросите себя: какой, что есть или что делает?"), r);
+  function test(fresh) {
+    var deck = fresh ? null : load("deck", null);
+    if (!deck) { deck = deal(); keep("deck", deck); }
+    var box = $("#test"), foot = $("#test-foot"), n = 0, s = { be: 0, have: 0, do: 0 }, seen = load("seen", []).length;
+    var next = btn("btn green", seen >= 60 ? "Начать сначала" : "Новый тест, другие вопросы", function () { test(true); $("#s6").scrollIntoView(); });
+    $("#test-n").textContent = "Тест " + Math.max(1, Math.round(seen / 15)) + " из 4";
+    foot.replaceChildren(el("p", "score", "Отвечено: 0 из 15"), next);
+    box.replaceChildren(); var old = box.parentNode.querySelector(".res"); if (old) old.remove();
+    deck.forEach(function (x, i) {
+      box.append(choice(i, gapText(x[0]), shuffle(x[1].split("|")), x[2], x[3], "", whole(x), true, function (ok) {
+        n++; if (ok) s[x[4]]++; foot.firstChild.textContent = "Отвечено: " + n + " из 15";
+        if (n < 15) return;
+        foot.firstChild.textContent = "Результат: " + (s.be + s.have + s.do) + " из 15";
+        var res = el("div", "res"); Object.keys(s).forEach(function (k) { var d = el("div", "k-" + k); d.append(el("b", null, s[k] + " из 5"), NAME[k]); res.append(d); }); foot.before(res);
+      }));
+    });
   }
-  check(); test();
+  check(); exercises(); test();
 })();
 </script>
 </body>

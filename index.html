@@ -77,6 +77,7 @@ h1 em { color: var(--garden); }
 .chips, .toggles { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip, .toggle { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-size: 14px; font-weight: 500; white-space: nowrap; }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+a.chip { display: inline-flex; align-items: center; color: inherit; text-decoration: none; background: var(--sand); border-color: var(--sand); }
 .chips.sub { flex-basis: 100%; padding: 10px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
 .chips.sub .chip { height: 34px; font-size: 13px; }
 #lessons .toggle { height: 36px; }
@@ -254,7 +255,6 @@ h1 em { color: var(--garden); }
       <a class="hw" id="to-final" href="#final">Финал темы «Аэропорт»: все выражения →</a>
       <a class="hw hw-soft" href="https://dashaamrd.github.io/elena-words/training.html">Домашка: игры по теме →</a>
       <a class="hw hw-soft" href="souvenirs.html">Lesson: Souvenirs →</a>
-      <a class="hw hw-soft" href="grammar.html">Grammar: be, have or do? →</a>
     </div>
   </div>
 </header>
@@ -307,6 +307,98 @@ h1 em { color: var(--garden); }
 <script type="application/json" id="word-data">
 {
   "lessons": [
+    {
+      "n": 7,
+      "title": "В городе: от улицы до отеля",
+      "short": "В городе",
+      "titleEn": "In the city: on the way to the hotel",
+      "topic": "city",
+      "blocks": [
+        { "id": "words", "en": "Word bank", "ru": "Главный словарь: места в городе", "unit": "words", "sort": "alpha", "groups": [
+          { "items": [
+            {"en": "street", "ipa": "/striːt/", "ru": "улица", "note": "На улице (адрес): on the street.", "ex": "Our hotel is on this street.", "exRu": "Наш отель на этой улице."},
+            {"en": "square", "ipa": "/skweə/", "ru": "площадь", "ex": "The square is very old.", "exRu": "Площадь очень старая."},
+            {"en": "bridge", "ipa": "/brɪdʒ/", "ru": "мост", "ex": "There is a café near the bridge.", "exRu": "Рядом с мостом есть кафе."},
+            {"en": "corner", "ipa": "/ˈkɔːnə/", "ru": "угол", "ex": "The bank is on the corner.", "exRu": "Банк на углу."},
+            {"en": "crossroads", "ipa": "/ˈkrɒsrəʊdz/", "ru": "перекрёсток", "note": "Всегда с -s, даже если перекрёсток один.", "ex": "Turn right at the crossroads.", "exRu": "На перекрёстке поверните направо."},
+            {"en": "traffic lights", "ipa": "/ˈtræfɪk laɪts/", "ru": "светофор", "ex": "Stop at the traffic lights.", "exRu": "Остановитесь на светофоре."},
+            {"en": "pedestrian crossing", "ipa": "/pəˌdestriən ˈkrɒsɪŋ/", "ru": "пешеходный переход", "ex": "The pedestrian crossing is over there.", "exRu": "Пешеходный переход вон там."},
+            {"en": "pavement", "ipa": "/ˈpeɪvmənt/", "ru": "тротуар", "note": "В США говорят sidewalk.", "ex": "The pavement is narrow.", "exRu": "Тротуар узкий."},
+            {"en": "bus stop", "ipa": "/ˈbʌs stɒp/", "ru": "автобусная остановка", "ex": "The bus stop is opposite the park.", "exRu": "Остановка напротив парка."},
+            {"en": "metro station", "ipa": "/ˈmetrəʊ ˌsteɪʃn/", "ru": "станция метро", "ex": "Is there a metro station near here?", "exRu": "Здесь рядом есть станция метро?"},
+            {"en": "city centre", "ipa": "/ˌsɪti ˈsentə/", "ru": "центр города", "ex": "The hotel is in the city centre.", "exRu": "Отель в центре города."},
+            {"en": "old town", "ipa": "/ˌəʊld ˈtaʊn/", "ru": "старый город", "ex": "The old town has narrow streets.", "exRu": "В старом городе узкие улицы."},
+            {"en": "market", "ipa": "/ˈmɑːkɪt/", "ru": "рынок", "ex": "The market opens at eight.", "exRu": "Рынок открывается в восемь."},
+            {"en": "shopping mall", "ipa": "/ˈʃɒpɪŋ mɔːl/", "ru": "торговый центр", "ex": "This shopping mall has 1,200 shops.", "exRu": "В этом торговом центре 1200 магазинов."},
+            {"en": "pharmacy", "ipa": "/ˈfɑːməsi/", "ru": "аптека", "note": "Ph читается как f. В Британии ещё говорят chemist's.", "ex": "The pharmacy is next to the bank.", "exRu": "Аптека рядом с банком."},
+            {"en": "cash machine", "ipa": "/ˈkæʃ məˌʃiːn/", "ru": "банкомат", "note": "В США и на вывесках: ATM.", "ex": "Where is the nearest cash machine?", "exRu": "Где ближайший банкомат?"},
+            {"en": "park", "ipa": "/pɑːk/", "ru": "парк", "ex": "We walk in the park every evening.", "exRu": "Мы каждый вечер гуляем в парке."},
+            {"en": "fountain", "ipa": "/ˈfaʊntən/", "ru": "фонтан", "ex": "The fountain is in front of the mall.", "exRu": "Фонтан перед торговым центром."},
+            {"en": "skyscraper", "ipa": "/ˈskaɪˌskreɪpə/", "ru": "небоскрёб", "ex": "Dubai has a lot of skyscrapers.", "exRu": "В Дубае много небоскрёбов."},
+            {"en": "mosque", "ipa": "/mɒsk/", "ru": "мечеть", "ex": "The mosque is open to tourists.", "exRu": "Мечеть открыта для туристов."},
+            {"en": "beach", "ipa": "/biːtʃ/", "ru": "пляж", "ex": "The beach is five minutes from the hotel.", "exRu": "Пляж в пяти минутах от отеля."},
+            {"en": "sights", "ipa": "/saɪts/", "ru": "достопримечательности", "ex": "I want to see all the sights.", "exRu": "Я хочу увидеть все достопримечательности."},
+            {"en": "map", "ipa": "/mæp/", "ru": "карта", "ex": "Can you show me on the map?", "exRu": "Можете показать на карте?"}
+          ] }
+        ] },
+        { "id": "everyday", "en": "Everyday English", "ru": "Где находится и какой: слова по алфавиту", "unit": "words", "sort": "alpha", "groups": [
+          { "items": [
+            {"en": "near", "ipa": "/nɪə/", "ru": "рядом, недалеко от", "ex": "The café is near the station.", "exRu": "Кафе недалеко от станции."},
+            {"en": "next to", "ipa": "/ˈnekst tə/", "ru": "рядом с, вплотную", "ex": "The hotel is next to the mall.", "exRu": "Отель рядом с торговым центром."},
+            {"en": "opposite", "ipa": "/ˈɒpəzɪt/", "ru": "напротив", "note": "Без to: opposite the hotel.", "ex": "The bank is opposite the hotel.", "exRu": "Банк напротив отеля."},
+            {"en": "between", "ipa": "/bɪˈtwiːn/", "ru": "между", "ex": "The pharmacy is between the bank and the café.", "exRu": "Аптека между банком и кафе."},
+            {"en": "in front of", "ipa": "/ɪn ˈfrʌnt əv/", "ru": "перед", "ex": "A taxi is in front of the hotel.", "exRu": "Такси стоит перед отелем."},
+            {"en": "behind", "ipa": "/bɪˈhaɪnd/", "ru": "за, позади", "ex": "The park is behind the mosque.", "exRu": "Парк за мечетью."},
+            {"en": "on the left", "ipa": "/ɒn ðə ˈleft/", "ru": "слева", "ex": "The entrance is on the left.", "exRu": "Вход слева."},
+            {"en": "on the right", "ipa": "/ɒn ðə ˈraɪt/", "ru": "справа", "ex": "Our street is on the right.", "exRu": "Наша улица справа."},
+            {"en": "far", "ipa": "/fɑː/", "ru": "далеко", "ex": "Is it far from here?", "exRu": "Это далеко отсюда?"},
+            {"en": "nearest", "ipa": "/ˈnɪərɪst/", "ru": "ближайший", "ex": "The nearest metro station is two minutes away.", "exRu": "Ближайшее метро в двух минутах."},
+            {"en": "noisy", "ipa": "/ˈnɔɪzi/", "ru": "шумный", "ex": "The city centre is noisy.", "exRu": "В центре города шумно."},
+            {"en": "clean", "ipa": "/kliːn/", "ru": "чистый", "ex": "The streets here are very clean.", "exRu": "Улицы здесь очень чистые."},
+            {"en": "narrow", "ipa": "/ˈnærəʊ/", "ru": "узкий", "ex": "This street is too narrow for a bus.", "exRu": "Эта улица слишком узкая для автобуса."},
+            {"en": "wide", "ipa": "/waɪd/", "ru": "широкий", "ex": "The roads in Dubai are wide.", "exRu": "Дороги в Дубае широкие."},
+            {"en": "modern", "ipa": "/ˈmɒdn/", "ru": "современный", "ex": "This part of the city is modern.", "exRu": "Эта часть города современная."},
+            {"en": "on foot", "ipa": "/ɒn ˈfʊt/", "ru": "пешком", "note": "Но by bus, by metro, by taxi.", "ex": "We go there on foot.", "exRu": "Мы ходим туда пешком."},
+            {"en": "get lost", "ipa": "/ɡet ˈlɒst/", "ru": "заблудиться", "ex": "I often get lost in a new city.", "exRu": "Я часто теряюсь в новом городе."},
+            {"en": "local", "ipa": "/ˈləʊkl/", "ru": "местный", "ex": "I like local food.", "exRu": "Я люблю местную еду."},
+            {"en": "fare", "ipa": "/feə/", "ru": "плата за проезд", "ex": "How much is the fare?", "exRu": "Сколько стоит проезд?"}
+          ] }
+        ] },
+        { "id": "phrases", "en": "Phrases", "ru": "Спросить дорогу · понять ответ · дойти до отеля", "unit": "phrases", "groups": [
+          { "label": "Спросите дорогу", "tip": "Начинайте с **Excuse me**: так вежливо обращаются к незнакомому человеку.", "phrase": true, "items": [
+            {"en": "Excuse me, how do I get to the metro?", "ipa": "/ɪkˈskjuːz mi haʊ də aɪ ˈɡet tə ðə ˈmetrəʊ/", "ru": "Извините, как пройти к метро?"},
+            {"en": "Is there a pharmacy near here?", "ipa": "/ɪz ðeər ə ˈfɑːməsi nɪə hɪə/", "ru": "Здесь рядом есть аптека?", "note": "Is there…? спрашиваем, есть ли это место вообще. Where is…? — где оно."},
+            {"en": "Where is the nearest bus stop?", "ipa": "/weər ɪz ðə ˈnɪərɪst ˈbʌs stɒp/", "ru": "Где ближайшая автобусная остановка?"},
+            {"en": "Is it far from here?", "ipa": "/ɪz ɪt ˈfɑː frəm hɪə/", "ru": "Это далеко отсюда?"},
+            {"en": "Can I walk there?", "ipa": "/kən aɪ ˈwɔːk ðeə/", "ru": "Туда можно дойти пешком?"},
+            {"en": "Does this bus go to the city centre?", "ipa": "/dəz ðɪs ˈbʌs ɡəʊ tə ðə ˌsɪti ˈsentə/", "ru": "Этот автобус идёт в центр?"},
+            {"en": "Can you show me on the map?", "ipa": "/kən ju ˈʃəʊ mi ɒn ðə ˈmæp/", "ru": "Можете показать на карте?"},
+            {"en": "I'm lost. Can you help me?", "ipa": "/aɪm ˈlɒst … kən ju ˈhelp mi/", "ru": "Я заблудилась. Можете помочь?"}
+          ] },
+          { "label": "Вам ответят", "phrase": true, "items": [
+            {"en": "It's a five-minute walk.", "ipa": "/ɪts ə ˌfaɪv mɪnɪt ˈwɔːk/", "ru": "Это пять минут пешком."},
+            {"en": "It's just around the corner.", "ipa": "/ɪts dʒʌst əˌraʊnd ðə ˈkɔːnə/", "ru": "Это прямо за углом."},
+            {"en": "Go straight on and turn left.", "ipa": "/ɡəʊ ˌstreɪt ˈɒn ən tɜːn ˈleft/", "ru": "Идите прямо и поверните налево."},
+            {"en": "You can't miss it.", "ipa": "/ju ˌkɑːnt ˈmɪs ɪt/", "ru": "Вы точно его увидите.", "note": "Дословно «вы не можете это пропустить». Так говорят, когда место легко найти."},
+            {"en": "It's better to take a taxi.", "ipa": "/ɪts ˌbetə tə teɪk ə ˈtæksi/", "ru": "Лучше взять такси."},
+            {"en": "Sorry, I'm not from here.", "ipa": "/ˈsɒri aɪm nɒt frəm ˈhɪə/", "ru": "Извините, я не местный."}
+          ] },
+          { "label": "По порядку: идём к отелю", "items": [
+            {"en": "get off at the next stop", "ipa": "/ɡet ɒf ət ðə ˌnekst ˈstɒp/", "ru": "выйти на следующей остановке", "ex": "We get off at the next stop.", "exRu": "Мы выходим на следующей остановке."},
+            {"en": "go straight on", "ipa": "/ɡəʊ ˌstreɪt ˈɒn/", "ru": "идти прямо", "ex": "Go straight on for two minutes.", "exRu": "Идите прямо две минуты."},
+            {"en": "turn left", "ipa": "/tɜːn ˈleft/", "ru": "повернуть налево", "ex": "Turn left at the bank.", "exRu": "У банка поверните налево."},
+            {"en": "turn right", "ipa": "/tɜːn ˈraɪt/", "ru": "повернуть направо", "ex": "Turn right after the bridge.", "exRu": "После моста поверните направо."},
+            {"en": "cross the road", "ipa": "/krɒs ðə ˈrəʊd/", "ru": "перейти дорогу", "ex": "Cross the road at the traffic lights.", "exRu": "Перейдите дорогу на светофоре."},
+            {"en": "go past the park", "ipa": "/ɡəʊ ˌpɑːst ðə ˈpɑːk/", "ru": "пройти мимо парка", "ex": "Go past the park and turn left.", "exRu": "Пройдите мимо парка и поверните налево."},
+            {"en": "take the second street on the right", "ipa": "/teɪk ðə ˌsekənd ˈstriːt ɒn ðə raɪt/", "ru": "повернуть на вторую улицу справа", "ex": "Take the second street on the right.", "exRu": "Поверните на вторую улицу справа."},
+            {"en": "see the hotel sign", "ipa": "/siː ðə həʊˈtel saɪn/", "ru": "увидеть вывеску отеля", "ex": "I can see the hotel sign.", "exRu": "Я вижу вывеску отеля."},
+            {"en": "stop at the main entrance", "ipa": "/stɒp ət ðə ˌmeɪn ˈentrəns/", "ru": "остановиться у главного входа", "ex": "The taxi stops at the main entrance.", "exRu": "Такси останавливается у главного входа."},
+            {"en": "walk into the lobby", "ipa": "/wɔːk ˌɪntə ðə ˈlɒbi/", "ru": "войти в холл отеля", "ex": "We walk into the lobby.", "exRu": "Мы входим в холл отеля."},
+            {"en": "go to reception", "ipa": "/ɡəʊ tə rɪˈsepʃn/", "ru": "подойти на стойку регистрации отеля", "note": "Без the: at reception, go to reception.", "ex": "I go to reception with my passport.", "exRu": "Я иду на ресепшен с паспортом."}
+          ] }
+        ] }
+      ]
+    },
     {
       "n": 6,
       "date": "2026-12-22",
@@ -1557,7 +1649,7 @@ h1 em { color: var(--garden); }
     document.querySelectorAll("#list .block[data-sec]").forEach(function (s) { observer.observe(s); });
   }
 
-  var TOPICS = [["intro", "Картины · уроки 1–2"], ["airport", "Аэропорт · уроки 3–5 и финал"], ["souvenirs", "Сувениры · урок 6"]];
+  var TOPICS = [["intro", "Картины · уроки 1–2"], ["airport", "Аэропорт · уроки 3–5 и финал"], ["souvenirs", "Сувениры · урок 6"], ["city", "В городе · урок 7"]];
   var chipsOpen = null; /* which panel of single lessons is open: null, "all" or a topic id */
   var quizBtn = document.getElementById("quiz");
   function renderChips() {
@@ -1577,6 +1669,7 @@ h1 em { color: var(--garden); }
       });
       box.append(c);
     });
+    var gr = el("a", "chip", "Грамматика · be, have or do?"); gr.href = "grammar.html"; box.append(gr);
     box.append(quizBtn);
     if (!chipsOpen) return;
     var sub = el("div", "chips sub");

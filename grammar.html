@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be, have or do? · Elena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --paper: #FBFAF7; --card: #FFFFFF; --sand: #EDE3D3; --ink: #161616; --muted: #5F625B; --line: #E4DED3;
+  --garden: #2D5A44; --garden-soft: #E1EBE4; --on-garden: #FBFAF7; --cherry: #A3303B; --sky: #DFE9F3; --rose: #F3E1E1;
+  --gold: #E2B23B;
+  --f-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-body: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.5; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 26px 18px 90px; }
+a { color: var(--garden); }
+.back { font-size: 14px; text-decoration: none; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(42px, 7vw, 68px); line-height: .98; margin: 0 0 14px; }
+h1 em { color: var(--garden); }
+.lede { max-width: 660px; color: var(--muted); margin: 0 0 18px; }
+.topbar { position: sticky; top: 0; z-index: 6; background: rgba(251,250,247,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); margin: 0 -18px 8px; padding: 10px 18px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.topbar a { display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; text-decoration: none; color: var(--ink); font-size: 14px; white-space: nowrap; }
+.topbar a b { color: var(--garden); }
+.topbar a small { display: none; }
+.topbar .slow { margin-left: auto; }
+.topbar .btn { padding: 6px 12px; font-size: 14px; }
+section.part { margin: 34px 0 0; scroll-margin-top: 64px; }
+.part-head { display: flex; align-items: center; gap: 16px; background: var(--garden); color: var(--on-garden); border-radius: 18px; padding: 14px 20px; margin-bottom: 14px; }
+.part-n { font-family: var(--f-display); font-size: 46px; line-height: 1; }
+.part-t { font-weight: 600; font-size: 20px; line-height: 1.25; }
+.part-t small { display: block; font-weight: 400; opacity: .82; font-size: 14px; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin: 0 0 14px; scroll-margin-top: 64px; }
+.box h3 { margin: 0 0 4px; font-size: 19px; }
+.box h3 .t { font-weight: 500; color: var(--garden); font-size: 13px; margin-left: 8px; background: var(--garden-soft); border-radius: 999px; padding: 2px 9px; vertical-align: 2px; }
+.how { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+.rule { background: var(--sky); border-radius: 14px; padding: 12px 16px; margin: 0 0 12px; font-size: 16px; }
+.rule p { margin: 0 0 6px; } .rule p:last-child { margin: 0; }
+.rule table { border-collapse: collapse; margin: 6px 0; }
+.rule td { padding: 3px 14px 3px 0; vertical-align: top; }
+.rule .new { background: var(--cherry); color: #fff; font-size: 12px; border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: 2px; }
+.btn { font: inherit; font-size: 15px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 15px; cursor: pointer; color: var(--ink); }
+.btn:hover { border-color: var(--garden); }
+.btn.green { background: var(--garden); color: #fff; border-color: var(--garden); }
+.btn.red { background: var(--rose); color: var(--cherry); border-color: #E6BCBC; }
+.btn:disabled { opacity: .45; cursor: default; }
+.say { border: 0; background: var(--garden-soft); color: var(--garden); border-radius: 50%; width: 32px; height: 32px; cursor: pointer; flex: none; font-size: 15px; line-height: 32px; padding: 0; }
+.say:hover { background: var(--garden); color: #fff; }
+.q { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.list > .q:first-child { border-top: 0; }
+.list.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+.list.two > .q:nth-child(2) { border-top: 0; }
+.list.two > .q { align-content: flex-start; }
+.list.two .ans { margin-left: 30px; }
+.nt-open .box, .nt-open section.part { scroll-margin-top: 112px; }
+.card .story { display: flex; flex-direction: column; gap: 8px; }
+.card .story p { margin: 0; font-size: 16px; line-height: 1.55; }
+.card .story b { color: var(--garden); }
+.card .talk { background: var(--sand); border-radius: 12px; padding: 8px 12px; font-size: 15px; }
+.card .talk b { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.why p { margin: 0 0 10px; font-size: 18px; line-height: 1.6; }
+.why b { color: var(--garden); }
+.q .num { color: var(--muted); font-size: 14px; min-width: 20px; }
+.q .text { flex: 1 1 280px; }
+.gap { display: inline-block; min-width: 56px; border-bottom: 2px solid var(--garden); text-align: center; font-weight: 600; color: var(--garden); padding: 0 4px; }
+.opts { display: flex; gap: 6px; flex-wrap: wrap; }
+.opt { font: inherit; font-size: 15px; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+.opt:hover { border-color: var(--garden); }
+.opt.ok { background: var(--garden); border-color: var(--garden); color: #fff; }
+.opt.no { background: var(--rose); border-color: #E6BCBC; color: var(--cherry); text-decoration: line-through; }
+.opt:disabled { cursor: default; }
+.ans { flex-basis: 100%; margin: 2px 0 0 30px; color: var(--garden); font-weight: 600; }
+.ans .note { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+.bad { color: var(--cherry); }
+.score { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.hidden { display: none !important; }
+
+/* say it right */
+.pron { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.pron div { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.pron b { display: block; font-size: 17px; }
+.pron small { color: var(--muted); font-size: 13px; line-height: 1.3; display: block; }
+
+/* fast translation + taboo */
+.stage { background: var(--garden-soft); border-radius: 18px; padding: 22px; text-align: center; }
+.big { font-family: var(--f-display); font-size: clamp(36px, 7vw, 56px); line-height: 1.05; margin: 4px 0; }
+.sub { color: var(--muted); font-size: 15px; }
+.timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 22px; color: var(--garden); }
+.timer.low { color: var(--cherry); }
+.stage .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.ban { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 10px 0 4px; }
+.ban span { background: #fff; border: 1px dashed var(--cherry); color: var(--cherry); border-radius: 999px; padding: 3px 12px; font-size: 15px; text-decoration: line-through; }
+.helpers { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 0; }
+.helpers span { background: var(--sky); border-radius: 999px; padding: 4px 11px; font-size: 14px; }
+
+/* words */
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.words div { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.words b { display: block; }
+.words small { color: var(--muted); font-size: 14px; }
+
+/* reading */
+.reading { background: #FFFDF8; border: 1px solid var(--line); border-radius: 18px; padding: 8px 20px; }
+.reading h4 { font-family: var(--f-display); font-weight: 400; font-size: 34px; margin: 8px 0 4px; }
+.par { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; font-size: 18px; line-height: 1.6; }
+.par p { margin: 0; }
+.gl { border-bottom: 2px dotted var(--garden); cursor: pointer; }
+.gl.on::after { content: " (" attr(data-ru) ")"; color: var(--garden); font-size: 15px; }
+.par b { color: var(--garden); }
+
+/* dialogue */
+.dlg { display: grid; gap: 8px; margin: 0 0 12px; }
+.line { display: flex; gap: 10px; align-items: center; }
+.line .who { font-size: 13px; font-weight: 600; width: 92px; flex: none; color: var(--muted); }
+.line .bubble { background: var(--sky); border-radius: 14px; padding: 8px 12px; }
+.line.b .bubble { background: var(--garden-soft); }
+.line .bubble small { display: block; color: var(--muted); font-size: 13px; }
+.phr { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+.phr div { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.phr small { display: block; color: var(--muted); font-size: 14px; }
+ol.talk { margin: 0; padding-left: 22px; }
+ol.talk li { padding: 5px 0; font-size: 18px; }
+ol.talk li small { display: block; color: var(--muted); font-size: 14px; }
+.frame { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.frame span { background: var(--sand); border-radius: 10px; padding: 5px 10px; font-size: 15px; }
+footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .box { padding: 14px; }
+  .part-head { padding: 12px 14px; gap: 12px; }
+  .part-n { font-size: 36px; }
+  .thumbs { grid-template-columns: repeat(2, 1fr); }
+  .line .who { width: 64px; }
+  .topbar a small { display: none; }
+  .topbar { position: static; }
+  .list.two { grid-template-columns: 1fr; }
+  .list.two > .q:nth-child(2) { border-top: 1px solid var(--line); }
+  .gallery { grid-template-columns: 1fr; }
+}
+
+/* grammar page */
+.fam { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fam > div { border-radius: 14px; padding: 14px 16px; }
+.k-be { background: var(--sky); } .k-have { background: var(--sand); } .k-do { background: var(--garden-soft); }
+.fam h4 { margin: 0; font-size: 20px; } .fam .ask { font-weight: 600; margin: 2px 0 8px; } .fam p { margin: 0 0 4px; }
+.scroll { overflow-x: auto; } .tbl { border-collapse: collapse; width: 100%; min-width: 520px; }
+.tbl th, .tbl td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { font-size: 15px; }
+.fb { flex-basis: 100%; margin: 0 0 0 30px; font-size: 15px; border-radius: 10px; padding: 6px 12px; }
+.fb.bad { background: var(--rose); color: var(--cherry); }
+.res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: left; margin: 14px 0; }
+.res div { border-radius: 12px; padding: 10px 14px; } .res b { display: block; font-size: 22px; }
+.stage .q { justify-content: center; border: 0; font-size: 22px; } .stage .q .text { flex-basis: 100%; } .stage .opts { justify-content: center; } .stage .opt { font-size: 18px; padding: 9px 18px; } .stage .fb { margin: 6px auto 0; flex-basis: auto; max-width: 560px; }
+@media (max-width: 700px) { .fam, .res { grid-template-columns: 1fr; } }
+
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.rules > div { border-radius: 14px; padding: 16px; }
+.rules h4 { margin: 0 0 2px; font-size: 21px; } .rules .ask { margin: 0 0 12px; font-weight: 600; }
+.rules h5 { margin: 12px 0 3px; font-size: 14px; color: var(--muted); font-weight: 600; } .rules p { margin: 0 0 3px; font-size: 16px; }
+.stage .big { font-size: clamp(30px, 5vw, 46px); } .stage .en { font-size: 24px; color: var(--garden); font-weight: 600; margin: 8px 0 0; }
+.stage p { margin-top: 0; }
+.stage .q { display: block; text-align: center; border: 0; }
+.stage .q .opts { justify-content: center; margin: 18px 0 14px; }
+.stage .q .fb { display: inline-block; }
+.stage .q .fb.hidden { display: none; }
+@media (max-width: 760px) { .rules { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Word Bank</a>
+  <p class="eyebrow">Грамматика · Elena</p>
+  <h1>Be, have <em>or do?</em></h1>
+  <p class="lede">По отдельности всё знакомо, а вместе путается. Поэтому здесь темы сразу перемешаны. Сначала быстрая проверка, потом одна схема и правила, потом тест.</p>
+  <nav class="topbar" aria-label="Разделы">
+    <a href="#s1"><b>1</b> Проверка</a><a href="#s2"><b>2</b> Одна схема</a><a href="#s3"><b>3</b> Правила</a><a href="#s4"><b>4</b> Тест</a>
+    <button class="btn green slow" id="notes-btn" type="button">✎ Заметки</button>
+  </nav>
+
+  <section class="part" id="s1">
+    <div class="part-head"><span class="part-n">1</span><span class="part-t">Быстрая проверка <small>9 предложений. Елена переводит вслух, потом открываем ответ</small></span></div>
+    <div class="stage" id="check"></div>
+    <p class="how" style="margin-top:12px"><b>Как отмечать.</b> «Ошибка в выборе» — взяла не то: I am have, I am like. «Ошибка в форме» — взяла то, но не так: she live, he have.</p>
+  </section>
+
+  <section class="part" id="s2">
+    <div class="part-head"><span class="part-n">2</span><span class="part-t">Одна схема <small>Перед каждым предложением спросите себя: что я хочу сказать?</small></span></div>
+    <div class="box"><div class="fam">
+      <div class="k-be"><h4>Какой? Кто? Где?</h4><p class="ask">am / is / are</p><p>Anna <b>is</b> happy.</p><p>Anna <b>is</b> a teacher.</p><p>Anna <b>is</b> in Rome.</p></div>
+      <div class="k-have"><h4>Что есть?</h4><p class="ask">have / has</p><p>Anna <b>has</b> a dog.</p><p>Anna <b>has</b> two sisters.</p><p>Anna <b>has</b> long hair.</p></div>
+      <div class="k-do"><h4>Что делает?</h4><p class="ask">обычный глагол</p><p>Anna <b>lives</b> in Rome.</p><p>Anna <b>likes</b> coffee.</p><p>Anna <b>works</b> at a school.</p></div>
+    </div>
+    <p style="margin:16px 0 0"><b>Главное: в предложении один глагол.</b> Его нет? Добавьте am / is / are: Anna <b>is</b> in Rome. Он уже есть? Am / is / are не нужны: не «I am like», а I <b>like</b>.</p></div>
+  </section>
+
+  <section class="part" id="s3">
+    <div class="part-head"><span class="part-n">3</span><span class="part-t">Коротко о правилах <small>Это не три времени, а одно, настоящее: Present Simple</small></span></div>
+    <div class="box"><div class="rules">
+      <div class="k-be"><h4>To be</h4><p class="ask">кто, какой, где</p>
+        <h5>Когда</h5><p>Профессия, возраст, настроение, погода, место, цена.</p>
+        <h5>Как образуется</h5><p>I <b>am</b></p><p>he / she / it <b>is</b></p><p>we / you / they <b>are</b></p>
+        <h5>Нет: добавляем not</h5><p>She <b>isn't</b> tired. I<b>'m not</b> tired.</p>
+        <h5>Вопрос: глагол вперёд</h5><p><b>Is</b> she tired? <b>Are</b> you tired?</p></div>
+      <div class="k-have"><h4>Have / has</h4><p class="ask">что у кого есть</p>
+        <h5>Когда</h5><p>Вещи, семья, внешность, части предмета, планы (a meeting), боль (a headache).</p>
+        <h5>Как образуется</h5><p>I / we / you / they <b>have</b></p><p>he / she / it <b>has</b></p>
+        <h5>Нет: don't / doesn't + have</h5><p>I <b>don't have</b> a car. She <b>doesn't have</b> a car.</p>
+        <h5>Вопрос: do / does + have</h5><p><b>Do</b> you <b>have</b> a car? <b>Does</b> she <b>have</b> a car?</p></div>
+      <div class="k-do"><h4>Обычный глагол</h4><p class="ask">что кто делает</p>
+        <h5>Когда</h5><p>Привычки, факты, расписание. Подсказки: always, usually, often, every day, on Mondays.</p>
+        <h5>Как образуется</h5><p>I / we / you / they <b>work</b></p><p>he / she / it work<b>s</b></p><p>go → go<b>es</b>, watch → watch<b>es</b>, study → stud<b>ies</b></p>
+        <h5>Нет: don't / doesn't + глагол</h5><p>I <b>don't work</b>. She <b>doesn't work</b>.</p>
+        <h5>Вопрос: do / does + глагол</h5><p><b>Do</b> you <b>work</b>? <b>Does</b> she <b>work</b>?</p></div>
+    </div>
+    <p style="margin:16px 0 0"><b>Заметили?</b> Have и обычные глаголы работают одинаково, через do / does. Особенный только to be. И ещё: does уже забирает -s, поэтому дальше глагол без него: Does she <b>have</b>, а не «does she has».</p></div>
+  </section>
+
+  <section class="part" id="s4">
+    <div class="part-head"><span class="part-n">4</span><span class="part-t">Тест: всё вперемешку <small>15 вопросов. В каждом новом тесте вопросы другие, всего четыре разных теста</small></span></div>
+    <div class="stage" id="test"></div>
+  </section>
+</div>
+<script src="notes.js"></script>
+<script>
+(function () {
+  "use strict";
+  var BANK = {"be": [["My phone ___ very old.", "is|has|does", "is", "Какой телефон? Old."], ["We ___ at the station.", "are|have|go", "are", "Где мы? At the station."], ["My parents ___ doctors.", "are|have|work", "are", "Кто они? Doctors."], ["I ___ late. Sorry!", "am|have|do", "am", "Какая я? Late."], ["The soup ___ cold.", "is|has|does", "is", "Какой суп? Cold."], ["___ your mother at home?", "Is|Has|Does", "Is", "Где мама? At home. Глагола действия нет, поэтому Is."], ["It ___ sunny today.", "is|has|does", "is", "Какая погода? Sunny."], ["The children ___ not at school today.", "are|have|do", "are", "Где дети? Not at school."], ["Where ___ my glasses?", "are|have|do", "are", "Где? Glasses во множественном числе, поэтому are."], ["My birthday ___ in May.", "is|has|does", "is", "Когда день рождения? Говорим «день рождения есть в мае»."], ["I ___ afraid of dogs.", "am|have|do", "am", "Afraid не глагол, а «какая»: испуганная. Поэтому am."], ["This film ___ very long.", "is|has|does", "is", "Какой фильм? Long."], ["___ these shoes new?", "Are|Have|Do", "Are", "Какие туфли? New."], ["Her husband ___ 60 years old.", "is|has|does", "is", "Возраст в английском отвечает на вопрос «какой?», а не «что есть?»."], ["You ___ right.", "are|have|do", "are", "Right здесь «правый». Какой ты? Right."], ["We ___ not hungry.", "are|have|do", "are", "Какие мы? Hungry — это «голодный», а не «голод»."], ["The bank ___ next to the school.", "is|has|does", "is", "Где банк? Next to the school."], ["How much ___ this dress?", "is|has|does", "is", "Глагола «стоить» в вопросе нет, поэтому is."], ["My neighbours ___ very friendly.", "are|have|do", "are", "Какие соседи? Friendly."], ["___ I late?", "Am|Have|Do", "Am", "Какая я? Late. В вопросе am выходит вперёд."]], "have": [["My aunt ___ a garden.", "is|has|does", "has", "Что есть у тёти? A garden."], ["We ___ a small kitchen.", "are|have|do", "have", "Что у нас есть? A small kitchen."], ["Does your son ___ a bike?", "is|has|have", "have", "Что у него есть? Does уже забрал -s, поэтому have."], ["I don't ___ a map.", "am|has|have", "have", "Чего у меня нет? После don't всегда have."], ["This phone ___ a good camera.", "is|has|does", "has", "Что есть у телефона? A good camera."], ["They ___ three children.", "are|have|do", "have", "Кто у них есть? Three children."], ["My coat ___ two pockets.", "is|has|does", "has", "Что есть у пальто? Two pockets."], ["Do you ___ any brothers?", "are|has|have", "have", "Кто у тебя есть? После do всегда have."], ["She doesn't ___ a passport.", "is|has|have", "have", "Doesn't уже забрал -s, поэтому have."], ["I ___ a headache.", "am|have|do", "have", "Что у меня? Headache — это «головная боль», она у меня есть."], ["The house ___ a blue door.", "is|has|does", "has", "Что есть у дома? A blue door."], ["We ___ a meeting at ten.", "are|have|do", "have", "Что у нас в десять? A meeting."], ["Does the hotel ___ a gym?", "is|has|have", "have", "Что есть в отеле? После does всегда have."], ["My cat ___ green eyes.", "is|has|does", "has", "Что есть у кошки? Green eyes."], ["Olga ___ a new job.", "is|has|does", "has", "Что есть у Ольги? A new job."], ["You ___ a beautiful voice.", "are|have|do", "have", "Что у тебя есть? A beautiful voice."], ["They don't ___ a car.", "are|has|have", "have", "Чего у них нет? После don't всегда have."], ["A week ___ seven days.", "is|has|does", "has", "Что есть в неделе? Seven days."], ["I ___ an idea!", "am|have|do", "have", "Что у меня есть? An idea."], ["Do we ___ time for coffee?", "are|has|have", "have", "Что у нас есть? После do всегда have."]], "do": [["My sister ___ in an office.", "is work|work|works", "works", "Что делает? Sister = she, поэтому works. Is лишний."], ["I ___ up at seven.", "am get|get|gets", "get", "Что делаю? Get. Am рядом с глаголом не нужен."], ["We ___ TV in the evening.", "are watch|watch|watches", "watch", "Что делаем? We, поэтому без -s."], ["He ___ football on Sundays.", "is play|play|plays", "plays", "Что делает? He, поэтому plays."], ["___ you play the piano?", "Are|Do|Does", "Do", "Есть глагол play, поэтому помогает Do."], ["My father ___ drink coffee.", "isn't|don't|doesn't", "doesn't", "Есть глагол drink, father = he, поэтому doesn't."], ["They ___ in a big city.", "are live|live|lives", "live", "Что делают? They, поэтому без -s и без are."], ["___ she speak Spanish?", "Is|Do|Does", "Does", "Есть глагол speak, she, поэтому Does."], ["I ___ know this word.", "'m not|don't|doesn't", "don't", "Есть глагол know, I, поэтому don't."], ["The train ___ at six.", "is arrive|arrive|arrives", "arrives", "Что делает? Train = it, поэтому arrives."], ["Cats ___ a lot.", "are sleep|sleep|sleeps", "sleep", "Что делают? Cats = they, поэтому без -s."], ["My husband ___ very good soup.", "is make|make|makes", "makes", "Что делает? Husband = he, поэтому makes."], ["Where ___ your brother work?", "is|do|does", "does", "Есть глагол work, brother = he, поэтому does."], ["We ___ eat meat.", "aren't|don't|doesn't", "don't", "Есть глагол eat, we, поэтому don't."], ["She ___ her friends every Friday.", "is meet|meet|meets", "meets", "Что делает? She, поэтому meets."], ["What time ___ the film start?", "is|do|does", "does", "Есть глагол start, film = it, поэтому does."], ["I ___ English on Mondays.", "am study|study|studies", "study", "Что делаю? I, поэтому без -s и без am."], ["It ___ a lot in autumn.", "is rain|rain|rains", "rains", "Rain здесь глагол, it, поэтому rains."], ["My friends ___ me on Sundays.", "are visit|visit|visits", "visit", "Что делают? Friends = they, поэтому без -s."], ["___ your parents travel a lot?", "Are|Do|Does", "Do", "Есть глагол travel, parents = they, поэтому Do."]]};
+  var CHECK = [["Я устала.", "I'm tired.", "be"], ["У меня есть сестра.", "I have a sister.", "have"], ["Она живёт в Москве.", "She lives in Moscow.", "do"], ["Мой брат — инженер.", "My brother is an engineer.", "be"], ["Мы любим музыку.", "We love music.", "do"], ["У него нет собаки.", "He doesn't have a dog.", "have"], ["Ты замёрзла?", "Are you cold?", "be"], ["Он не курит.", "He doesn't smoke.", "do"], ["У вас есть вопросы?", "Do you have any questions?", "have"], ["Мы готовы.", "We're ready.", "be"], ["Я работаю дома.", "I work from home.", "do"], ["У моей подруги есть попугай.", "My friend has a parrot.", "have"], ["Этот стул неудобный.", "This chair isn't comfortable.", "be"], ["У нас нет молока.", "We don't have any milk.", "have"], ["Магазин закрывается в восемь.", "The shop closes at eight.", "do"], ["У неё есть билет?", "Does she have a ticket?", "have"], ["Где твой зонт?", "Where is your umbrella?", "be"], ["Ты читаешь по вечерам?", "Do you read in the evening?", "do"], ["У них большая семья.", "They have a big family.", "have"], ["Вода тёплая.", "The water is warm.", "be"], ["Мой внук ходит в школу.", "My grandson goes to school.", "do"], ["У меня нет ключа.", "I don't have a key.", "have"], ["Она не ест рыбу.", "She doesn't eat fish.", "do"], ["Я не дома, я на работе.", "I'm not at home, I'm at work.", "be"], ["Вы играете в шахматы?", "Do you play chess?", "do"], ["Они из Италии?", "Are they from Italy?", "be"], ["У твоего друга есть лодка?", "Does your friend have a boat?", "have"]];
+  var NAME = { be: "am / is / are", have: "have / has", do: "обычный глагол" };
+  var $ = function (s) { return document.querySelector(s); };
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function btn(c, x, f) { var b = el("button", c, x); b.type = "button"; b.onclick = f; return b; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function speak(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; u.rate = .9; speechSynthesis.speak(u); }
+  var mem = {};
+  function load(k, d) { if (mem[k] === undefined) { try { mem[k] = JSON.parse(localStorage.getItem("elena-grammar:" + k)); } catch (e) {} if (mem[k] == null) mem[k] = d; } return mem[k]; }
+  function keep(k, v) { mem[k] = v; try { localStorage.setItem("elena-grammar:" + k, JSON.stringify(v)); } catch (e) {} }
+
+  /* ---- quick check: three sets of nine, one after another ---- */
+  function check() {
+    var box = $("#check");
+    function intro() { var s = load("set", 0) % 3; box.replaceChildren(el("p", "big", "Набор " + (s + 1) + " из 3"), el("p", "sub", "Без подготовки: русское предложение, перевод вслух, ответ.")); var r = el("div", "row"); r.append(btn("btn green", "Начать", function () { run(s); })); box.append(r); }
+    function run(s) {
+      var deck = CHECK.slice(s * 9, s * 9 + 9), i = 0, choice = [], form = [];
+      function show() {
+        if (i === 9) return end();
+        var x = deck[i], row = el("div", "row"); box.replaceChildren(el("p", "sub", (i + 1) + " из 9"), el("p", "big", x[0]), row);
+        var open = btn("btn", "Показать ответ", function () {
+          var en = el("p", "en", x[1]); row.before(en); speak(x[1]);
+          function go(list) { return function () { if (list) list.push(x); i++; show(); }; }
+          row.replaceChildren(btn("btn green", "Верно", go()), btn("btn red", "Ошибка в выборе", go(choice)), btn("btn", "Ошибка в форме", go(form))); row.firstChild.focus();
+        });
+        row.append(open); open.focus();
+      }
+      function end() {
+        keep("set", s + 1); var ok = 9 - choice.length - form.length, f = form.map(function (x) { return NAME[x[2]]; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+        box.replaceChildren(el("p", "big", ok + " из 9"));
+        if (choice.length) box.append(el("p", null, "Ошибок в выборе: " + choice.length + ". Помогут схема и тест вперемешку."));
+        if (form.length) box.append(el("p", null, "Ошибок в форме: " + form.length + ". Повторите в правилах: " + f.join(", ") + "."));
+        if (ok === 9) box.append(el("p", null, "Всё верно! Можно сразу переходить к тесту."));
+        choice.concat(form).forEach(function (x) { box.append(el("p", "sub", x[0] + " → " + x[1])); });
+        var r = el("div", "row"); r.append(btn("btn green", "Следующий набор", function () { run((s + 1) % 3); })); box.append(r);
+      }
+      show();
+    }
+    intro();
+  }
+
+  /* ---- test: 5 of each kind, unseen questions only, never three of a kind in a row ---- */
+  function deal() {
+    var seen = load("seen", []), kinds = Object.keys(BANK), out, tries = 0;
+    function fresh(k) { return BANK[k].filter(function (x) { return seen.indexOf(x[0]) < 0; }); }
+    if (kinds.some(function (k) { return fresh(k).length < 5; })) { seen = []; keep("seen", seen); }
+    out = []; kinds.forEach(function (k) { shuffle(fresh(k)).slice(0, 5).forEach(function (x) { out.push(x.concat(k)); }); });
+    do { out = shuffle(out); } while (++tries < 500 && out.some(function (x, i) { return i > 1 && x[4] === out[i - 1][4] && x[4] === out[i - 2][4]; }));
+    keep("seen", seen.concat(out.map(function (x) { return x[0]; })));
+    return out;
+  }
+  function whole(x) { return x[0].replace(/ ?___/, function (m) { return (x[2][0] !== "'" && m[0] === " " ? " " : "") + x[2]; }); }
+  function round() { return Math.floor(load("seen", []).length / 15) % 4 + 1; }
+  function test() {
+    var box = $("#test");
+    function start() {
+      var deck = deal(), i = 0, s = { be: 0, have: 0, do: 0 }, wrong = [];
+      function show() {
+        if (i === deck.length) return end();
+        var x = deck[i], p = x[0].split("___"), q = el("div", "q"), text = el("span", "text"), gap = el("span", "gap", "…"), opts = el("div", "opts"), fb = el("div", "fb hidden");
+        fb.setAttribute("role", "status"); text.append(p[0], gap, p[1]);
+        x[1].split("|").forEach(function (o) {
+          opts.append(btn("opt", o, function () {
+            var ok = o === x[2]; opts.querySelectorAll("button").forEach(function (b) { b.disabled = true; if (b.textContent === x[2]) b.classList.add("ok"); else if (b.textContent === o) b.classList.add("no"); });
+            gap.textContent = x[2]; speak(whole(x)); if (ok) s[x[4]]++; else wrong.push(x);
+            fb.className = "fb k-" + x[4]; fb.textContent = (ok ? "Верно. " : "Правильно: " + x[2] + ". ") + x[3];
+            i++;
+            var r = el("div", "row"); r.append(btn("btn green", i === deck.length ? "Результат" : "Дальше →", show)); box.append(r); r.firstChild.focus();
+          }));
+        });
+        q.append(text, opts, fb); box.replaceChildren(el("p", "sub", (i + 1) + " из " + deck.length), q);
+      }
+      function end() {
+        var sum = s.be + s.have + s.do, res = el("div", "res");
+        Object.keys(s).forEach(function (k) { var d = el("div", "k-" + k); d.append(el("b", null, s[k] + " из 5"), NAME[k]); res.append(d); });
+        box.replaceChildren(el("p", "big", sum + " из 15"), res);
+        if (wrong.length) { box.append(el("p", "sub", "Прочитайте вслух, как правильно:")); wrong.forEach(function (x) { box.append(el("p", null, whole(x))); }); }
+        var r = el("div", "row"), n = load("seen", []).length; r.append(btn("btn green", n >= 60 ? "Начать сначала" : "Новый тест, другие вопросы", start)); box.append(r);
+        if (n >= 60) box.append(el("p", "sub", "Все 60 вопросов пройдены. Дальше они пойдут по второму кругу."));
+      }
+      show();
+    }
+    var r = el("div", "row"); r.append(btn("btn green", "Начать тест", start)); box.append(el("p", "big", "Тест " + round() + " из 4"), el("p", "sub", "Перед ответом спросите себя: какой, что есть или что делает?"), r);
+  }
+  check(); test();
+})();
+</script>
+</body>
+</html>

@@ -231,7 +231,7 @@ section.part, .nt-open section.part { scroll-margin-top: 124px; }
 
   <section class="part" id="s4">
     <div class="part-head"><span class="part-n">4</span><span class="part-t">Упражнения <small>Учимся выбирать. Темы сразу перемешаны</small></span></div>
-    <div class="box"><h3>Что хочу сказать?</h3><p class="how">Прочитайте предложение и выберите вопрос. Потом появится перевод.</p><div class="list two" id="sort"></div></div>
+    <div class="box"><h3>Какой глагол нужен для перевода?</h3><p class="how">Представьте, что переводите предложение на английский. Что возьмёте: am / is / are, have / has или другой глагол (live, like, work…)? Нажмите, и появится перевод.</p><p class="rule"><b>Пример.</b> «Анна в Риме» → где Анна? → <b>am / is / are</b> → Anna <b>is</b> in Rome.</p><div class="list two" id="sort"></div></div>
     <div class="box"><h3>Одно слово, три предложения</h3><p class="how">Тема одна, а глагол каждый раз другой.</p><div class="three" id="three"></div></div>
     <div class="box"><h3>Исправьте ошибку</h3><p class="how">В каждом предложении одна ошибка. Скажите или запишите правильно, потом откройте ответ.</p><div class="list" id="fix"></div></div>
   </section>
@@ -288,11 +288,11 @@ section.part, .nt-open section.part { scroll-margin-top: 124px; }
   function plain(t) { return { node: el("span", "text", t) }; }
   function counter(box, total) { var n = 0, ok = 0, s = el("p", "score"); box.after(s); return function (first) { n++; if (first) ok++; if (n === total) s.textContent = "Готово! С первого раза: " + ok + " из " + total + "."; }; }
   var ASK = "Спросите себя: какой, что есть или что делает?";
-  var KIND = { be: "какой? где?", have: "что есть?", do: "что делает?" };
+  var KIND = { be: "am / is / are", have: "have / has", do: "другой глагол" };
 
   function exercises() {
     var c = counter($("#sort"), SORT.length);
-    SORT.forEach(function (x, i) { $("#sort").append(choice(i, plain(x[0]), [KIND.be, KIND.have, KIND.do], KIND[x[1]], x[2], "Подумайте, о чём предложение: описание, «есть» или действие?", x[2], false, c, true)); });
+    SORT.forEach(function (x, i) { $("#sort").append(choice(i, plain(x[0]), [KIND.be, KIND.have, KIND.do], KIND[x[1]], x[2], "Подсказка: какой, кто, где → am / is / are. У кого что есть → have / has. Что делает → другой глагол.", x[2], false, c, true)); });
     var c3 = counter($("#three"), THREE.length * 3);
     THREE.forEach(function (g) { var d = el("div"); d.append(el("h4", null, g[0])); g[1].forEach(function (x, i) { d.append(choice(i, gapText(x[0]), shuffle(x[1].split("|")), x[2], x[3], ASK, whole(x), false, c3)); }); $("#three").append(d); });
     reveal("#fix", FIX, true); reveal("#write", WRITE, false);

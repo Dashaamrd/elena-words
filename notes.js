@@ -1,6 +1,6 @@
 /* Lesson notes: a side panel (new words, corrections, free notes) and answer lines inside a lesson.
    Everything is kept in this browser (localStorage), one set per lesson page.
-   Usage: load before the lesson script; add <button id="notes-btn">; Notes.field(key, label, hint) returns an answer line. */
+   Usage: load before the lesson script; add <button id="notes-btn"> (without one, a floating button appears); Notes.field(key, label, hint) returns an answer line. */
 (function () {
   "use strict";
   var KEY = "elena-notes:" + (location.pathname.split("/").pop().replace(/\.html$/, "") || "index");
@@ -52,8 +52,19 @@
     list.replaceChildren(); data[name] = filled(data[name]); data[name].forEach(row); row(["", ""]);
   }
 
-  function asText() {
-    var o = [document.title, new Date().toLocaleDateString("ru-RU")], w = filled(data.words), f = filled(data.fixes), a = Object.keys(data.fields);
+  /* notes of every page of the site kept in this browser, this page first */
+  var PAGES = { index: "Word Bank", city: "In the city", plan_b: "Plan B", grammar: "Be, have or do?", souvenirs: "Souvenirs", training: "Домашка: игры", airport: "Аэропорт" };
+  function allText() {
+    var o = [new Date().toLocaleDateString("ru-RU")];
+    Object.keys(PAGES).forEach(function (k) {
+      var d = null; try { d = KEY === "elena-notes:" + k ? data : JSON.parse(localStorage.getItem("elena-notes:" + k) || "null"); } catch (e) {}
+      if (!d) return; var t = asText(d, PAGES[k]); if (t.indexOf("\n") > 0) o.push("", "===== " + t);
+    });
+    return o.length > 1 ? o.join("\n") : "";
+  }
+  function asText(data, title) {
+    var o = title ? [title] : [document.title, new Date().toLocaleDateString("ru-RU")], w = filled(data.words), f = filled(data.fixes), a = Object.keys(data.fields || {});
+    data = { free: data.free || "", fields: data.fields || {} };
     if (w.length) o.push("", "НОВЫЕ СЛОВА", w.map(function (p) { return p[0].trim() + " — " + p[1].trim(); }).join("\n"));
     if (f.length) o.push("", "ПРАВКИ", f.map(function (p) { return p[0].trim() + " → " + p[1].trim(); }).join("\n"));
     if (data.free.trim()) o.push("", "ЗАМЕТКИ", data.free.trim());
@@ -61,8 +72,8 @@
     return o.join("\n");
   }
 
-  var css = ".nt-field{flex-basis:100%;width:100%;margin-top:6px}" +
-    ".nt-field textarea,.nt textarea,.nt input{font:inherit;font-size:16px;color:var(--ink);background:#FFFDF8;border:1px solid var(--line);border-radius:10px;padding:7px 11px;width:100%;min-width:0}" +
+  var css = ".nt,.nt *,.nt-field *{box-sizing:border-box}.nt-field{flex-basis:100%;width:100%;margin-top:6px}" +
+    ".nt-field textarea,.nt textarea,.nt input{font:inherit;font-size:16px;color:var(--ink);background:var(--nt-bg,#FFFDF8);border:1px solid var(--line);border-radius:10px;padding:7px 11px;width:100%;min-width:0}" +
     ".nt-field textarea{display:block;resize:none;overflow:hidden;line-height:1.45;border-style:dashed}" +
     ".nt-field textarea:focus,.nt textarea:focus,.nt input:focus{outline:2px solid var(--garden);outline-offset:0;border-color:transparent}" +
     ".nt-field textarea::placeholder,.nt ::placeholder{color:#74776F}" +
@@ -73,11 +84,15 @@
     ".nt-free{min-height:150px;resize:vertical;line-height:1.5}.nt-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.nt-status{font-size:14px;color:var(--muted);margin:10px 0 0}" +
     "@media(min-width:1000px){body.nt-open{padding-right:400px}}" +
     "@media(max-width:600px){#notes-btn{position:fixed;right:14px;bottom:14px;z-index:20;padding:12px 18px;box-shadow:0 4px 16px rgba(0,0,0,.2)}}" +
+    ".nt .btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 15px;cursor:pointer;min-height:0}.nt .btn.green{background:var(--garden);color:var(--on-garden,#fff);border-color:var(--garden)}.nt{color:var(--ink)}" +
+    "#notes-btn.nt-float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;font:inherit;font-size:15px;font-weight:600;border:0;border-radius:999px;padding:12px 18px;background:var(--garden);color:var(--on-garden,#fff);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.2)}body.nt-floats .totop{bottom:calc(76px + env(safe-area-inset-bottom,0px))}" +
     "@media print{.nt,#notes-btn{display:none}}";
   document.head.append(el("style", null, css));
 
   function ready() {
-    var open = document.getElementById("notes-btn"), p = el("aside", "nt"), wl = el("div"), fl = el("div");
+    var open = document.getElementById("notes-btn");
+    if (!open) { open = btn("nt-float", "✎ Заметки"); open.id = "notes-btn"; document.body.append(open); document.body.classList.add("nt-floats"); document.documentElement.style.setProperty("--nt-bg", "var(--paper)"); }
+    var p = el("aside", "nt"), wl = el("div"), fl = el("div");
     p.hidden = true; p.setAttribute("aria-label", "Заметки урока");
     function toggle(on) { p.hidden = !on; document.body.classList.toggle("nt-open", on); open.setAttribute("aria-expanded", on); fields.forEach(grow); if (on) wl.lastChild.querySelector("input").focus(); else open.focus(); }
     var free = el("textarea", "nt-free"); free.placeholder = "Всё, что хочется записать по ходу урока"; free.setAttribute("aria-label", "Заметки");
@@ -86,12 +101,12 @@
     var top = el("div", "nt-top"); top.append(el("h2", null, "Заметки"), btn("btn", "Закрыть", function () { toggle(false); }));
     status = el("p", "nt-status", broken ? "Браузер не даёт сохранить. Скопируйте записи в конце урока!" : "Всё сохраняется само в этом браузере."); status.setAttribute("role", "status");
     var acts = el("div", "nt-acts");
-    acts.append(btn("btn green", "Скопировать всё", function () {
-      var t = asText();
+    function copy(t) {
       function manual() { var x = el("textarea"); x.value = t; document.body.append(x); x.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} x.remove(); status.textContent = ok ? "Скопировано ✓" : "Не получилось скопировать. Нажмите «Скачать»."; }
       if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { status.textContent = "Скопировано ✓ Можно вставить в Google Doc или в чат."; }, manual); else manual();
-    }), btn("btn", "Скачать", function () {
-      var a = el("a"), u = URL.createObjectURL(new Blob(["\ufeff" + asText()], { type: "text/plain;charset=utf-8" }));
+    }
+    acts.append(btn("btn green", "Скопировать всё", function () { copy(asText(data)); }), btn("btn", "Скопировать со всех страниц", function () { write(); var t = allText(); if (t) copy(t); else status.textContent = "Заметок пока нет ни на одной странице."; }), btn("btn", "Скачать", function () {
+      var a = el("a"), u = URL.createObjectURL(new Blob(["\ufeff" + asText(data)], { type: "text/plain;charset=utf-8" }));
       a.href = u; a.download = KEY.split(":")[1] + "-notes.txt"; a.click(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000);
     }), btn("btn", "Очистить", function () {
       if (!confirm("Удалить все слова, правки, заметки и ответы этого урока? Вернуть их будет нельзя.")) return;

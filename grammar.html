@@ -177,6 +177,15 @@ section.part, .nt-open section.part { scroll-margin-top: 124px; }
 .marks .btn.on { background: var(--garden); color: #fff; border-color: var(--garden); } .marks .btn.red.on { background: var(--cherry); border-color: var(--cherry); }
 .foot { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 14px; } .foot .score { margin: 0; font-size: 16px; color: var(--ink); }
 @media (max-width: 760px) { .rules, .three { grid-template-columns: 1fr; } .fb, .marks, .ans, .q .opts.long { margin-left: 0; } }
+/*start*/
+.wrap { max-width: 1080px; }
+.idea { font-size: 24px; line-height: 1.35; font-weight: 600; margin: 0 0 18px; }
+.ex3 { display: grid; gap: 0; } .ex3 > div { display: grid; grid-template-columns: 1fr 1.15fr 1.25fr; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 20px; align-items: baseline; } .ex3 .en { font-weight: 600; }
+mark { background: #F3D98B; color: inherit; border-radius: 5px; padding: 0 5px; }
+.forms { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; } .forms > div { background: var(--garden-soft); border-radius: 12px; padding: 12px 16px; font-size: 18px; } .forms p { margin: 4px 0 0; } .forms small { color: var(--muted); font-size: 14px; }
+.shown { flex-basis: 100%; margin: 6px 0 0 38px; font-size: 18px; } .st-part .q .opts .btn, .st-part .q .opt { white-space: nowrap; }
+@media (max-width: 640px) { .ex3 > div { grid-template-columns: 1fr; gap: 3px; } .forms { grid-template-columns: 1fr; } .shown { margin-left: 0; } .idea { font-size: 21px; } }
+/*end*/
 </style>
 </head>
 <body>
@@ -184,21 +193,38 @@ section.part, .nt-open section.part { scroll-margin-top: 124px; }
   <a class="back" href="./">← Word Bank</a>
   <p class="eyebrow">Грамматика · Elena</p>
   <h1>Be, have <em>or do?</em></h1>
-  <p class="lede">По отдельности всё знакомо, а вместе путается. Поэтому здесь темы сразу перемешаны. Проверка, одна схема, правила, потом упражнения, перевод и тест. Все задания сразу на экране.</p>
+  <p class="lede">Сначала одна простая мысль: есть в предложении глагол или нет. Потом проверка, схема, правила, упражнения, перевод и тест. Всё на одной странице.</p>
   <nav class="topbar" aria-label="Разделы">
-    <a href="#s1"><b>1</b> Проверка</a><a href="#s2"><b>2</b> Одна схема</a><a href="#s3"><b>3</b> Правила</a><a href="#s4"><b>4</b> Упражнения</a><a href="#s5"><b>5</b> Перевод</a><a href="#s6"><b>6</b> Тест</a>
+    <a href="#start"><b>1</b> Есть или нет</a><a href="#s1"><b>2</b> Проверка</a><a href="#s2"><b>3</b> Одна схема</a><a href="#s3"><b>4</b> Правила</a><a href="#s4"><b>5</b> Упражнения</a><a href="#s5"><b>6</b> Перевод</a><a href="#s6"><b>7</b> Тест</a>
     <button class="btn slow" id="sound-btn" data-default="off" type="button"></button>
     <button class="btn green" id="notes-btn" type="button">✎ Заметки</button>
   </nav>
 
+<!--start-->
+  <section class="part st-part" id="start">
+    <div class="part-head"><span class="part-n">1</span><span class="part-t">Глагол есть или нет? <small>Начинаем с этого: одна мысль и десять фраз</small></span></div>
+    <div class="box"><p class="idea">В английском предложении всегда есть глагол. Если в русском его нет, вставляем «есть»: am, is или are.</p>
+      <div class="ex3">
+        <div><span>Я голодная.</span><span>Я <mark>есть</mark> голодная.</span><span class="en" lang="en">I <mark>am</mark> hungry.</span></div>
+        <div><span>Кафе за углом.</span><span>Кафе <mark>есть</mark> за углом.</span><span class="en" lang="en">The café <mark>is</mark> around the corner.</span></div>
+        <div><span>Я пью кофе по утрам.</span><span>Глагол уже есть: <mark>пью</mark></span><span class="en" lang="en">I <mark>drink</mark> coffee in the morning.</span></div>
+      </div>
+      <div class="forms"><div><small>Глагола нет</small><p lang="en">I <b>am</b></p><p lang="en">he, she, it <b>is</b></p><p lang="en">we, you, they <b>are</b></p></div><div><small>Глагол есть</small><p lang="en">I, we, you, they <b>drink</b></p><p lang="en">he, she, it <b>drinks</b></p></div></div>
+    </div>
+    <div class="box"><h3>Глагол есть или нет?</h3><p class="how">Пока не переводим, только выбираем.</p><div class="list" id="st-pick"></div></div>
+    <div class="box"><h3>Теперь по-английски</h3><p class="how">Те же десять фраз. Скажите вслух или запишите, потом откройте ответ.</p><div class="list" id="st-say"></div></div>
+    <div class="box"><h3>О себе</h3><p class="how">Три предложения прямо сейчас.</p><div class="list" id="st-me"></div></div>
+    <div class="box"><h3>Почему?</h3><p class="how">Пять новых фраз. Переведите и объясните свой выбор, например: «Здесь is, потому что глагола нет».</p><div class="list" id="st-why"></div></div>
+  </section>
+<!--end-->
   <section class="part" id="s1">
-    <div class="part-head"><span class="part-n">1</span><span class="part-t">Быстрая проверка <small>9 предложений. Елена переводит вслух, потом открываем ответ</small></span></div>
+    <div class="part-head"><span class="part-n">2</span><span class="part-t">Быстрая проверка <small>9 предложений. Елена переводит вслух, потом открываем ответ</small></span></div>
     <div class="box"><div class="list" id="check"></div><div class="foot" id="check-foot"></div></div>
     <p class="how" style="margin-top:12px"><b>Как отмечать.</b> «Ошибка в выборе» — взяла не то: I am have, I am like. «Ошибка в форме» — взяла то, но не так: she live, he have.</p>
   </section>
 
   <section class="part" id="s2">
-    <div class="part-head"><span class="part-n">2</span><span class="part-t">Одна схема <small>Перед каждым предложением спросите себя: что я хочу сказать?</small></span></div>
+    <div class="part-head"><span class="part-n">3</span><span class="part-t">Одна схема <small>Перед каждым предложением спросите себя: что я хочу сказать?</small></span></div>
     <div class="box"><div class="fam">
       <div class="k-be"><h4>Какой? Кто? Где?</h4><p class="ask">am / is / are</p><p>Anna <b>is</b> happy.</p><p>Anna <b>is</b> a teacher.</p><p>Anna <b>is</b> in Rome.</p></div>
       <div class="k-have"><h4>Что есть?</h4><p class="ask">have / has</p><p>Anna <b>has</b> a dog.</p><p>Anna <b>has</b> two sisters.</p><p>Anna <b>has</b> long hair.</p></div>
@@ -208,7 +234,7 @@ section.part, .nt-open section.part { scroll-margin-top: 124px; }
   </section>
 
   <section class="part" id="s3">
-    <div class="part-head"><span class="part-n">3</span><span class="part-t">Коротко о правилах <small>Это не три времени, а одно, настоящее: Present Simple</small></span></div>
+    <div class="part-head"><span class="part-n">4</span><span class="part-t">Коротко о правилах <small>Это не три времени, а одно, настоящее: Present Simple</small></span></div>
     <div class="box"><div class="rules">
       <div class="k-be"><h4>To be</h4><p class="ask">кто, какой, где</p>
         <h5>Когда</h5><p>Профессия, возраст, настроение, погода, место, цена.</p>
@@ -230,25 +256,62 @@ section.part, .nt-open section.part { scroll-margin-top: 124px; }
   </section>
 
   <section class="part" id="s4">
-    <div class="part-head"><span class="part-n">4</span><span class="part-t">Упражнения <small>Учимся выбирать. Темы сразу перемешаны</small></span></div>
+    <div class="part-head"><span class="part-n">5</span><span class="part-t">Упражнения <small>Учимся выбирать. Темы сразу перемешаны</small></span></div>
     <div class="box"><h3>Какой глагол нужен для перевода?</h3><p class="how">Представьте, что переводите предложение на английский. Что возьмёте: am / is / are, have / has или другой глагол (live, like, work…)? Нажмите, и появится перевод.</p><p class="rule"><b>Пример.</b> «Анна в Риме» → где Анна? → <b>am / is / are</b> → Anna <b>is</b> in Rome.</p><div class="list two" id="sort"></div></div>
     <div class="box"><h3>Одно слово, три предложения</h3><p class="how">Тема одна, а глагол каждый раз другой.</p><div class="three" id="three"></div></div>
     <div class="box"><h3>Исправьте ошибку</h3><p class="how">В каждом предложении одна ошибка. Скажите или запишите правильно, потом откройте ответ.</p><div class="list" id="fix"></div></div>
   </section>
 
   <section class="part" id="s5">
-    <div class="part-head"><span class="part-n">5</span><span class="part-t">Перевод с русского на английский <small>Сначала выбираем перевод, потом пишем сами</small></span></div>
+    <div class="part-head"><span class="part-n">6</span><span class="part-t">Перевод с русского на английский <small>Сначала выбираем перевод, потом пишем сами</small></span></div>
     <div class="box"><h3>Выберите правильный перевод</h3><div class="list" id="pick"></div></div>
     <div class="box"><h3>Переведите сами</h3><p class="how">Перед каждым предложением: какой? что есть? что делает?</p><div class="list" id="write"></div></div>
   </section>
 
   <section class="part" id="s6">
-    <div class="part-head"><span class="part-n">6</span><span class="part-t">Тест: всё вперемешку <small>15 вопросов сразу на экране. Всего четыре теста, вопросы в них не повторяются</small></span></div>
+    <div class="part-head"><span class="part-n">7</span><span class="part-t">Тест: всё вперемешку <small>15 вопросов сразу на экране. Всего четыре теста, вопросы в них не повторяются</small></span></div>
     <div class="box"><h3 id="test-n"></h3><div class="list" id="test"></div><div class="foot" id="test-foot"></div></div>
   </section>
+  <p style="margin-top:34px"><a class="btn green" style="text-decoration:none" href="city.html">Дальше: урок In the city →</a></p>
 </div>
 <script src="sound.js"></script>
 <script src="notes.js"></script>
+<script id="start-js">
+(function () {
+  "use strict";
+  var MAIN = [["Я в аэропорту.", "Я есть в аэропорту.", "", "I am at the airport.", "I → am."], ["Музей открывается в десять.", "", "открывается", "The museum opens at ten.", "Музей = it, поэтому opens."], ["Билет дорогой.", "Билет есть дорогой.", "", "The ticket is expensive.", "Билет = it → is."], ["Я всегда езжу на метро.", "", "езжу", "I always take the metro.", "Глагол take уже есть, am не нужен."], ["Мы туристы.", "Мы есть туристы.", "", "We are tourists.", "We → are."], ["Она работает в отеле.", "", "работает", "She works at a hotel.", "She, поэтому works."], ["Моя комната на пятом этаже.", "Моя комната есть на пятом этаже.", "", "My room is on the fifth floor.", "Комната = it → is."], ["Я люблю старые города.", "", "люблю", "I love old cities.", "Глагол love уже есть, поэтому не «I am love»."], ["Улица очень узкая.", "Улица есть очень узкая.", "", "The street is very narrow.", "Улица = it → is."], ["Автобус останавливается здесь.", "", "останавливается", "The bus stops here.", "Автобус = it, поэтому stops."]], CHECK = [["Таксист очень вежливый.", "x", "", "The taxi driver is very polite.", "Глагола нет → is."], ["Они гуляют у моря каждое утро.", "", "гуляют", "They walk by the sea every morning.", "Глагол есть: walk. They, поэтому без -s."], ["Пляж далеко от отеля.", "x", "", "The beach is far from the hotel.", "Глагола нет → is."], ["Я понимаю водителя.", "", "понимаю", "I understand the driver.", "Глагол есть: understand. Am не нужен."], ["Мои друзья в лобби.", "x", "", "My friends are in the lobby.", "Глагола нет. Друзья = they → are."]];
+  function $(s) { return document.querySelector(s); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function btn(c, x, f) { var b = el("button", c, x); b.type = "button"; b.onclick = f; return b; }
+  function speak(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; u.rate = .9; speechSynthesis.speak(u); }
+  function sayBtn(t) { var b = btn("say", "▶", function () { speak(t); }); b.setAttribute("aria-label", "Послушать: " + t); return b; }
+  function row(i, text) { var r = el("div", "q"); r.append(el("span", "num", (i + 1) + "."), el("span", "text", text)); return r; }
+  function marked(text, word) { var s = el("span"), i = text.indexOf(word); s.append(text.slice(0, i), el("mark", null, word), text.slice(i + word.length)); return s; }
+  var done = 0, first = 0, score = el("p", "score");
+  MAIN.forEach(function (x, i) {
+    var r = row(i, x[0]), o = el("div", "opts"), out = el("div", "shown hidden"), miss = false; out.setAttribute("role", "status");
+    [["Глагол есть", !!x[2]], ["Глагола нет", !x[2]]].forEach(function (v) {
+      o.append(btn("opt", v[0], function () {
+        out.className = "shown";
+        if (!v[1]) { miss = true; this.classList.add("no"); this.disabled = true; out.textContent = x[2] ? "Посмотрите ещё раз: здесь сказано, что происходит или что человек делает." : "Посмотрите ещё раз: какое слово здесь глагол?"; return; }
+        o.querySelectorAll("button").forEach(function (b) { b.disabled = true; }); this.classList.add("ok");
+        out.replaceChildren(x[2] ? marked(x[0], x[2]) : marked(x[1], "есть")); done++; if (!miss) first++;
+        if (done === MAIN.length) score.textContent = "Готово! С первого раза: " + first + " из " + done + ".";
+      }));
+    });
+    r.append(o, out); $("#st-pick").append(r);
+  });
+  $("#st-pick").after(score);
+  function answers(id, list, key) {
+    list.forEach(function (x, i) {
+      var r = row(i, x[0]), a = el("div", "ans hidden"); a.append(x[3], el("span", "note", x[4]));
+      r.append(btn("btn", "Ответ", function () { a.classList.remove("hidden"); this.replaceWith(sayBtn(x[3])); speak(x[3]); }), Notes.field(key + i, x[0], "Записать по-английски…"), a); $(id).append(r);
+    });
+  }
+  answers("#st-say", MAIN, "start-say"); answers("#st-why", CHECK, "start-why");
+  [["Какая я сегодня?", "I am…"], ["Где я сейчас?", "I am…"], ["Что я делаю каждый день?", "I + глагол, без am"]].forEach(function (x, i) { var r = row(i, x[0]); r.append(el("span", "note", x[1]), Notes.field("start-me" + i, x[0], "Записать предложение…")); $("#st-me").append(r); });
+})();
+</script>
 <script>
 (function () {
   "use strict";

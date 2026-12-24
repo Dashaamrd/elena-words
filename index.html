@@ -256,6 +256,7 @@ a.chip { display: inline-flex; align-items: center; color: inherit; text-decorat
     <p class="stats" id="stats"></p>
     <div class="hw-row">
       <a class="hw" href="city.html">Урок 7 «В городе»: карта и задания →</a>
+      <a class="hw" href="city_words.html">Слова урока 7: словарь →</a>
       <a class="hw" href="plan_b.html">Plan B: сцены в Дубае →</a>
       <a class="hw" href="grammar.html">Грамматика: be, have or do? →</a>
     </div>
@@ -1681,6 +1682,7 @@ a.chip { display: inline-flex; align-items: center; color: inherit; text-decorat
       });
       box.append(c);
     });
+    var cw = el("a", "chip", "Слова · В городе"); cw.href = "city_words.html"; box.append(cw);
     var gr = el("a", "chip", "Грамматика · be, have or do?"); gr.href = "grammar.html"; box.append(gr);
     box.append(quizBtn);
     if (!chipsOpen) return;

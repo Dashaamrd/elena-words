@@ -53,7 +53,7 @@
   }
 
   /* notes of every page of the site kept in this browser, this page first */
-  var PAGES = { index: "Word Bank", city: "In the city", plan_b: "Plan B", grammar: "Be, have or do?", souvenirs: "Souvenirs", training: "Домашка: игры", airport: "Аэропорт" };
+  var PAGES = { index: "Word Bank", city: "In the city", city_words: "Слова: в городе", plan_b: "Plan B", grammar: "Be, have or do?", souvenirs: "Souvenirs", training: "Домашка: игры", airport: "Аэропорт" };
   function allText() {
     var o = [new Date().toLocaleDateString("ru-RU")];
     Object.keys(PAGES).forEach(function (k) {

@@ -67,6 +67,9 @@ h1 em { color: var(--garden); }
 .hw:hover { filter: brightness(1.08); }
 .hw-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .hw-row .hw { margin-top: 0; }
+.hw-old { margin-top: 10px; } .hw-old .hw { font-size: 14px; min-height: 38px; padding: 7px 15px; }
+.chips .chip-go { background: #2D5A44; border-color: #2D5A44; color: #fff; text-decoration: none; font-weight: 600; }
+.stub-go { display: inline-flex; margin-top: 12px; padding: 10px 18px; border-radius: 999px; background: #fff; color: #2D5A44; font-weight: 600; font-size: 15px; text-decoration: none; }
 .hw-soft { background: var(--garden-soft); color: var(--garden); }
 
 /* Tools */
@@ -252,11 +255,14 @@ a.chip { display: inline-flex; align-items: center; color: inherit; text-decorat
     <p class="lede">Все слова и фразы с наших уроков. Нажмите на слово, и оно прозвучит. Флажок справа отправляет слово в список «На повторение». Искать можно по-английски и по-русски.</p>
     <p class="stats" id="stats"></p>
     <div class="hw-row">
-      <a class="hw" id="to-final" href="#final">Финал темы «Аэропорт»: все выражения →</a>
+      <a class="hw" href="city.html">Урок 7 «В городе»: карта и задания →</a>
+      <a class="hw" href="plan_b.html">Plan B: сцены в Дубае →</a>
+      <a class="hw" href="grammar.html">Грамматика: be, have or do? →</a>
+    </div>
+    <div class="hw-row hw-old">
+      <a class="hw hw-soft" href="souvenirs.html">Урок 6 «Сувениры» →</a>
+      <a class="hw hw-soft" id="to-final" href="#final">Финал темы «Аэропорт» →</a>
       <a class="hw hw-soft" href="https://dashaamrd.github.io/elena-words/training.html">Домашка: игры по теме →</a>
-      <a class="hw hw-soft" href="souvenirs.html">Lesson: Souvenirs →</a>
-      <a class="hw hw-soft" href="city.html">Lesson: In the city →</a>
-      <a class="hw hw-soft" href="plan_b.html">Plan B: всё идёт не по плану →</a>
     </div>
   </div>
 </header>
@@ -1455,6 +1461,7 @@ a.chip { display: inline-flex; align-items: center; color: inherit; text-decorat
     }
     return li;
   }
+  var PAGES = { city: ["city.html", "Открыть урок: карта и задания →"], souvenirs: ["souvenirs.html", "Открыть урок с заданиями →"] };
   function stub(lesson) {
     var h = el("header", "stub");
     var num = el("div", "stub-num");
@@ -1463,6 +1470,8 @@ a.chip { display: inline-flex; align-items: center; color: inherit; text-decorat
     var body = el("div", "stub-body"); var n = countLesson(lesson);
     body.append(el("p", "stub-meta", lesson.final ? "Финал темы · " + n + " " + plural(n, UNITS.expr) : (lesson.date ? fmtDate(lesson.date) + " · " : "") + n + " " + plural(n, UNITS.all)),el("h2", "stub-title", lessonName(lesson) + " · " + lesson.title));
     if (lesson.titleEn) body.append(el("p", "stub-en", lesson.titleEn));
+    var page = PAGES[lesson.topic];
+    if (page) { var go = el("a", "stub-go", page[1]); go.href = page[0]; body.append(go); }
     h.append(num, body);
     return h;
   }
@@ -1682,6 +1691,7 @@ a.chip { display: inline-flex; align-items: center; color: inherit; text-decorat
       c.addEventListener("click", function () { state.lesson = String(l.n); renderChips(); render(); });
       sub.append(c);
     });
+    if (PAGES[chipsOpen]) { var pg = el("a", "chip chip-go", PAGES[chipsOpen][1]); pg.href = PAGES[chipsOpen][0]; sub.prepend(pg); }
     box.append(sub);
   }
 

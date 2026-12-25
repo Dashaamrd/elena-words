@@ -6,6 +6,8 @@
   var KEY = "elena-notes:" + (location.pathname.split("/").pop().replace(/\.html$/, "") || "index");
   var data = { words: [], fixes: [], free: "", fields: {} }, fields = [], broken = false, saveTimer, status;
   try { var old = JSON.parse(localStorage.getItem(KEY) || "null"); if (old) for (var k in data) if (old[k]) data[k] = old[k]; } catch (e) { broken = true; }
+  /* the scenes moved from plan_b.html into the city lesson: bring the answers written there */
+  if (/:city$/.test(KEY)) try { var pb = JSON.parse(localStorage.getItem("elena-notes:plan_b") || "{}").fields || {}; for (var f in pb) if (!data.fields[f]) data.fields[f] = pb[f]; } catch (e) {}
 
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function btn(c, x, f) { var b = el("button", c, x); b.type = "button"; b.onclick = f; return b; }
@@ -53,7 +55,7 @@
   }
 
   /* notes of every page of the site kept in this browser, this page first */
-  var PAGES = { index: "Word Bank", city: "In the city", city_words: "Слова: в городе", plan_b: "Plan B", grammar: "Be, have or do?", souvenirs: "Souvenirs", training: "Домашка: игры", airport: "Аэропорт" };
+  var PAGES = { index: "Word Bank", city: "In the city", city_words: "Слова: в городе", plan_b: "Всё не по плану", grammar: "Be, have or do?", souvenirs: "Souvenirs", training: "Домашка: игры", airport: "Аэропорт" };
   function allText() {
     var o = [new Date().toLocaleDateString("ru-RU")];
     Object.keys(PAGES).forEach(function (k) {

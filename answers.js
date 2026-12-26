@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var KEY = "elena-answers:" + (location.pathname.split("/").pop().replace(/\.html$/, "") || "index");
-  var SKIP = '.say, [aria-label^="Послушать"], .nt, #notes-btn, #sound-btn, #reset, #slow, #play-dlg, #back, #answers-reset, .part-done';
+  var SKIP = '.say, [aria-label^="Послушать"], .nt, #notes-btn, #sound-btn, #reset, #slow, #play-dlg, #back, #answers-reset, #hw-copy, #hw-send, .part-done';
   /* these buttons deal a new set of questions: the answers to the old set go */
   var NEWSET = { "check-foot": "check", "test-foot": "test" };
   var data = null, state, busy = false;

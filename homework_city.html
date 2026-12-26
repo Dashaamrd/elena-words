@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Homework: in the city · Elena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --paper: #FBFAF7; --card: #FFFFFF; --sand: #EDE3D3; --ink: #161616; --muted: #5F625B; --line: #E4DED3;
+  --garden: #2D5A44; --garden-soft: #E1EBE4; --on-garden: #FBFAF7; --cherry: #A3303B; --sky: #DFE9F3; --rose: #F3E1E1;
+  --gold: #E2B23B;
+  --f-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-body: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.5; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 26px 18px 90px; }
+a { color: var(--garden); }
+.back { font-size: 14px; text-decoration: none; }
+.eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(42px, 7vw, 68px); line-height: .98; margin: 0 0 14px; }
+h1 em { color: var(--garden); }
+.lede { max-width: 660px; color: var(--muted); margin: 0 0 18px; }
+.topbar { position: sticky; top: 0; z-index: 6; background: rgba(251,250,247,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); margin: 0 -18px 8px; padding: 10px 18px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.topbar a { display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; text-decoration: none; color: var(--ink); font-size: 14px; white-space: nowrap; }
+.topbar a b { color: var(--garden); }
+.topbar a small { display: none; }
+.topbar .slow { margin-left: auto; }
+.topbar .btn { padding: 6px 12px; font-size: 14px; }
+section.part { margin: 34px 0 0; scroll-margin-top: 64px; }
+.part-head { display: flex; align-items: center; gap: 16px; background: var(--garden); color: var(--on-garden); border-radius: 18px; padding: 14px 20px; margin-bottom: 14px; }
+.part-n { font-family: var(--f-display); font-size: 46px; line-height: 1; }
+.part-t { font-weight: 600; font-size: 20px; line-height: 1.25; }
+.part-t small { display: block; font-weight: 400; opacity: .82; font-size: 14px; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin: 0 0 14px; scroll-margin-top: 64px; }
+.box h3 { margin: 0 0 4px; font-size: 19px; }
+.box h3 .t { font-weight: 500; color: var(--garden); font-size: 13px; margin-left: 8px; background: var(--garden-soft); border-radius: 999px; padding: 2px 9px; vertical-align: 2px; }
+.how { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+.rule { background: var(--sky); border-radius: 14px; padding: 12px 16px; margin: 0 0 12px; font-size: 16px; }
+.rule p { margin: 0 0 6px; } .rule p:last-child { margin: 0; }
+.rule table { border-collapse: collapse; margin: 6px 0; }
+.rule td { padding: 3px 14px 3px 0; vertical-align: top; }
+.rule .new { background: var(--cherry); color: #fff; font-size: 12px; border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: 2px; }
+.btn { font: inherit; font-size: 15px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 15px; cursor: pointer; color: var(--ink); }
+.btn:hover { border-color: var(--garden); }
+.btn.green { background: var(--garden); color: #fff; border-color: var(--garden); }
+.btn.red { background: var(--rose); color: var(--cherry); border-color: #E6BCBC; }
+.btn:disabled { opacity: .45; cursor: default; }
+.say { border: 0; background: var(--garden-soft); color: var(--garden); border-radius: 50%; width: 32px; height: 32px; cursor: pointer; flex: none; font-size: 15px; line-height: 32px; padding: 0; }
+.say:hover { background: var(--garden); color: #fff; }
+.q { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.list > .q:first-child { border-top: 0; }
+.list.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+.list.two > .q:nth-child(2) { border-top: 0; }
+.list.two > .q { align-content: flex-start; }
+.list.two .ans { margin-left: 30px; }
+.nt-open .box, .nt-open section.part { scroll-margin-top: 112px; }
+.card .story { display: flex; flex-direction: column; gap: 8px; }
+.card .story p { margin: 0; font-size: 16px; line-height: 1.55; }
+.card .story b { color: var(--garden); }
+.card .talk { background: var(--sand); border-radius: 12px; padding: 8px 12px; font-size: 15px; }
+.card .talk b { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.why p { margin: 0 0 10px; font-size: 18px; line-height: 1.6; }
+.why b { color: var(--garden); }
+.q .num { color: var(--muted); font-size: 14px; min-width: 20px; }
+.q .text { flex: 1 1 280px; }
+.gap { display: inline-block; min-width: 56px; border-bottom: 2px solid var(--garden); text-align: center; font-weight: 600; color: var(--garden); padding: 0 4px; }
+.opts { display: flex; gap: 6px; flex-wrap: wrap; }
+.opt { font: inherit; font-size: 15px; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 6px 12px; cursor: pointer; color: var(--ink); }
+.opt:hover { border-color: var(--garden); }
+.opt.ok { background: var(--garden); border-color: var(--garden); color: #fff; }
+.opt.no { background: var(--rose); border-color: #E6BCBC; color: var(--cherry); text-decoration: line-through; }
+.opt:disabled { cursor: default; }
+.ans { flex-basis: 100%; margin: 2px 0 0 30px; color: var(--garden); font-weight: 600; }
+.ans .note { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+.bad { color: var(--cherry); }
+.score { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.hidden { display: none !important; }
+
+/* say it right */
+.pron { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.pron div { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+.pron b { display: block; font-size: 17px; }
+.pron small { color: var(--muted); font-size: 13px; line-height: 1.3; display: block; }
+
+/* fast translation + taboo */
+.stage { background: var(--garden-soft); border-radius: 18px; padding: 22px; text-align: center; }
+.big { font-family: var(--f-display); font-size: clamp(36px, 7vw, 56px); line-height: 1.05; margin: 4px 0; }
+.sub { color: var(--muted); font-size: 15px; }
+.timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 22px; color: var(--garden); }
+.timer.low { color: var(--cherry); }
+.stage .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.ban { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 10px 0 4px; }
+.ban span { background: #fff; border: 1px dashed var(--cherry); color: var(--cherry); border-radius: 999px; padding: 3px 12px; font-size: 15px; text-decoration: line-through; }
+.helpers { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 0; }
+.helpers span { background: var(--sky); border-radius: 999px; padding: 4px 11px; font-size: 14px; }
+
+/* words */
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.words div { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.words b { display: block; }
+.words small { color: var(--muted); font-size: 14px; }
+
+/* reading */
+.reading { background: #FFFDF8; border: 1px solid var(--line); border-radius: 18px; padding: 8px 20px; }
+.reading h4 { font-family: var(--f-display); font-weight: 400; font-size: 34px; margin: 8px 0 4px; }
+.par { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; font-size: 18px; line-height: 1.6; }
+.par p { margin: 0; }
+.gl { border-bottom: 2px dotted var(--garden); cursor: pointer; }
+.gl.on::after { content: " (" attr(data-ru) ")"; color: var(--garden); font-size: 15px; }
+.par b { color: var(--garden); }
+
+/* dialogue */
+.dlg { display: grid; gap: 8px; margin: 0 0 12px; }
+.line { display: flex; gap: 10px; align-items: center; }
+.line .who { font-size: 13px; font-weight: 600; width: 92px; flex: none; color: var(--muted); }
+.line .bubble { background: var(--sky); border-radius: 14px; padding: 8px 12px; }
+.line.b .bubble { background: var(--garden-soft); }
+.line .bubble small { display: block; color: var(--muted); font-size: 13px; }
+.phr { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+.phr div { display: flex; gap: 10px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.phr small { display: block; color: var(--muted); font-size: 14px; }
+ol.talk { margin: 0; padding-left: 22px; }
+ol.talk li { padding: 5px 0; font-size: 18px; }
+ol.talk li small { display: block; color: var(--muted); font-size: 14px; }
+.frame { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.frame span { background: var(--sand); border-radius: 10px; padding: 5px 10px; font-size: 15px; }
+footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .box { padding: 14px; }
+  .part-head { padding: 12px 14px; gap: 12px; }
+  .part-n { font-size: 36px; }
+  .thumbs { grid-template-columns: repeat(2, 1fr); }
+  .line .who { width: 64px; }
+  .topbar a small { display: none; }
+  .topbar { position: static; }
+  .list.two { grid-template-columns: 1fr; }
+  .list.two > .q:nth-child(2) { border-top: 1px solid var(--line); }
+  .gallery { grid-template-columns: 1fr; }
+}
+
+/* grammar page */
+.fam { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fam > div { border-radius: 14px; padding: 14px 16px; }
+.k-be { background: var(--sky); } .k-have { background: var(--sand); } .k-do { background: var(--garden-soft); }
+.fam h4 { margin: 0; font-size: 20px; } .fam .ask { font-weight: 600; margin: 2px 0 8px; } .fam p { margin: 0 0 4px; }
+.scroll { overflow-x: auto; } .tbl { border-collapse: collapse; width: 100%; min-width: 520px; }
+.tbl th, .tbl td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { font-size: 15px; }
+.fb { flex-basis: 100%; margin: 0 0 0 30px; font-size: 15px; border-radius: 10px; padding: 6px 12px; }
+.fb.bad { background: var(--rose); color: var(--cherry); }
+.res { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: left; margin: 14px 0; }
+.res div { border-radius: 12px; padding: 10px 14px; } .res b { display: block; font-size: 22px; }
+.stage .q { justify-content: center; border: 0; font-size: 22px; } .stage .q .text { flex-basis: 100%; } .stage .opts { justify-content: center; } .stage .opt { font-size: 18px; padding: 9px 18px; } .stage .fb { margin: 6px auto 0; flex-basis: auto; max-width: 560px; }
+@media (max-width: 700px) { .fam, .res { grid-template-columns: 1fr; } }
+
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.rules > div { border-radius: 14px; padding: 16px; }
+.rules h4 { margin: 0 0 2px; font-size: 21px; } .rules .ask { margin: 0 0 12px; font-weight: 600; }
+.rules h5 { margin: 12px 0 3px; font-size: 14px; color: var(--muted); font-weight: 600; } .rules p { margin: 0 0 3px; font-size: 16px; }
+.stage .big { font-size: clamp(30px, 5vw, 46px); } .stage .en { font-size: 24px; color: var(--garden); font-weight: 600; margin: 8px 0 0; }
+.stage p { margin-top: 0; }
+.stage .q { display: block; text-align: center; border: 0; }
+.stage .q .opts { justify-content: center; margin: 18px 0 14px; }
+.stage .q .fb { display: inline-block; }
+.stage .q .fb.hidden { display: none; }
+section.part, .nt-open section.part { scroll-margin-top: 124px; }
+.three { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; } .three h4 { margin: 12px 0 0; font-family: var(--f-display); font-weight: 400; font-size: 27px; color: var(--garden); }
+.three .q:nth-child(2) { border-top: 0; } .q .ru { color: var(--ink); } .q .opts.long { flex: 1 1 100%; margin-left: 30px; }
+.fb.good { background: var(--garden-soft); color: var(--ink); } .marks { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 0 30px; flex-basis: 100%; } .marks .btn { font-size: 14px; padding: 5px 12px; }
+.marks .btn.on { background: var(--garden); color: #fff; border-color: var(--garden); } .marks .btn.red.on { background: var(--cherry); border-color: var(--cherry); }
+.foot { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 14px; } .foot .score { margin: 0; font-size: 16px; color: var(--ink); }
+@media (max-width: 760px) { .rules, .three { grid-template-columns: 1fr; } .fb, .marks, .ans, .q .opts.long { margin-left: 0; } }
+
+.frames { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; } .frames span { background: #E1E9F3; border-radius: 999px; padding: 6px 14px; font-size: 16px; }
+.finish { margin-top: 40px; text-align: center; } .finish .btn { font-size: 17px; padding: 12px 24px; } .finish p { margin: 0 0 12px; } #hw-status { margin-top: 10px; min-height: 24px; color: var(--garden); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Word Bank</a>
+  <p class="eyebrow">Урок 7 · В городе · Elena</p>
+  <h1>Home<em>work</em></h1>
+  <p class="lede">Можно делать частями: ответы сохраняются сами. В конце нажмите «Отправить Даше».</p>
+  <nav class="topbar" aria-label="Задания"><a href="#h1"><b>1</b> Выберите перевод</a><a href="#h2"><b>2</b> Одно слово</a><a href="#h3"><b>3</b> Что сказать</a><a href="#h4"><b>4</b> Перевод</a><a href="#h5"><b>5</b> Рассказ</a>
+    <button class="btn slow" id="sound-btn" type="button"></button>
+    <button class="btn green" id="notes-btn" type="button">✎ Заметки</button>
+  </nav>
+  <section class="part" id="h1"><div class="part-head"><span class="part-n">1</span><span class="part-t">Choose the translation <small>Be, have или другой глагол? Один вариант верный</small></span></div><div class="box"><div class="list" id="hw-pick"></div></div></section><section class="part" id="h2"><div class="part-head"><span class="part-n">2</span><span class="part-t">One word, three sentences <small>Тема одна, а форма каждый раз другая</small></span></div><div class="box"><div class="three" id="hw-three"></div></div></section><section class="part" id="h3"><div class="part-head"><span class="part-n">3</span><span class="part-t">What do you say? <small>Выберите подходящую фразу</small></span></div><div class="box"><div class="list" id="hw-say"></div></div></section><section class="part" id="h4"><div class="part-head"><span class="part-n">4</span><span class="part-t">Translate <small>Сначала запишите сами, потом откройте ответ</small></span></div><div class="box"><div class="list" id="hw-write"></div></div></section><section class="part" id="h5"><div class="part-head"><span class="part-n">5</span><span class="part-t">My way <small>Пять-семь предложений о вашем городе</small></span></div><div class="box"><h3>Как вы добираетесь до любимого места?</h3><p class="how">Где вы живёте, на чём едете, сколько это занимает, что там есть, почему вам там нравится. Всё в настоящем времени.</p><div class="frames"><span>I live near…</span><span>I take the…</span><span>It takes…</span><span>It has…</span><span>I like it because…</span></div><div id="hw-story"></div></div></section>
+  <div class="finish"><p id="hw-total"></p><button class="btn green" id="hw-send" type="button" hidden>Отправить Даше</button> <button class="btn" id="hw-copy" type="button">Скопировать результат</button><p id="hw-status" role="status"></p></div>
+</div>
+<script src="sound.js"></script>
+<script src="answers.js"></script>
+<script src="notes.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SEND = "https://script.google.com/macros/s/AKfycbwgzKo8_Zi16MKEC4SeRJy3LoNjc0rx2XrEuqiiXuvPYwmgPFcYb_A_R9fQiSO5ho1R/exec", PICK = [["Аптека открыта до десяти.", "The pharmacy is open until ten.|The pharmacy has open until ten.|The pharmacy open until ten.", "Открыта — это «какая». Поэтому is."], ["В этом автобусе нет кондиционера.", "This bus doesn't have air conditioning.|This bus isn't have air conditioning.|This bus don't have air conditioning.", "Чего в нём нет? Have. Bus = it, поэтому doesn't have."], ["Мы обычно ходим на рынок пешком.", "We usually go to the market on foot.|We are usually go to the market on foot.|We usually goes to the market on foot.", "Что делаем? Go. Are рядом с глаголом не нужен."], ["Вы далеко от метро?", "Are you far from the metro?|Do you far from the metro?|Have you far from the metro?", "Далеко — это «где». Глагола действия нет, поэтому Are."], ["Во сколько закрывается парк?", "What time does the park close?|What time is the park close?|What time does the park closes?", "Есть глагол close. Does уже забрал -s."], ["У водителя есть сдача?", "Does the driver have change?|Is the driver have change?|Does the driver has change?", "Что у него есть? После does всегда have."], ["Эти билеты недешёвые.", "These tickets aren't cheap.|These tickets don't cheap.|These tickets isn't cheap.", "Какие билеты? Tickets = they, поэтому aren't."], ["Я не пользуюсь такси.", "I don't use taxis.|I'm not use taxis.|I doesn't use taxis.", "Есть глагол use, поэтому don't."], ["Театр напротив нашего отеля.", "The theatre is opposite our hotel.|The theatre opposite our hotel.|The theatre has opposite our hotel.", "Где театр? В русском глагола нет, в английском нужен is."], ["У моей сестры проездной.", "My sister has a travel card.|My sister is a travel card.|My sister have a travel card.", "Что у неё есть? She, поэтому has."], ["Почему эта улица такая шумная?", "Why is this street so noisy?|Why this street is so noisy?|Why does this street so noisy?", "Какая улица? Noisy. В вопросе is стоит перед street."], ["Её сын ездит на работу на трамвае?", "Does her son go to work by tram?|Does her son goes to work by tram?|Is her son go to work by tram?", "Есть глагол go. Son = he, поэтому Does, а go уже без -es."]], THREE = [["taxi", [["We ___ a taxi when it rains.", "take|are take|takes", "Что делаем? Take. Are не нужен."], ["This taxi ___ free. Let's go!", "is|has|does", "Какое такси? Free, свободное."], ["___ the taxi have free Wi-Fi?", "Does|Is|Has", "Есть глагол have, taxi = it, поэтому Does."]]], ["map", [["___ these maps free?", "Are|Do|Have", "Какие карты? Free, бесплатные. Maps = they."], ["I ___ understand this map.", "don't|am not|doesn't", "Есть глагол understand, поэтому don't."], ["My phone ___ a good map of the city.", "has|is|have", "Что есть в телефоне? Phone = it, поэтому has."]]], ["tourists", [["Many tourists ___ big backpacks.", "have|are|has", "Что у них есть? They, поэтому have."], ["The guide ___ English with them.", "speaks|is speak|speak", "Что делает гид? He или she, поэтому speaks."], ["Some tourists ___ from Japan.", "are|do|have", "Откуда? Это to be."]]], ["market", [["People ___ fresh fruit at the market.", "buy|are buy|buys", "Что делают? People = they, поэтому без -s."], ["The market ___ far from here.", "isn't|doesn't|don't", "Где рынок? Глагола действия нет, поэтому isn't."], ["It ___ a small car park.", "has|is|have", "Что там есть? It, поэтому has."]]], ["museum", [["___ the museum sell postcards?", "Does|Is|Do", "Есть глагол sell, museum = it, поэтому Does."], ["It ___ have a lift.", "doesn't|isn't|don't", "Have — обычный глагол, it, поэтому doesn't."], ["We ___ in front of the museum now.", "are|have|do", "Где мы? To be."]]], ["my day", [["My lunch break ___ at one.", "starts|is start|start", "Что делает? Break = it, поэтому starts."], ["___ you have any plans for the evening?", "Do|Are|Does", "Есть глагол have, you, поэтому Do."], ["I ___ always busy in the morning.", "am|have|do", "Какая я? Busy."]]]], SAY = [["Прохожий говорит слишком быстро.", "Sorry, could you say that more slowly?|Sorry, are you say that more slowly?|Sorry, I speak very slowly.", "Вежливая просьба: Could you…?"], ["Вы не уверены, что это ваш автобус. Вам нужно к музею.", "Is this the right bus for the museum?|Does this the right bus for the museum?|Where is my bus from the museum?", "Right здесь «тот самый, нужный»."], ["Автобус полный, а вам пора выходить.", "Excuse me, this is my stop.|Excuse me, I have a stop.|Stop me, please.", "Обычная фраза, чтобы вас пропустили."], ["Вы хотите знать, сколько времени ехать до аэропорта.", "How long does it take to get to the airport?|How long is it take to get to the airport?|How much is it to get to the airport?", "How long — сколько времени, how much — сколько денег."], ["Попросите таксиста остановиться здесь.", "Can you stop here, please?|Do you stopping here, please?|Can you wait here, please?", "Wait — подождать, stop — остановиться."], ["Вам говорят: «You can't miss it». Что это значит?", "Вы точно увидите это место.|Туда нельзя идти.|Вы опоздали.", "Miss — пропустить. Мимо не пройдёте!"]], WRITE = [["Наш отель новый и красивый.", "Our hotel is new and beautiful.", "Какой отель? Глагола нет, поэтому is."], ["В нашем районе есть рынок.", "Our area has a market.", "Можно и так: There is a market in our area."], ["Она покупает хлеб каждое утро.", "She buys bread every morning.", "Что делает? She, поэтому buys."], ["Перейдите дорогу и идите прямо.", "Cross the road and go straight on.", "Объясняем дорогу: глагол без you."], ["Вы принимаете карты?", "Do you take cards?", "Есть глагол take, поэтому Do."], ["Эта улица длинная?", "Is this street long?", "Какая улица? Long. В вопросе is стоит в начале."], ["У меня нет наличных.", "I don't have any cash.", "Have — обычный глагол, поэтому don't."], ["Этот поезд здесь не останавливается.", "This train doesn't stop here.", "Есть глагол stop, train = it, поэтому doesn't."]];
+  function $(s) { return document.querySelector(s); }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function btn(c, x, f) { var b = el("button", c, x); b.type = "button"; b.onclick = f; return b; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function speak(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; u.rate = .9; speechSynthesis.speak(u); }
+  function sayBtn(t) { var b = btn("say", "▶", function () { speak(t); }); b.setAttribute("aria-label", "Послушать: " + t); return b; }
+  function row(i) { var r = el("div", "q"); r.append(el("span", "num", (i + 1) + ".")); return r; }
+  var GROUPS = [], cyr = /[а-яё]/i;
+  function group(name, total, box) { var s = el("p", "score"), G = { name: name, total: total, done: 0, first: 0, miss: [] }; box.after(s); G.draw = function () { if (G.done === total) s.textContent = "Готово! С первого раза: " + G.first + " из " + total + "."; sum(); }; GROUPS.push(G); return G; }
+  function sum() { var d = 0, f = 0, t = 0; GROUPS.forEach(function (g) { d += g.done; f += g.first; t += g.total; }); $("#hw-total").textContent = "Сделано: " + d + " из " + t + (d ? ". С первого раза: " + f + "." : "."); }
+  function choice(i, x, G, long) {
+    var opts = x[1].split("|"), right = opts[0], p = x[0].split("___"), gap = p.length > 1 ? el("span", "gap", "…") : null, t = el("span", "text"), r = row(i), o = el("div", "opts" + (long ? " long" : "")), fb = el("div", "fb hidden"), wrong = [];
+    t.append(p[0]); if (gap) t.append(gap, p[1]); fb.setAttribute("role", "status");
+    var say = gap ? x[0].replace("___", right) : cyr.test(right) ? "You can't miss it." : right;
+    shuffle(opts).forEach(function (v) {
+      o.append(btn("opt", v, function () {
+        if (v !== right) { this.classList.add("no"); this.disabled = true; wrong.push(v); fb.className = "fb bad"; fb.textContent = "Не совсем. Попробуйте ещё раз."; return; }
+        o.querySelectorAll("button").forEach(function (b) { b.disabled = true; }); this.classList.add("ok"); if (gap) gap.textContent = right;
+        fb.className = "fb good"; fb.textContent = x[2]; o.append(sayBtn(say)); speak(say);
+        G.done++; if (wrong.length) G.miss.push(x[0] + "\n   выбрала: " + wrong.join("; ") + "\n   верно: " + right); else G.first++; G.draw();
+      }));
+    });
+    r.append(t, o, fb); return r;
+  }
+  function list(id, name, items, long) { var b = $(id), G = group(name, items.length, b); items.forEach(function (x, i) { b.append(choice(i, x, G, long)); }); }
+  list("#hw-pick", "1. Выберите перевод", PICK, true);
+  var G2 = group("2. Одно слово", THREE.length * 3, $("#hw-three"));
+  THREE.forEach(function (g) { var d = el("div"); d.append(el("h4", null, g[0])); g[1].forEach(function (x, i) { d.append(choice(i, x, G2)); }); $("#hw-three").append(d); });
+  list("#hw-say", "3. Что сказать", SAY, true);
+  WRITE.forEach(function (x, i) {
+    var r = row(i), a = el("div", "ans hidden"); a.append(x[1], el("span", "note", x[2]));
+    r.append(el("span", "text", x[0]), btn("btn", "Ответ", function () { a.classList.remove("hidden"); this.replaceWith(sayBtn(x[1])); speak(x[1]); }), Notes.field("hw-write" + i, x[0], "Записать перевод…"), a); $("#hw-write").append(r);
+  });
+  $("#hw-story").append(Notes.field("hw-story", "My way", "Записать рассказ…"));
+  sum();
+  function misses() { return GROUPS.filter(function (g) { return g.miss.length; }).map(function (g) { return g.name + "\n" + g.miss.map(function (m) { return "- " + m; }).join("\n"); }).join("\n\n"); }
+  function translations() { var ta = document.querySelectorAll("#hw-write textarea"); return WRITE.map(function (x, i) { return (i + 1) + ". " + x[0] + "\n   " + (ta[i].value.trim() || "(не записано)"); }).join("\n"); }
+  if (SEND) {
+    var send = $("#hw-send"); send.hidden = false;
+    send.onclick = function () {
+      var st = $("#hw-status"), d = 0, f = 0, t = 0, stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 25000);
+      GROUPS.forEach(function (g) { d += g.done; f += g.first; t += g.total; });
+      send.disabled = true; st.textContent = "Отправляю…";
+      /* text/plain: the browser then sends it to Google without an extra permission request */
+      fetch(SEND, { method: "POST", signal: stop.signal, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ site: "elena-words", work: "Урок 7 · В городе", first: f + " из " + t, done: d + " из " + t, miss: misses(), tr: translations(), story: $("#hw-story textarea").value.trim() }) })
+        .then(function (r) { return r.json(); }).then(function (r) { if (!r.ok) throw 0; st.textContent = "Отправлено ✓ Даша увидит ваши ответы."; })
+        .catch(function () { st.textContent = "Не отправилось. Проверьте интернет и нажмите ещё раз или скопируйте результат и пришлите Даше."; })
+        .then(function () { clearTimeout(timer); send.disabled = false; });
+    };
+  }
+  function report() {
+    var o = ["Домашняя работа · В городе", new Date().toLocaleDateString("ru-RU"), ""];
+    GROUPS.forEach(function (g) { o.push(g.name + ": с первого раза " + g.first + " из " + g.total + (g.done < g.total ? " (сделано " + g.done + ")" : "")); });
+    var m = misses(); if (m) o.push("", "ОШИБКИ", m);
+    o.push("", "4. Перевод", translations());
+    o.push("", "5. Рассказ", $("#hw-story textarea").value.trim() || "(не записано)"); return o.join("\n");
+  }
+  window.Homework = { report: report };
+  $("#hw-copy").onclick = function () {
+    var t = report(), st = $("#hw-status");
+    function manual() { var x = el("textarea"); x.value = t; document.body.append(x); x.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} x.remove(); st.textContent = ok ? "Скопировано ✓ Вставьте в сообщение Даше." : "Не получилось скопировать. Сделайте скриншот."; }
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { st.textContent = "Скопировано ✓ Вставьте в сообщение Даше."; }, manual); else manual();
+  };
+})();
+</script>
+</body>
+</html>

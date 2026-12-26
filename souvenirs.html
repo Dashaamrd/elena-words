@@ -363,6 +363,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
 </div>
 
 <script src="sound.js"></script>
+<script src="answers.js"></script>
 <script src="notes.js"></script>
 <script>
 (function () {
@@ -380,7 +381,7 @@ footer { margin-top: 40px; color: var(--muted); font-size: 14px; }
   function utter(t) { var u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; if (voice) u.voice = voice; u.rate = slow ? 0.68 : 0.92; return u; }
   function speak(t) { if (!window.speechSynthesis) return; speechSynthesis.cancel(); speechSynthesis.speak(utter(t)); }
   function sayBtn(t) { var b = el("button", "say", "▶"); b.type = "button"; b.setAttribute("aria-label", "Послушать: " + t); b.onclick = function (e) { e.stopPropagation(); speak(t); }; return b; }
-  $("#reset").onclick = function () { if (confirm("Очистить нажатые ответы и начать урок сначала? Ваши записи и заметки останутся.")) { location.hash = ""; location.reload(); } };
+  $("#reset").onclick = function () { if (confirm("Очистить нажатые ответы и начать урок сначала? Ваши записи и заметки останутся.")) { Answers.clear(); location.hash = ""; location.reload(); } };
   $("#slow").onclick = function () { slow = !slow; this.textContent = slow ? "Медленно ✓" : "Медленнее"; this.classList.toggle("green", slow); };
 
   /* ---------- pictures (drawn for this lesson) ---------- */
